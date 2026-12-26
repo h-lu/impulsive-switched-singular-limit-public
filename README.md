@@ -175,8 +175,7 @@ A reader interested in the central mathematical contribution should
 start with [pages 1–4 of the paper](paper/paper.pdf#page=1), then read
 Section 3 for the counterexample and Section 4 for the convergence
 criterion. Sections 6–7 develop the general cluster-interval
-characterization and undecidability result. For a Chinese overview,
-see the [paper guide](paper/README.md).
+characterization and undecidability result.
 
 ## What is checked in Lean
 
