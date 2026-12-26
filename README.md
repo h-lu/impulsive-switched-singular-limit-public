@@ -5,7 +5,7 @@
 
 **Haibo Lu** · Shanghai Institute of Technology · 24 December 2026
 
-[Read the paper](paper/paper.pdf) · [TeX](paper/paper.tex) · [Reproduce the computations](paper/examples/README.md) · [Inspect the three Lean statements](lean/Results/Challenge.lean)
+[Hexagon preprint (v1)](https://hexagonmath.org/2612.08233v1) · [Zenodo archive](https://doi.org/10.5281/zenodo.25648744) · [Read the paper](paper/paper.pdf) · [TeX](paper/paper.tex) · [Reproduce the computations](paper/examples/README.md) · [Inspect the three Lean statements](lean/Results/Challenge.lean)
 
 ## The research question
 
