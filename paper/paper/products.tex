@@ -1,0 +1,449 @@
+\section{Growth of products ending at marks}\label{sec:products}
+
+A signal can repeat any finite sequence of dwells ending at a mark,
+including the last reset. It can also stay in one mode indefinitely.
+We use these two possibilities to compare the full exponent with the
+reduced exponents. At a mark the distinction between the full state
+and its slow coordinates will matter.
+
+\subsection{Periodic rates and bounds on products}\label{sec:rates}
+For a nonempty bounded family of generator and reset pairs $(H_i,R_i)$,
+a \emph{completed word} is a finite product
+\begin{equation}\label{eq:completed}
+ Y=R_{i_k}\E^{s_k H_{i_k}}\cdots R_{i_1}\E^{s_1 H_{i_1}},
+ \qquad |w|=s_1+\cdots+s_k,\qquad s_j>0 .
+\end{equation}
+We also allow the empty word at time zero. A general transition is a
+completed word followed by one flow without a reset, possibly of length
+zero. In suprema at a fixed positive time we may admit zero lengths in
+a finite word by taking limits, shortening a positive interval to keep
+the total time unchanged.
+
+Write $\lambda$ for the maximal exponent of this family, defined
+as in \eqref{eq:question}. If $\Rs$ is unbounded, the supremum of
+transition norms is infinite
+at every positive time. Indeed, in the limit we may follow any
+string of instantaneous resets by the same invertible flow of the
+prescribed duration. If $\Rs$ is bounded by $K_R\ge1$, we use
+the norm
+\begin{equation*}\tag{\theequation a}\label{eq:resetnorm}
+ \abs x\le N_R(x)\coloneqq\sup_{W\in\Rs}\abs{Wx}\le K_R\abs x .
+\end{equation*}
+In $N_R$ every reset is nonexpansive and a flow of duration $s$
+has norm at most $\E^{s\sup_i\norm{H_i}_{N_R}}$. Thus $\lambda$
+is finite.
+The impulsive Berger--Wang formula
+\cite[Theorem 1]{CDHMS}, also stated in \cite[Lemma 1]{HCDMS},
+then gives, for zero minimum dwell time,
+\begin{equation}\label{eq:bw}
+ \lambda=\max\left\{\sup_i\alpha(H_i),\
+              \sup_{w:\,|w|>0}\frac{\log\rho(Y)}{|w|}\right\}.
+\end{equation}
+For bounded $\Rs$, $\lambda<0$ is equivalent to exponential
+stability and $\lambda>0$ to exponential instability in the sense
+of Section~\ref{sec:setup} \cite[Corollary 1]{CDHMS}.
+In the positive case either a mode without marks or a periodically
+repeated completed word suffices. In the latter case, take the real
+invariant line or plane of a multiplier of modulus greater than one.
+Every prefix is injective there since the period map is. On the
+unit sphere of this subspace the norm of the evolving state has a
+positive minimum over one period, by compactness of each closed
+flow interval with both values at a mark included. Thus growth at
+the endpoints yields the required bound for all times.
+We use \eqref{eq:bw} for $H_i=F_i/\e+G_i$ and $H_i=F_i+zG_i$.
+
+For products with different durations, including zero, we will use a
+norm obtained by grouping factors. For a nonempty bounded set
+$\mathcal P$ of square matrices of the same size, the discrete
+Berger--Wang formula \cite[Theorem IV]{BW} gives
+\begin{equation*}\tag{\theequation a}\label{eq:discretebw}
+ \widehat\rho(\mathcal P)
+ =\lim_{k\to\infty}\sup_{Y\in\mathcal P^k}\norm{Y}^{1/k}
+ =\limsup_{k\to\infty}\sup_{Y\in\mathcal P^k}\rho(Y)^{1/k}.
+\end{equation*}
+Here $\mathcal P^k$ consists of all products of length $k$, and
+$\widehat\rho$ denotes the joint spectral radius.
+
+\begin{lemma}\label{lem:norm}
+Let $b_0\in\R$ and let $\Ts$ be a family of pairs $(Y,t)$ of matrices and nonnegative
+durations on a fixed finite-dimensional space. In products, multiply
+the matrices and add the durations. Suppose all products of total
+duration at most $1$ are bounded, and for every $c>b_0$,
+\[
+ \sup_{(Y,t)\in\Ts,\, t\ge1}\E^{-ct}\norm{Y}<\infty .
+\]
+If every product $(Y,t)$ satisfies $\rho(Y)\le\E^{b_0 t}$, then for
+each $b>b_0$ there is a norm $N$ with
+$\norm{Y}_N\le\E^{bt}$ for every $(Y,t)\in\Ts$.
+\end{lemma}
+\begin{proof}
+Fix $b_0<c<b$. We multiply each factor by $\E^{-ct}$ and group
+successive factors until the duration first reaches $1$, then
+start a new group. In each complete group the prefix before the last
+factor has duration less than $1$. The short-product bound controls
+this prefix, and the two duration bounds together control the
+discounted last factor. Thus the family of complete groups is bounded.
+
+If the family of complete groups is nonempty, every product of its
+members has spectral radius at most $1$. By \eqref{eq:discretebw}
+the joint spectral radius is at most $1$. Discounting at $b$ instead
+of $c$ contributes at most $\E^{-(b-c)}$ per group, so the joint
+spectral radius becomes strictly less than $1$. Hence these products
+are bounded. The short-product bound covers the final incomplete
+group, even when it is the entire product. We can therefore take
+\[
+ N(x)=\sup_{(Y,t)}\E^{-bt}\abs{Yx},
+\]
+where the supremum includes all products and the empty product.
+Indeed, for $(A,s)\in\Ts$ each pair $(YA,t+s)$ occurs in the
+supremum, so $N(Ax)\le\E^{bs}N(x)$.
+\end{proof}
+
+\subsection{An isolated dwell}\label{sec:single}
+To use \eqref{eq:bw} for the full system, we need the individual
+spectral abscissae and the limit of each flow. We also need a bound
+valid for arbitrarily long final dwells. Write
+$Z_i^\e(t)=\E^{t(F_i/\e+G_i)}$.
+\begin{lemma}\label{lem:single}
+Under the Hurwitz assumption,
+\begin{align}
+ \max_i\alpha(F_i/\e+G_i)&\longrightarrow a,\label{eq:alpha}\\
+ \sup_{i,\,h\le t\le H}\norm{Z_i^\e(t)-J_i\E^{tM_i}q_i}
+   &\longrightarrow0\qquad(0<h<H<\infty).\label{eq:slowlimit}
+\end{align}
+For every $r>a$ there are $C,\e_0>0$ such that
+$\norm{Z_i^\e(t)}\le C\E^{rt}$ for all $i\in\K$, $t\ge0$ and
+$0<\e<\e_0$. Also $\norm{\E^{s F_i}-\Pi_i}\le C\E^{-\gamma s}$
+for all $i\in\K$ and $s\ge0$ with suitable $C,\gamma>0$.
+\end{lemma}
+\begin{proof}
+In a fixed mode we suppress $i$ and write $P X=(x,y)$,
+$K=D^{-1}C$ and $z=y+Kx$. The equations are
+\begin{equation}\label{eq:xz}
+ \dot x=Mx+Bz,\qquad
+ \dot z=(D/\e+KB)z+KMx .
+\end{equation}
+The changes of coordinates and their inverses are uniformly bounded.
+By compactness, both $\E^{sD}$ and, for small $\e$,
+$\E^{s(D+\e KB)}$ satisfy a uniform bound $C_0\E^{-\gamma s}$.
+Indeed, the spectral abscissae are uniformly negative. Reducing the
+decay rate absorbs the fixed polynomial factor from triangularization.
+In fast time at $\e=0$, $x$ is constant and $z$ has generator $D$,
+which proves the last assertion.
+
+For $r>a$ we have $\norm{\E^{tM}}\le C_r\E^{r' t}$ with $a<r'<r$.
+Let $X_T=\sup_{0\le t\le T}\E^{-rt}\abs{x(t)}$. Variation of constants
+in \eqref{eq:xz} gives
+\begin{equation*}\tag{\theequation a}\label{eq:dwellest}
+ \E^{-rt}\abs{z(t)}
+ \le C\E^{-\gamma t/(2\e)}\abs{z(0)}+C\e X_T,\qquad
+ X_T\le C\abs{x(0)}+C\e\abs{z(0)}+C\e X_T .
+\end{equation*}
+In the convolution for $X_T$ we use
+$\int_0^t\E^{-(r-r')u}\du\le1/(r-r')$ for the term $C\e X_T$
+in the bound for $z$. For the initial layer we bound the slow
+kernel by one and use
+$\int_0^t\E^{-\gamma u/(2\e)}\du\le2\e/\gamma$.
+Absorbing $C\e X_T$ on the left gives a bound independent of $T$.
+For unit initial data the integral for $x(t)-\E^{tM}x(0)$ is $O(\e)$
+on bounded intervals. Together with the decay of the initial fast
+component away from time zero, this proves \eqref{eq:slowlimit}.
+
+The upper limit in \eqref{eq:alpha} is at most $a$ by the bound at
+every $r>a$. For a mode attaining $a$, the characteristic determinant,
+multiplied by $\e^{d-\ell}$, is
+\[
+ \det\begin{pmatrix}\xi I-A&-B\\-C&\e\xi I-D\end{pmatrix}
+ \longrightarrow \det(-D)\det(\xi I-M)
+\]
+locally uniformly in $\xi$. Each root of the limit is approached by
+roots of the determinants, which proves the reverse inequality.
+\end{proof}
+
+\subsection{Free fast motions and reduced exponents}\label{sec:pulses}
+Between two slow intervals we can insert any fixed finite sequence
+of fast motions in vanishing physical time. We use spectral radii
+of finite products to obtain a lower bound that remains valid even
+when $\Ss$ is unbounded.
+\begin{definition}\label{def:beta}
+Let $\Ts_0$ consist of the pairs $(L_i(t),t)$, $t\ge0$.
+Let $\Ts_1$ also include $(U_i(s),0)$, $s\ge0$. For $j=0,1$ put
+\begin{equation}\label{eq:beta}
+ \beta_j=\max\left\{a,\ \sup_{(Y,t),\,t>0}
+           \frac{\log\rho(Y)}{t}\right\},
+\end{equation}
+where the supremum is over finite products from $\Ts_j$. Set
+$\beta_j=+\infty$ if a zero-duration product has spectral radius
+greater than $1$.
+\end{definition}
+Durations add by definition, and $L_i(0)=\lim_{s\to\infty}U_i(s)$.
+For $W\in\Ss$ we can read the slow coordinates after a dwell in
+mode $i$ by using $q_iJ_i=I$ to obtain
+\[
+ q_j W L_i(t)J_i=q_j W R_iJ_i\E^{tM_i}.
+\]
+\begin{proposition}\label{prop:comparison}
+One has $a\le\beta_0\le\beta_1\le\lambda_-$.
+If $\{R_i\Pi_i\}$ is product bounded then $\lb=\beta_0<\infty$.
+Otherwise $\lb=+\infty$. If $\Ss$ is bounded then $\lt=\beta_1<\infty$.
+Under the respective boundedness assumptions, $\beta_j$ is the
+infimum of the numbers $b\ge a$
+for which some norm $N$ satisfies $\norm{Y}_N\le\E^{bt}$ for all
+$(Y,t)\in\Ts_j$.
+\end{proposition}
+\begin{proof}
+We first approximate each fixed product by a full trajectory.
+We then estimate the two reduced systems, where the terminal
+observation is in slow coordinates.
+
+\step{Step 1. A lower bound for $\lambda_-$}
+Fix a product $(Y,t)$ from $\Ts_1$. We use the following positive
+physical durations in \eqref{eq:original}, with $s,u>0$.
+\[
+ \begin{array}{c|cccc}
+ \text{factor}&U_i(s)&U_i(0)&L_i(u)&L_i(0)\\
+ \hline
+ \text{physical duration}&\e s&\e^2&u&\sqrt{\e}
+ \end{array}
+\]
+The first two transfers converge by continuity on the fast clock,
+and the third by \eqref{eq:slowlimit}. For $L_i(0)$, the physical
+duration tends to zero while the fast duration tends to infinity.
+By \eqref{eq:dwellest}, $z(\sqrt{\e})\to0$. The convolution
+estimate in the proof of Lemma~\ref{lem:single} gives
+$x(\sqrt{\e})=\E^{\sqrt{\e}M_i}x(0)+O(\e)\to x(0)$ for unit
+initial data. Thus the completed product tends to $Y$ and its
+physical duration to $t$. For $t>0$, periodic repetition and
+continuity of $\rho$ give $\lambda_-\ge t^{-1}\log\rho(Y)$.
+If $t=0$ and $\rho(Y)>1$, the spectral radius of the approximating
+product exceeds one by a fixed margin while its physical period
+tends to zero. Hence the rate diverges. Individual modes give $a$
+by \eqref{eq:alpha}.
+
+\step{Step 2. Norms for the reduced systems}
+For $\Ts_0$ the zero-duration products consist of factors
+$L_i(0)=R_i\Pi_i$. For $\Ts_1$ they belong to $\Ss$ because
+$L_i(0)\in\Ss$. Under the respective boundedness assumptions
+these products are uniformly bounded. Since
+$\norm{L_i(t)-L_i(0)}\le Ct$ for $0\le t\le1$, all products of
+duration at most $1$ are bounded.
+Indeed, in the supremum norm over zero-duration products each short
+factor has norm at most $1+C't$. For $t\ge1$ individual slow flows
+satisfy a bound $C_r\E^{rt}$ for every $r>a$. We can absorb the
+constant for each long factor into the rate, obtaining a finite
+exponential bound for all products. Lemma~\ref{lem:norm} gives the
+claimed infimum, since any admissible norm bounds the spectral radii.
+
+\step{Step 3. Comparison in slow coordinates}
+A reduced trajectory starts on the graph $J_i$, applies factors
+$W L_i(t)$, and ends with a map $\E^{vM_l}q_l$ in the terminal
+mode $l$. Here $W=I$ for the traditional reduction and $W\in\Ss$
+for the augmented reduction. For $j=0,1$ the estimates at
+$b>\beta_j$ thus bound the corresponding reduced exponent from
+above. Conversely, by a cyclic permutation we can start any
+positive-duration product with a slow factor. We group each string
+of fast factors with the preceding slow factor. Closing the cycle with the initial $q_i$
+gives a reduced periodic product with the same nonzero eigenvalues,
+by the identity for $AB$ and $BA$. We obtain zero slow durations
+by continuity. Since a constant mode already yields $a$, the
+reverse bounds follow.
+
+It remains to consider unbounded products of $R_i\Pi_i$.
+For $k\ge2$ we have
+\[
+ (R_{i_k}\Pi_{i_k})\cdots(R_{i_1}\Pi_{i_1})
+ = R_{i_k}J_{i_k}
+    \left(\overleftarrow{\prod_{r=1}^{k-1}} q_{i_{r+1}}R_{i_r}J_{i_r}\right)q_{i_1},
+\]
+with the largest index on the left. The outer factors are uniformly
+bounded, so unbounded products on the left imply unbounded middle
+products. We realize each middle product as a limit by taking
+arbitrarily short positive intervals before the last mode. We spend
+the remaining time there without a reset. For fixed positive total
+time the final slow flows have uniformly bounded inverses, so the
+supremum of reduced transition norms is infinite.
+\end{proof}
+
+\subsection{The strict fast hypothesis}\label{sec:strict}
+We now check why the bounds in \eqref{eq:priorbounds} coincide
+when $\chi<0$. First we identify $\chi$ from Section~\ref{sec:slow}
+with $\widetilde\lambda(\widehat\Sigma)$ of
+\cite[Section 3.3, after (7)]{HCDMS}. The coordinate change at
+zero parameter in \cite[Section 3.1]{HCDMS} is
+\[
+ T_i=\begin{pmatrix}I&0\\D_i^{-1}C_i&I\end{pmatrix}P_i,\qquad
+ T_iF_iT_i^{-1}=\diag(0,D_i).
+\]
+For a word starting in $i_1$ and entering mode $j$ at the last mark,
+the fast transfer in those coordinates is $T_jU_wT_{i_1}^{-1}$,
+since the jump from $i$ to $l$ is $T_l R_i T_i^{-1}$.
+These endpoint changes and their inverses are uniformly bounded.
+The two exponents therefore agree. The first block row of $T_j$
+is $q_j$, and the first block column of $T_i^{-1}$ is $J_i$,
+which also recovers the two slow jumps of Section~\ref{sec:slow}.
+
+If $\chi<0$, taking a single interval of increasing length gives
+$R_i\Pi_i=\lim_{s\to\infty} U_i(s)=0$. Unbounded reset products would give
+$\chi=+\infty$. Indeed, at any fixed fast duration $S>0$ we can let
+all lengths except the first tend to zero. In the limit, the only flow
+is the rightmost factor $\E^{S F_{i_1}}$, which has uniformly
+bounded inverse. Thus $\chi<0$ implies bounded reset products and hence
+bounded fast products on bounded time intervals. The assumptions of
+\cite[Theorem 1(ii)]{HCDMS} and \cite[Theorem 2(ii)]{HCDMS}
+are therefore both satisfied. Applying \eqref{eq:priorbounds} gives
+\begin{equation}\label{eq:overlap}
+ \chi<0\quad\Longrightarrow\quad
+ \lb=\lt=\lambda_-=\lambda_+=a .
+\end{equation}
+
+There is also a short direct proof of the upper bound, with a
+common prefactor. For sufficiently small $\delta>0$ the norm
+\[
+ N(x)=\sup_w \E^{\delta |w|}\abs{U_w x}
+\]
+is finite, since at large durations the fast products decay
+exponentially and at bounded durations they are uniformly bounded.
+We include the empty word. Then $\norm{U_i(s)}_N\le\E^{-\delta s}$. Fix $r>a$ and put
+$k=\delta/\e+r$. By Lemma~\ref{lem:single} and variation of
+constants from $F_i/\e$ we have
+\[
+ \E^{-rt}\norm{R_i Z_i^\e(t)}_N
+ \le \E^{-kt}+ C\int_0^t\E^{-k(t-v)}\,dv
+ =\E^{-kt}+\frac Ck(1-\E^{-kt})\le1
+\]
+for all sufficiently small $\e$. The integral uses the kernel
+$U_i((t-v)/\e)G_i$ acting on $Z_i^\e(v)$. Multiplying and
+including the last unfinished dwell gives $\lambda_+\le r$.
+Now let $r\downarrow a$ and apply \eqref{eq:alpha}.
+
+\subsection{Which fast products can the slow coordinates detect?}\label{sec:visible}
+When $\chi=0$, fast products may be unbounded. The augmented
+reduction observes only the slow coordinates after a fast word.
+Which part of a fast product must we control to keep $\lt$ finite?
+
+\begin{proposition}\label{prop:visible}
+The exponent $\lt$ is finite if and only if
+\begin{equation}\label{eq:visible}
+ K_{\rm slow}=\sup_{i,j\in\K,\,W\in\Ss}\norm{q_j W R_i J_i}<\infty .
+\end{equation}
+In this case
+\begin{equation}\label{eq:visiblebeta}
+ \lt=\max\left\{a,\ \sup_{(Y,t),\,t>0}\frac{\log\rho(Y)}{t}\right\}
+ \le\beta_1\le\lambda_- ,
+\end{equation}
+where the supremum uses products from $\Ts_1$. If in addition
+$\chi\le0$, then $\lt=\beta_1$.
+\end{proposition}
+\begin{proof}
+When \eqref{eq:visible} fails, a single augmented jump between two
+fixed positive durations gives unbounded norms, since the slow flows
+have uniformly bounded inverses at each of these durations. Thus
+$\lt=+\infty$.
+
+Assume \eqref{eq:visible}. We work on the span of states reachable
+from a slow graph after a reset, modulo those invisible to all
+subsequent slow observations. Set
+\[
+ E=\operatorname{span}_{W,i}\im(W R_i J_i),\qquad
+ Z=E\cap\bigcap_{W,j}\ker(q_j W),\qquad V=E/Z ,
+\]
+with $W\in\Ss$ and $i,j\in\K$. Both spaces $E,Z$ are invariant
+under $\Ss$ and the $L_i(t)$, and $L_i(t)Z=0$.
+
+The classes of the columns of $W_2 R_iJ_i$ span $V$. By the
+definition of $Z$, the rows of $q_jW_1$ induce functionals spanning
+$V^*$. Choose a basis from each set. For $U\in\Ss$, a basis
+class $[v]$ of a column and a basis functional $p$ induced by a
+row, $p[Uv]$ is an entry of
+\[
+ q_j W_1 U W_2 R_iJ_i .
+\]
+Since $W_1 U W_2\in\Ss$, every such entry has modulus at most
+$K_{\rm slow}$ by \eqref{eq:visible}. These fixed bases therefore
+give a uniform bound on the induced fast products.
+
+Every product of positive duration from $\Ts_1$ has image in $E$
+and annihilates $Z$. Its nonzero spectrum therefore equals that
+of its induced map on $V$. If $V=0$, all augmented jumps vanish
+and \eqref{eq:visiblebeta} follows. Otherwise we apply the norm
+argument of Proposition~\ref{prop:comparison} on $V$. This gives a
+finite exponential bound and, for each $b$ above the maximum in
+\eqref{eq:visiblebeta}, a norm bounding the induced products at
+rate $b$.
+
+At the first mark the slow state enters $V$ by
+$x\mapsto[W R_iJ_i x]$. At entry into the terminal mode $j$ we
+recover the slow state by $[v]\mapsto q_jv$. This map is well defined
+since $I\in\Ss$ implies $Z\subseteq\ker q_j$. For $\abs{x}\le1$,
+each functional in the chosen basis of $V^*$ has modulus at most
+$K_{\rm slow}$ on $[W R_iJ_i x]$ by \eqref{eq:visible}. The same
+bound holds for $\abs{q_j v}$ on the chosen basis of $V$.
+Thus both maps are uniformly bounded, as are the initial and
+final slow flows after discounting at $b$. Hence $\lt\le b$.
+Conversely, grouping the fast factors after each slow factor around
+a cycle gives the periodic lower bound as in
+Proposition~\ref{prop:comparison}. This proves \eqref{eq:visiblebeta}.
+
+If $\chi\le0$, no product of positive fast duration can have spectral
+radius greater than one, by periodic repetition. By closure the same
+holds throughout $\Ss$, which contains all zero-duration products
+from $\Ts_1$.
+\end{proof}
+
+For comparison with \eqref{eq:visible}, consider Sections 3.3 and 4
+of arXiv:2507.02446v3. There $\widehat{\mathcal F}$ consists of $I$
+and all $U_w$ with strictly positive fast lengths. Its closure is
+$\Ss$. The lifted family on the full space is
+\[
+ \widetilde{\mathcal R}
+   =\{W R_i\Pi_i:i\in\K,\ W\in\widehat{\mathcal F}\}.
+\]
+Under the standing compactness and Hurwitz assumptions, with no
+minimum dwell time, the first sentence of \cite[Lemma 5, p.~15]{HCDMS}
+asserts
+\[
+ \sup_{k\ge1}\ \sup_{Y\in\widetilde{\mathcal R}^{\,k}}\norm Y=+\infty
+ \quad\Longrightarrow\quad \lt=+\infty .
+\]
+For $\Sigma=\widetilde\Sigma$, (7) of that version measures growth
+on the slow states, with jumps $q_j W R_iJ_i$. The following
+example disproves the implication at $\chi=0$, outside the strict
+hypothesis of \cite[Theorem 2(ii)]{HCDMS}.
+\begin{example}\label{ex:visible}
+In dimension three take one mode with $P=I$, slow variable $x$ and
+fast variables $z_1,z_2$. Let
+\[
+ \begin{gathered}
+ \dot x=-x,\qquad \e\dot z_j=-jz_j\quad(j=1,2),\\
+ R(x,z_1,z_2)=(x,v,v),\quad v=x+4(z_1-z_2).
+ \end{gathered}
+\]
+This singleton is compact, $D=\diag(-1,-2)$ is Hurwitz, $T=I$
+and $\Pi(x,z_1,z_2)=(x,0,0)$. A second reset gives $(x,x,x)$,
+which is fixed by $R$. Hence $R^n=R\Pi$ for every $n\ge2$ and
+the reset semigroup is finite. For $q=(1\ 0\ 0)$
+we have $qW=q$ for all $W\in\Ss$, so every augmented jump is the
+identity and $\lb=\lt=-1$. On the reset image the fast transfer is
+\[
+ U(s)(x,v,v)=(x,x+f(s)v,x+f(s)v),\qquad
+ f(s)=4(\E^{-s}-\E^{-2s})\in[0,1].
+\] Since $f(\log2)=1$,
+\[
+ U(\log2)^n R\Pi(1,0,0)=(1,n+1,n+1).
+\]
+The words $W=U(\log 2)^n$ belong to $\widehat{\mathcal F}$ itself.
+Thus even the one-factor products $WR\Pi$ in
+$\widetilde{\mathcal R}$ are unbounded, although $qWRJ=1$.
+In the coordinates $(x,v)$ on the reset image the fast transfers
+are triangular with diagonal $1,f(s)$. Thus every nonempty
+completed fast word has spectral radius one. Since $\alpha(F)=0$, \eqref{eq:bw} gives
+$\theta(0)=0$ and hence $\chi\le\theta(0)=0$. Since $qU(s)=q$
+for every $s>0$, a single dwell ending at a mark has norm at
+least one for arbitrarily large $s$. Thus $\chi=0$.
+
+For $\e>0$ the map on the reset image is
+$(x,v)\mapsto(\E^{-\e s}x,\E^{-\e s}x+f(s)v)$. Both diagonal
+entries are at most one, and the uninterrupted flow decays.
+Since $f(\log2)=1$, \eqref{eq:bw} gives $\ls=0$ for every $\e>0$,
+attained by repeating the fast duration $\log2$.
+\end{example}

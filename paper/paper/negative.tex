@@ -1,0 +1,124 @@
+\subsection{An explicit stability interval in phase}\label{sec:negative}
+One period suffices for a lower bound. To prove a negative upper
+bound we must control every signal. We give explicit conservative
+estimates for a range of phases in Theorem~\ref{thm:nojumps}.
+
+\begin{corollary}\label{cor:negative}
+For Construction~\ref{con:four}, if $\ell=\log(1/\sqrt\e)\ge10^{16}$
+and $\abs{\ell/8-(j+1/2)\pi}\le1/40$ for some integer $j$, then
+$\ls\le-1/32$. In particular this holds for $\e=2^{-m}$ with
+\[
+ m=\left\lfloor\frac{16(j+1/2)\pi}{\log 2}+\frac12\right\rfloor,
+ \qquad j\ge10^{15}.
+\]
+\end{corollary}
+\begin{proof}
+For the indicated powers the phase error from rounding is at most
+$\log(2)/32<1/40$, and $\ell\ge 8(j+1/2)\pi-\log(2)/4$. We first
+quantify the gap estimate, then use the phase restriction before
+summing as in Lemmas~\ref{lem:gaps} and~\ref{lem:upper4}.
+
+\step{Step 1. Constants for a single gap}
+In \eqref{eq:beforebalance} one may use $C=10^3$ and $c=1$.
+Indeed, \eqref{eq:Vchoice} gives $\norm V\le2$, hence $\norm E\le7$
+in \eqref{eq:anti}. In \eqref{eq:integralanti} the term containing
+$E$ has norm at most
+$7\min(S,8)\E^{-(1-\e)S}$ by the integral and sine formulas.
+In the first line of \eqref{eq:signinsertion} we can take
+$C=8$. Indeed, writing
+$C_\sigma=P_2 C_\sigma+(I-P_2)C_\sigma P_2$, we get the bounds
+$2S$ by contractivity and $8\sqrt S$ by \eqref{eq:signenergy}
+and Cauchy--Schwarz, since $\norm{C_\sigma}\le2$.
+The second line of \eqref{eq:signinsertion} contributes at most
+$2\E^{-(1-\e)S}$, so the insertion of $C_\sigma\otimes V$ costs
+at most $16\min(S,\sqrt S)\E^{-(1-\e)S}$.
+An insertion during $j=1$ contributes at most
+$8R\min(S,1)\E^{-(1-\e)S}$, since the second component of
+$\E^{h u D_0}e_1$ is bounded by $\min(u,1)\E^{-(1-\e)u}$.
+These three estimates apply before multiplication by $\delta$.
+Replacing $h$ by $1$ in the diagonal and the two leading
+off-diagonal entries introduces an error of at most
+\[
+ 10\e S(1+S)(\E^{-2S}+\delta\E^{-(1-\e)S})
+\]
+by differentiation, using $\abs h\le2$ and $\abs{h-1}=\e/8$.
+This gives the stated constants. Also $\norm{T_{\sigma j}}\le14$
+and $\norm{\E^{h S F}}\le3$ by the driven pairs in
+\eqref{eq:virtual}. Thus \eqref{eq:oneinsertion} gives
+$\norm B\le3+14\delta(S+R)\E^{-S/2}\le32(1+\delta R)$.
+
+\step{Step 2. The phase restriction}
+With $D=\E^{\ell/4}$ we claim
+\begin{equation}\label{eq:costexplicit}
+ \norm{\mathcal H B\mathcal J}\le
+ \E^{0.08\e S}
+ \left(1+10^9\e R^2/\ell+10^3\delta R\,{\bf1}_{\{R>D\}}\right).
+\end{equation}
+For $S=0$ use \eqref{eq:beforebalance} directly. For
+$0<S\le\ell/2$, $R\le D$, the sum of the positive terms after
+$1-S\E^{-2S}$ in \eqref{eq:beforebalance}, divided by $S\E^{-2S}$,
+is at most
+\[
+ 10^3\e(1+\ell)+10^4\E^{-\ell/4}<1,
+\]
+using $\delta\E^{(1+\e)S}\le2\E^{-\ell/2}$.
+For larger $R$ we retain $10^3\delta R$ separately.
+
+For $S\ge\ell/2$ put $L=S\E^{-2S}$ if $S\le\ell$, and
+$L=\e S$ otherwise. The leading cosine term is at most
+\[
+ L\E^{-\abs{S-\ell}}\bigl(1/40+\abs{S-\ell}/8\bigr)<0.072 L
+\]
+by the phase hypothesis. The remaining errors independent of $R$
+sum to less than $0.001 L$. Indeed their ratio to $L$ is at most
+\[
+ 10^3\e(1+\ell)+
+ 2\cdot10^3\bigl(\e(1+\ell)+\sqrt{2/\ell}\bigr)
+\]
+using monotonicity of $(1+S)\E^{-(1-\e)S}$ for $S\ge\ell$.
+For $\ell/2\le S\le\ell$ the term involving $R$ is at most
+\[
+ 2000\delta R\E^{-S}
+ \le \tfrac12 S\E^{-2S}+4\cdot10^6\e R^2/\ell .
+\]
+For $S\ge\ell$ it is at most
+$2000\e R\le0.005\e S+2\cdot10^8\e R^2/\ell$.
+Together these estimates give \eqref{eq:costexplicit}.
+
+\step{Step 3. Integration and the scaled error}
+In the kernels \eqref{eq:gapkernels} we take $a=\e/200$, use the
+factor in parentheses in \eqref{eq:costexplicit} for $b_\e$ and
+set $l(v)=100\E^{-(\nu+a)v}(1+\delta v)$. This bounds both exterior
+gaps since $\norm{\mathcal H},\norm{\mathcal J}\le2$.
+In $k$ the term $\nu\E^{-(\nu+a)v}$ has mass
+$1-a/(\nu+a)\le1-\e/600$.
+The remaining terms have total mass at most
+\[
+ 2\cdot10^9\e/\ell+2000\delta(1+D)\E^{-D}<\e/600
+\]
+by $D\ge8\ell$. As $\int_1^2 k(v)\,dv\ge\E^{-6}$, the renewal
+measure $\sum_{n\ge0} k^{*n}$ in \eqref{eq:renew} has mass at
+most $\E^6<10^3$ on each unit interval.
+Moreover
+\[
+ (l*l)(v)\le10^4 v(1+v)^2\E^{-v}\le10^7\E^{-v/2}.
+\]
+Using $\nu\le2$ and $\sum_{n\ge0}\E^{-n/2}<3$ gives the bound
+$10^{11}$ in \eqref{eq:renew}. Restoring the scalar factors,
+the fast-time rate of \eqref{eq:base4} is bounded above by
+$(-g+0.08)\e+a+2\e^2$ with this prefactor.
+
+Finally let $K'=\mathrm i g\e I+\delta I_2\otimes\mathcal V$,
+$L'=(I+K')^{-1}$. The exact scaled generator minus the generator of
+\eqref{eq:base4}, in order $(Z,Y)$, is
+\[
+ -\e\begin{pmatrix}L'K'&\sqrt\delta L'\\
+             \delta^{-1/2}L'K'&L'-I\end{pmatrix}.
+\]
+Since $\norm{K'}\le3\delta$ and $\norm{L'}\le2$, this has norm at
+most $20\e\sqrt\delta$. Variation of constants as in
+Lemma~\ref{lem:upper4} yields
+\[
+ \ls\le-1/8+0.08+1/200+2\e+2\cdot10^{12}\sqrt\delta<-1/32 .
+\]
+\end{proof}

@@ -1,0 +1,597 @@
+\section{Oscillation with a common splitting and no impulses}\label{sec:nojumps}
+
+To prove Theorem~\ref{thm:nojumps} we approximate the projection
+$Q$ of Section~\ref{sec:virtual} by the continuous flow of $Q-I$.
+The two coordinates observed by $H$ must still couple at different
+orders. We obtain the weaker coupling from the slow equation through
+a rotation in fast time. With a second pair of coordinates each fast
+block is Hurwitz, yet arbitrarily rapid switching preserves the
+rotation in the limit. To bound every signal we estimate the
+transfer between consecutive projections and then sum over the
+possible projection times. A two-dwell period of the averaged
+system gives the matching lower bound.
+
+\subsection{Four rational modes}\label{sec:four}
+We use complex coordinates, with imaginary unit $\mathrm i$. Replacing
+each complex entry by its real $2$-by-$2$ matrix preserves Euclidean
+operator norms and spectral radii. We keep the notation of
+\eqref{eq:virtual} for the seven pairs of coordinates. Write
+\[
+ J_0=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+ D_0=-I_2+\omega J_0,\qquad \omega=g=1/8.
+\]
+Choose $\eta_1,\eta_2\in\mathbb Q(\mathrm i)$ by
+\begin{equation}\label{eq:Vchoice}
+ \tfrac12(\eta_2 I_2-\eta_1 J_0)=(D_0+\mathrm i I_2)^{-1},
+ \qquad V=\begin{pmatrix}0&\eta_1\\0&\eta_2\end{pmatrix}.
+\end{equation}
+Let $\mathcal V$ on $\mathbb C^{14}$ map $e$ to $f$ by $V$ with
+all other blocks zero. We use two properties of this choice.
+First, $\mathcal VQ=0$, since $J$ initializes $e$ along the first
+axis. Second,
+\begin{equation}\label{eq:anti}
+ V(D_0+\mathrm i I_2)=I_2+E,\qquad EJ_0=-J_0E .
+\end{equation}
+Indeed $V-(\eta_2 I_2-\eta_1 J_0)/2$ anticommutes with $J_0$ and
+$D_0+\mathrm i I_2$ commutes with it.
+
+\begin{construction}\label{con:four}
+For $\sigma\in\{+,-\}$ and $j\in\{0,1\}$ set
+\begin{equation}\label{eq:fourmatrices}
+ \begin{gathered}
+ C_\pm=\begin{pmatrix}0&\pm1\\ \mp1&-1\end{pmatrix},\qquad
+ A_0=F,\qquad A_1=Q-I_{14},\\
+ D_{\sigma j}=\mathrm i I_{28}+C_\sigma\otimes I_{14}+I_2\otimes A_j,
+ \qquad K=\mathrm i g I_{28}+I_2\otimes\mathcal V .
+ \end{gathered}
+\end{equation}
+With slow and fast variables $y,w\in\mathbb C^{28}$ take
+\begin{equation}\label{eq:continuousmodes}
+ \dot y=-y+K D_{\sigma j}z,\qquad
+ \e\dot w=D_{\sigma j}z,\qquad z=w+y .
+\end{equation}
+There are no resets, and the coordinates of \eqref{eq:original} are
+the real and imaginary parts of $y$, then those of $w$.
+\end{construction}
+
+The eigenvalues of $C_\pm$ have real part $-1/2$ and
+$\alpha(A_j)=0$, so each $D_{\sigma j}$ is Hurwitz. The equilibrium
+graph is $z=0$ and the slow generator is $-I$. Every fast transfer
+preserves $y$. Hence every jump in both reductions is the identity
+and $\lb=\lt=-1$.
+
+In fast time, switching among the homogeneous equations
+$v'=D_{\sigma j}v$ gives maximal Lyapunov exponent zero.
+Up to a scalar of modulus one, each transition is the tensor product of the
+transitions for $C_\sigma$ and $A_j$. The first is contractive
+since $C_\pm+C_\pm^\top\le0$. For the second, the identity
+$\E^{t(Q-I)}=\E^{-t}I+(1-\E^{-t})Q$ reduces the estimate to
+products of $\E^{sF}$ and $Q$. In \eqref{eq:compressed} at $\e=0$
+the matrices are triangular with diagonal in $[0,1]$ and off-diagonal
+entry bounded in modulus by $s$. Since the exterior flows are
+bounded, the norms grow at most linearly in total time. Conversely,
+with $j=0$ fixed, equal alternation of the signs approximates the
+flow with $C_\sigma$ replaced by $\bar C=(C_++C_-)/2=\diag(0,-1)$,
+by the product formula for matrix exponentials. This flow has
+spectral radius one at all times.
+
+In the full fast system at $\e=0$ we have $y'=0$ and
+$z'=D_{\sigma j}z$. Thus $\theta(0)=0$. Since every $R_i=I$,
+we can place a mark at any observation time without changing the
+transfer. Hence $\chi=\theta(0)=0$.
+
+\subsection{The scaled equations}\label{sec:rescale}
+We separate the effect of the slow decay from the perturbation
+of the fast block. In fast time, write $D=D_{\sigma j}$ and put
+$d_0=y-\e K w$. Then
+\[
+ z'=(I+\e K)D z-\e y,\qquad d_0'=-\e y,\qquad
+ y=(I+\e K)^{-1}(d_0+\e K z).
+\]
+For the rest of the proof of Theorem~\ref{thm:nojumps} set
+\[
+ \delta=\sqrt{\e},\quad \ell=\log(1/\delta),\quad
+ p=P(\omega\ell),\quad h=1+\mathrm i g\e .
+\]
+On $\mathbb C^{14}$ let $S_\delta$ multiply the first components
+of $x,a,b$ and both components of $e$ by $\delta$, leaving all
+other coordinates unchanged. Write $W_\delta=\diag(\delta,1)$.
+Then $S_\delta J=J W_\delta$ and
+\[
+ H_\delta=W_\delta H S_\delta^{-1},\qquad
+ Q_\delta=S_\delta Q S_\delta^{-1}=J H_\delta .
+\]
+In $H_\delta$ only the coefficient of the first component of $v$
+changes, from $1$ to $\delta$. In particular $H_\delta J=I_2$,
+and all these projections are uniformly bounded. Put
+$A_{0,\delta}=F$ and $A_{1,\delta}=Q_\delta-I$.
+
+Use coordinates $Z=(I_2\otimes S_\delta)z$ and
+$Y=\delta^{-1/2}(I_2\otimes S_\delta)d_0$. We compare the exact
+scaled system with the block diagonal system
+\begin{equation}\label{eq:base4}
+ \begin{aligned}
+ Z'&=\bigl((\mathrm i-g\e)I
+       +h(C_\sigma\otimes I+I\otimes A_{j,\delta})
+       +\delta T_{\sigma j}\bigr) Z,\\
+ Y'&=-\e Y,\qquad
+ T_{\sigma j}=(I_2\otimes\mathcal V)D_{\sigma j}.
+ \end{aligned}
+\end{equation}
+The exact scaled generator and the generator of \eqref{eq:base4}
+differ by $O(\e\sqrt{\delta})$ in norm.
+Indeed the conjugate of $\e K$ is
+$\mathrm i g\e I+\delta I_2\otimes\mathcal V$, of norm $O(\delta)$.
+Also $\mathcal VQ_\delta=\mathcal VQ=0$, so $T_{\sigma j}$ is
+independent of $\delta$. In the expression for $y$, the inverse
+in the scaled coordinates is $I+O(\delta)$. Thus the two errors
+on the diagonal are $O(\e\delta)$ and both off-diagonal blocks
+are $O(\e\sqrt{\delta})$. These changes of norm depend on $\e$
+but leave the exponent at each $\e$ unchanged.
+
+\subsection{An upper bound between projections}\label{sec:gaps}
+Consider the $Z$ equation of \eqref{eq:base4} with the scalar
+$\mathrm i-g\e$ removed. During intervals with $j=1$ we expand the
+evolution due to $h(Q_\delta-I)$ in a series of insertions of
+$Q_\delta$. We first bound the transfer between consecutive insertions.
+
+Let $C_\sigma^\sharp=h C_\sigma-\e^2 I_2$ and let $U(t,u)$ be the
+transition for $C_\sigma^\sharp$. With $P_2=\diag(0,1)$,
+\begin{equation}\label{eq:signenergy}
+ C_\sigma^\sharp+(C_\sigma^\sharp)^*\le -P_2,\qquad
+ \int_0^t\bigl(\norm{P_2U(v,0)}^2+\norm{U(t,v)P_2}^2\bigr)\,dv\le4 .
+\end{equation}
+The star denotes the conjugate transpose. The first inequality
+follows by bounding $4g\e\abs{x_1 x_2}$ by
+$4g^2\e^2\abs{x_1}^2+\abs{x_2}^2$. For the integral, apply the
+energy inequality to each coordinate vector forward and to each
+coordinate covector backward. In particular $U$ is contractive.
+
+We measure all three durations in fast time. On an interval of
+length $t=S+R$, the signal spends time $S$ in $j=0$ and time $R$
+in $j=1$. Denote by $B$ the transfer on this interval with generator
+\begin{equation}\label{eq:gapgen}
+ C_\sigma^\sharp\otimes I+{\bf1}_{\{j=0\}} h I\otimes F
+       +\delta T_{\sigma j}.
+\end{equation}
+We use $\mathcal H=I_2\otimes H_\delta$ and
+$\mathcal J=I_2\otimes J$ for observation and insertion.
+Since $I_2\otimes Q_\delta=\mathcal J\mathcal H$, we need
+$\mathcal H B\mathcal J$ between two projections and $B$ itself
+at the ends of the time interval.
+\begin{lemma}\label{lem:gaps}
+There is a constant $C$ independent of the interval, signal and
+sufficiently small $\e>0$ such that $\norm B\le C(1+\delta R)$ and
+\begin{align}
+ \norm{\mathcal H B\mathcal J}
+ &\le \exp\left(\e p S+\frac{C\e}{\sqrt\ell}(S+R)\right) b_\e(R),
+ \label{eq:gapgrowth}\\
+ b_\e(R)&=1+C\e R^2/\sqrt\ell+
+                C\delta R\,{\bf1}_{\{R>\delta^{-1/4}\}} .\label{eq:gapcost}
+\end{align}
+\end{lemma}
+\begin{proof}
+We expand $B$, estimate the entries of its compression and then
+compare the errors with the decay in each range of $S$.
+
+\step{Step 1. A single insertion}
+Each $T_{\sigma j}$ acts only from the two copies of $e$ to the
+two copies of $f$. The other terms in \eqref{eq:gapgen} preserve
+the $f$ subspace, so no component can return from $f$ to $e$.
+Thus the expansion in $\delta T_{\sigma j}$ stops after one insertion.
+Without an insertion the transfer is $U(t,0)\otimes\E^{h S F}$.
+On $e$ and $f$, a total active time $u$ contributes
+$\E^{h u D_0}$ of norm at most $\E^{-(1-g\omega\e)u}$. Since $U$
+is contractive, integrating the insertion over the interval gives
+\begin{equation*}\tag{\theequation a}\label{eq:oneinsertion}
+ \norm{B-U(t,0)\otimes\E^{h S F}}
+ \le \delta (S+R)\max_{\sigma,j}\norm{T_{\sigma j}}\,
+                         \E^{-(1-g\omega\e)S}.
+\end{equation*}
+This proves the bound for $B$.
+
+\step{Step 2. The compression}
+Without an insertion, $\mathcal H B\mathcal J$ is
+\[
+ U(t,0)\otimes\bigl[(1-h S\E^{-2hS})I_2+
+       \delta h S\E^{-hS}\cos(\omega h S)E_{12}\bigr].
+\]
+An insertion contributes only to the block with matrix unit $E_{21}$
+in the second tensor factor. For $j=0$ the map from $e$ to $f$ is
+$I_2\otimes(I_2+E)+C_\sigma\otimes V$ by \eqref{eq:anti}. The
+first summand contributes a tensor factor $U(t,0)$. In terms of
+elapsed time in $j=0$, its other factor before observation is
+\begin{equation}\label{eq:integralanti}
+ \int_0^S\E^{h(S-u)D_0}(I_2+E)\E^{h uD_0}\du
+ =S\E^{h S D_0}+
+ \E^{-h S}\frac{\sin(\omega h S)}{\omega h}\,E .
+\end{equation}
+Indeed, the integrand for the term involving $E$ contains
+$\E^{\omega h(S-2u)J_0} E$. The first term of \eqref{eq:integralanti}
+gives the cosine in the lower off-diagonal entry.
+
+For an insertion of $C_\sigma\otimes V$ at time $v$, let $u$ be
+the time already spent in $j=0$. Before multiplying by $\delta$,
+we estimate the two tensor factors separately.
+\begin{equation*}\tag{\theequation a}\label{eq:signinsertion}
+ \begin{aligned}
+ \int_{\{0<v<t:\,j(v)=0\}}\norm{U(t,v)C_{\sigma(v)}U(v,0)}\,dv
+     &\le C\min(S,\sqrt S),\\
+ \norm{\E^{h(S-u)D_0}V\E^{huD_0}}
+     &\le \norm V\E^{-(1-g\omega\e)S}.
+ \end{aligned}
+\end{equation*}
+For the first estimate, contractivity gives the bound $CS$.
+Every nonzero entry of $C_\sigma$ is in its second row or second
+column, so \eqref{eq:signenergy} and Cauchy--Schwarz also give
+$C\sqrt S$. The second estimate uses the decay on $e$ and $f$.
+On $j=1$ the insertion is
+$(C_\sigma+(\mathrm i-1)I)\otimes V$ on these coordinates.
+Since $V e_1=0$ and $J$ initializes $e$ along $e_1$, its contribution
+has the additional factor $\min(S,1)$ from the rotation before
+the insertion.
+
+Keeping the first term of \eqref{eq:integralanti} and setting
+$h=1$ in the leading entries gives the real second tensor factor
+\[
+ (1-S\E^{-2S})I_2+\delta S\E^{-S}\cos(\omega S)(E_{12}+E_{21}).
+\]
+Its diagonal is positive and $\norm{U(t,0)}\le1$. Including the
+errors and the other insertions gives, for constants $C,c$,
+\begin{align}
+ \norm{\mathcal H B\mathcal J}
+ &\le 1-S\E^{-2S}+\delta S\E^{-S}\abs{\cos(\omega S)}
+       + C\e S(1+S)\E^{-2S} \notag\\
+ &\quad+C\delta\E^{-(1-c\e)S}
+   \bigl(\e S(1+S)+\min(S,\sqrt S)+ R\min(S,1)\bigr).
+ \label{eq:beforebalance}
+\end{align}
+The terms containing $\e(1+S)$ account for
+replacing $h$ by $1$ in the leading entries, by differentiation
+on the segment from $1$ to $h$.
+
+\step{Step 3. Comparison with the diagonal loss}
+For $S\le\ell/2$ we have $\delta\E^S\le\sqrt\delta$. If also
+$R\le\delta^{-1/4}$, the positive terms after $1-S\E^{-2S}$ in
+\eqref{eq:beforebalance} sum to at most $S\E^{-2S}$ for small $\e$.
+For larger $R$ it suffices to add $C\delta R$. For $S\ge2\ell$,
+the positive terms after $1-S\E^{-2S}$ sum to at most
+$C\e(S+R)/\sqrt\ell$.
+
+It remains to consider $\ell/2\le S\le2\ell$. Using
+\[
+ C\delta R\E^{-S}
+ \le S\E^{-2S}/\sqrt\ell+C'\e R^2/\sqrt\ell
+\]
+and $x=\E^{-S}/\delta$, we get the upper bound
+\[
+ 1+\e S\bigl(-(1-C/\sqrt\ell)x^2+
+       x(\abs{\cos(\omega S)}+C/\sqrt\ell)\bigr)
+       +C\e R^2/\sqrt\ell .
+\]
+For $x\ge3$ the expression in parentheses is nonpositive for large
+$\ell$. For $0\le x\le3$ it is at most $p+C'/\sqrt\ell$ by
+\eqref{eq:profile} with $u=S-\ell$, since $-x^2+x|\cos(\omega S)|$
+is nonpositive when $u<0$. This proves \eqref{eq:gapgrowth}.
+\end{proof}
+
+\subsection{Summing over the projection times}\label{sec:sumgaps}
+The factor $b_\e(R)$ in \eqref{eq:gapgrowth} may be large when a
+gap contains a long interval with $j=1$. We use the exponential
+decay of the weights in the expansion to sum over such gaps.
+
+\begin{lemma}\label{lem:upper4}
+In the $(Z,Y)$ coordinates both \eqref{eq:base4} and the exact
+scaled system have transitions bounded in fast time by
+\begin{equation}\label{eq:fullbound4}
+ C\exp\left(\e\left(-g+p+C/\sqrt\ell\right)t\right)
+\end{equation}
+with $C$ independent of the signal, $t\ge0$ and all sufficiently
+small $\e>0$.
+\end{lemma}
+\begin{proof}
+We bound the weights of the ordered projection times and integrate
+over the gaps. The resulting bound must have a uniform prefactor
+so that we can restore the error in the scaled equations.
+
+\step{Step 1. Weights of the projection times}
+In the $Z$ equation of \eqref{eq:base4} we factor out
+$\exp((\mathrm i-g\e+\e^2)t-hR)$. The remaining generator differs
+from \eqref{eq:gapgen} by the term $h\mathcal J\mathcal H$ during
+$j=1$. Let $\nu=\abs h$. The term with $n$ insertions has coefficient
+$h^n$ and involves integration over their ordered times in the $j=1$
+intervals. On the clock that counts only $j=1$ time, the domain
+is the simplex $0<v_1<\cdots<v_n<R$. To bound the norm we take
+absolute values of the complex weights and use
+\[
+ \abs{\E^{-hR}h^n}=\E^{-R}\nu^n
+                  =\E^{(\nu-1)R}\E^{-\nu R}\nu^n .
+\]
+Here $\E^{-\nu R}\nu^n$ is the density of exactly $n$ ordered
+points of a Poisson process of rate $\nu$ on $[0,R]$. We retain
+$\E^{(\nu-1)R}$ outside the integral. Throughout this estimate
+the switching signal is fixed.
+
+\step{Step 2. Integration over gaps}
+For $n\ge1$ the first and last gaps have only one endpoint at an
+insertion. Their norms, including the outer $\mathcal H$ and
+$\mathcal J$, are bounded by $C(1+\delta v)$ for a gap of length $v$
+on this clock. For interior gaps we apply \eqref{eq:gapgrowth}.
+The product of the exponential factors is at most
+$\exp(\e p S+C\e t/\sqrt\ell)$ since $p>0$. We sum the remaining
+factors with an additional discount $\exp(-aR)$, where
+$a=C_1\e/\sqrt\ell$. Define the kernels on $[0,\infty)$ by
+\begin{equation*}\tag{\theequation a}\label{eq:gapkernels}
+ k(v)=\nu\E^{-(\nu+a)v} b_\e(v),\qquad
+ l(v)=C\E^{-(\nu+a)v}(1+\delta v).
+\end{equation*}
+For sufficiently large fixed $C_1$ and small $\e$,
+$\int_0^\infty k(v)\,dv\le1$. Indeed $\nu\E^{-(\nu+a)v}$ has
+integral $\nu/(\nu+a)$ and the other terms contribute at most
+$C_2\e/\sqrt\ell+O(\exp(-\delta^{-1/4}/2))$.
+
+For $n\ge1$ there are $n-1$ interior gaps and two exterior ones.
+For $n=0$ there is only the uncompressed transfer $B$.
+Thus the sum of the discounted integrals is bounded by
+\begin{equation}\label{eq:renew}
+ l(R)+\nu\left(l*\sum_{n\ge0}k^{*n}*l\right)(R),
+\end{equation}
+where $*$ denotes convolution and $k^{*0}$ is unit mass at zero.
+To bound this expression uniformly, interpret $k$ as the density
+of independent successive waiting times, assigning any missing
+mass to infinity. The renewal measure $\sum_{n\ge0} k^{*n}$ gives the
+expected number of visits of the partial sums to each set. At
+each visit to a unit interval, the probability of leaving on the
+next step is at least $\int_1^2 k(v)\,dv$, bounded below uniformly
+in $\e$. A geometric sum therefore bounds the expected number of
+visits. Since $l*l$ decays uniformly exponentially, summation over
+unit intervals bounds \eqref{eq:renew}.
+
+\step{Step 3. The exact scaled system}
+Restoring the discounts and scalar factors gives
+\eqref{eq:fullbound4} for $Z$ since $\nu-1=O(\e^2)$. The $Y$ block
+has rate $-\e$. The generator of the exact scaled system differs
+from the block diagonal generator in \eqref{eq:base4} by
+$O(\e\sqrt\delta)$ in operator norm (Section~\ref{sec:rescale}).
+With the uniform prefactor in \eqref{eq:fullbound4}, variation of
+constants and Gronwall's inequality increase the upper rate by at
+most $C\e\sqrt\delta$.
+\end{proof}
+
+\subsection{A lower bound by periodic alternation}\label{sec:lower4}
+We use a two-dwell period with $C_\sigma$ replaced by $\bar C$.
+For fixed $\e>0$ we alternate the signs on an even number of equal
+subintervals of each dwell. As this number increases, the period
+map converges to that of the averaged system by the product formula,
+since the generators are affine in $C_\sigma$. Thus by periodic
+repetition and continuity of the spectral radius the averaged
+periodic rate is a lower bound for $\ls$.
+
+Take $u$ attaining $p=P(\omega\ell)$ and put
+\[
+ s=\ell+u,\qquad \tau=\log\ell,\qquad t=s+\tau,\qquad
+ r=\E^{-\tau}=1/\ell .
+\]
+By Corollary~\ref{cor:minimum}, $0<r_*^2\le p\le\E^{-u}$, so
+$u$ is uniformly bounded. We take $j=0$ for fast duration $s$,
+then $j=1$ for fast duration $\tau$. Let $N$ on $\mathbb C^{14}$
+map $e$ to $f$ by
+$I_2$ with other blocks zero. Define
+\[
+ M=\E^{s(F+\delta N)},\qquad \zeta_0=\E^{(\mathrm i-g\e)t}.
+\]
+Here $F+\delta N$ is the generator in \eqref{eq:virtual} with
+$\e$ replaced by $\delta$. Thus $\norm M\le1$ by \eqref{eq:driven}.
+
+\begin{lemma}\label{lem:period4}
+In the scaled coordinates the averaged period map is
+\begin{equation}\label{eq:period4}
+ \diag\bigl(\zeta_0(rI+(1-r)Q_\delta)M,\ B_2,\ \E^{-\e t}I\bigr)
+     +O(\e),\qquad \norm{B_2}\le C\E^{-t}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Over the period of fast length $t$, both evolutions in
+Lemma~\ref{lem:upper4} are uniformly bounded since $\e t\to0$.
+This bound also holds after averaging the signs, by the product
+approximation. The two averaged transfers differ by
+$O(t\e\sqrt\delta)=o(\e)$ by variation of constants. We can
+therefore work with \eqref{eq:base4}.
+
+Since $\bar C=\diag(0,-1)$, the $Z$ equation splits into two
+copies. In the first we remove the scalar factor $\zeta_0$ over
+the period and denote the two dwell maps by $M_s$ and $L_\tau$,
+in chronological order. The block of $M_s$ from $e$ to $f$ is $\delta$ times
+\eqref{eq:integralanti} at $S=s$. Since $FN=NF$, omitting the
+term containing $E$ leaves $\E^{s(hF+\delta N)}$. The omitted term
+has norm at most $C\delta\E^{-(1-c_0\e)s}$ for a constant $c_0$.
+For $\xi$ on the segment from $1$ to $h$, the derivative
+$\partial_\xi\E^{s(\xi F+\delta N)}=sF\E^{s(\xi F+\delta N)}$
+vanishes on the $x$ coordinates. On each of the coordinate pairs
+$(a,b),(c,v),(e,f)$ of \eqref{eq:virtual}, the shear gives the
+derivative bound
+$Cs(1+s)\E^{-(1-c_0\e)s}$.
+Since $\abs{h-1}=g\e$ and $\E^{-s}\le\delta$, we obtain
+\[
+ \norm{M_s-M}\le C\bigl(\e s(1+s)+\delta\bigr)
+             \E^{-(1-c_0\e)s}=O(\e).
+\]
+
+The second dwell has generator $h(Q_\delta-I)+\delta T$ with
+$T=(\mathrm i-1)\mathcal V$. Since $TQ_\delta=T^2=0$,
+\begin{equation*}\tag{\theequation a}\label{eq:seconddwell}
+ L_\tau=\E^{-h\tau}(I+\delta\tau T)+(1-\E^{-h\tau})Q_\delta
+      +\delta\left(\int_0^\tau h w\E^{-h w}\,dw\right) Q_\delta T .
+\end{equation*}
+The integral is bounded and $\norm{T M_s}=O(\delta)$ since $T$
+acts only on the decaying $e$ coordinates. Also
+$\abs{\E^{-h\tau}-r}\le g\e\tau\E^{-\tau}$. Consequently
+$L_\tau M_s=(rI+(1-r)Q_\delta)M+O(\e)$.
+In the second copy we have an extra factor $\E^{-ht}$. After
+removing it the first insertion matrix from $e$ to $f$ is
+$V(D_0+(\mathrm i-1)I_2)$ and the second is $(\mathrm i-2)V$.
+On the first dwell the insertion contributes at most
+$C\delta s\E^{-(1-g\omega\e)s}$ by the estimate leading to
+\eqref{eq:oneinsertion}. On the second, \eqref{eq:seconddwell}
+still holds with $T=(\mathrm i-2)\mathcal V$. Both maps are
+uniformly bounded, giving the asserted bound for $B_2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nojumps}]
+Lemma~\ref{lem:upper4} gives the upper bound. For the lower bound
+we locate an eigenvalue of \eqref{eq:period4} at scale $\e s$.
+We must therefore control the error in the two-dimensional
+compression on a smaller scale.
+
+Write \eqref{eq:period4} as
+\[
+ B+\zeta_0(1-r)\widehat J\,\widehat H,\qquad
+ B=B^0+O(\e),\qquad
+ B^0=\diag(\zeta_0 rM,B_2,\E^{-\e t}I),
+\]
+where $\widehat J$ acts by $J$ into the first block and
+$\widehat H$ acts on that block by $H_\delta M$. Put
+$\mu=1+\e s\xi$ and $\zeta=\zeta_0\mu$. On the complex disk
+$\abs{\xi-p}\le r_*^2/2$ the first two blocks of
+$(\zeta I-B^0)^{-1}$ are bounded. The third is $O(1/(\e s))$
+since $\abs{\zeta}\ge\E^{-g\e t}$ and $g<1$. Thus $\zeta I-B$ is
+invertible by a Neumann series with ratio $O(1/s)$. On the first
+diagonal block its inverse differs from the resolvent of $B^0$ by
+only $O(\e)$, since both outer resolvents in the series are
+bounded on that block.
+
+Factoring out $\zeta I-B$ in the characteristic determinant leaves
+the determinant of
+\begin{align}
+ I_2-\zeta_0(1-r)\widehat H(\zeta I-B)^{-1}\widehat J
+ &= I_2-(1-r)\sum_{k\ge1}r^{k-1}\mu^{-k} H_\delta M^k J
+      +O(\e). \label{eq:resolvent4}
+\end{align}
+From \eqref{eq:virtual} and the scaling,
+\begin{align*}
+ H_\delta M^k J
+ &=(1-ks\E^{-2ks})I_2
+       +\delta ks\E^{-ks}\cos(k\omega s)(E_{12}+E_{21}),\\
+ H_\delta M J&=I_2+\e s D_*,\\
+ D_*&=-\E^{-2u}I_2+\E^{-u}\cos(\omega s)(E_{12}+E_{21}).
+\end{align*}
+Since $\norm{H_\delta M^kJ-I_2}\le2k\e s$, the terms with $k\ge2$
+after subtraction of $I_2$ inside the sum contribute $O(r\e s)$.
+The scalar coefficient of $I_2$ in the part subtracted is
+$(1-r)/(\mu-r)$. Thus \eqref{eq:resolvent4} divided by $\e s$ equals
+\[
+ \xi I_2-D_*+O(1/\ell)
+\]
+uniformly on the disk. The larger eigenvalue of $D_*$ is $p$ and
+the smaller is negative. On the circle
+$\abs{\xi-p}=\ell^{-1/2}$ the modulus of
+$\det(\xi I_2-D_*)$ is at least $r_*^2/(2\sqrt\ell)$ for large
+$\ell$, whereas the error in the determinant is $O(1/\ell)$.
+By Rouch\'e's theorem the perturbed determinant has a zero inside.
+The corresponding eigenvalue $\zeta$ gives
+\[
+ \ls\ge\frac{\log\abs{\zeta}}{\e t}
+    =-g+\frac{s}{t}\left(p+O(\ell^{-1/2})\right)
+    =-g+p+O(\ell^{-1/2}).\qedhere
+\]
+\end{proof}
+
+\input{paper/negative}
+
+\subsection{Undecidability without impulses}\label{sec:continuousdecision}
+By alternating $C_+$ and $C_-$ for equal times as in
+Sections~\ref{sec:four} and~\ref{sec:lower4}, we approximate the
+flow for $\bar C=\diag(0,-1)$. We realize a discrete matrix
+product on its neutral component. In \eqref{eq:six} the coefficient
+of $D_{\sigma j}z$ in the slow equation is $\mathrm i I$ in place
+of the matrix $K$ in \eqref{eq:continuousmodes}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:decision4}]
+In \cite[proof of Theorem 6.2, Step 1, (6.4)--(6.5)]{Aligned},
+two projections onto the diagonal alternate with a projection
+onto the first summand to encode matrix products. Here we project
+onto either of two graphs and then back onto the diagonal. For the
+input $B_0,B_1$ of Lemma~\ref{lem:gate} define
+\[
+ Q_i(x,y)=(x,B_i x)\quad(i=0,1),\qquad Q_*(x,y)=(y,y).
+\]
+Since $Q_i Q_j=Q_i$ for $i,j\in\{0,1\}$ and $Q_*^2=Q_*$, we
+can reduce a cyclic product to an alternating product or a single
+projection without changing its nonzero eigenvalues. On the
+diagonal each $Q_*Q_i$ acts by $B_i$. Hence some product of the
+projections has spectral radius greater than one exactly when
+some product of the $B_i$ does.
+
+We use the six fast blocks and physical equations
+\begin{equation}\label{eq:six}
+ \begin{gathered}
+ D_{\sigma j}=\mathrm i I+C_\sigma\otimes I+I_2\otimes(Q_j-I),
+ \qquad j\in\{0,1,*\},\quad \sigma\in\{+,-\},\\
+ \dot y=-y/2+\mathrm i D_{\sigma j}z,\qquad
+ \e\dot w=D_{\sigma j}z,\qquad z=w+y .
+ \end{gathered}
+\end{equation}
+As in Construction~\ref{con:four} the fast blocks are Hurwitz and
+the real matrices are rational. Both slow exponents are $-1/2$.
+
+\step{Case $\widehat\rho(B_0,B_1)>1$}
+By \eqref{eq:discretebw} some input product has spectral radius
+greater than one, so we can choose a projection product with this
+property. Replacing each $Q_j$ by
+$\E^{v(Q_j-I)}$ preserves the strict inequality for large enough $v$.
+At $\e=0$ the mean $\bar C=\diag(0,-1)$ has a neutral first
+component. As in Section~\ref{sec:lower4}, we fix the durations
+and approximate the mean by finitely many alternations on each
+dwell. At $\e=0$ the transfer of the resulting fixed word has
+spectral radius greater than one. By continuity the spectral
+radius still exceeds one by a fixed margin for all small $\e$.
+Repetition gives $\ls\to+\infty$.
+
+\step{Case $\widehat\rho(B_0,B_1)\le1$}
+We take a maximal invariant flag for the real algebra generated
+by the projections. All their products
+are bounded on each block by \eqref{eq:trace}, since all products
+have spectral radius at most one and we may use products for the
+basis matrices. The corresponding flag, complexified and repeated
+in each tensor component of $y,w$, is invariant in \eqref{eq:six}.
+It suffices to bound rates on its diagonal blocks by
+\eqref{eq:bw}. On one such block use
+$Y=\e^{-1/2}(y-\e\mathrm i w)$ and $z$ in fast time.
+Since $(1+\e\mathrm i)y=\sqrt\e\,Y+\e\mathrm i z$, the generator
+differs by $O(\e^{3/2})$ from
+\[
+ Y'=-\e Y/2,\qquad
+ z'=\bigl((\mathrm i-\e)I+
+   (1+\mathrm i\e)(C_\sigma\otimes I+I_2\otimes(Q_j-I))\bigr)z .
+\]
+The tensor factor with $C_\sigma$ is bounded by $\E^{2\e^2 t}$
+by the energy estimate of \eqref{eq:signenergy} with $g=1$ and
+discount $2\e^2$. For the other tensor factor expand the evolution
+by insertions of $(1+\mathrm i\e)Q_j$ after factoring out
+$\E^{-(1+\mathrm i\e)t}$. Since projection products are bounded
+by some $M$ on this block, the norm is at most
+\[
+ M\E^{-t}\sum_{k\ge0}\frac{(\abs{1+\mathrm i\e}t)^k}{k!}
+   =M\E^{(\sqrt{1+\e^2}-1)t}.
+\]
+Thus the block diagonal evolution is bounded by $C\E^{-\e t/2}$
+for small $\e$. Variation of constants for the error term gives
+$\ls\le-1/2+O(\sqrt\e)$ in physical time. Lemma~\ref{lem:single}
+gives the matching lower limit.
+
+\step{(1)}
+We take the direct sum of \eqref{eq:six} and the four modes of
+Construction~\ref{con:four}, mapping the six labels onto the four
+by a fixed surjection. Each component still admits every signal,
+and both reductions have exponent $-1/2$. By Theorem~\ref{thm:nojumps},
+the larger of the two exponents has an extended limit exactly when
+$\widehat\rho(B_0,B_1)>1$.
+
+\step{(2)}
+For \eqref{eq:six} alone, $\lim_{\e\downarrow0}\ls=\lb=-1/2$
+exactly when $\widehat\rho(B_0,B_1)\le1$.
+
+\step{(3)}
+For \eqref{eq:six}, eventual exponential stability holds exactly
+when $\widehat\rho(B_0,B_1)\le1$.
+\end{proof}

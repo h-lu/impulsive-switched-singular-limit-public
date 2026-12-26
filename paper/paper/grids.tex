@@ -1,0 +1,388 @@
+\section{The cluster interval for arbitrary compact data}\label{sec:grids}
+
+When fast products are unbounded on an irreducible $\B$-block,
+Theorem~\ref{thm:flags} need not give a limit. In
+Theorem~\ref{thm:osc}, for instance, a small perturbation of a
+shear produces spectral growth. We determine both endpoints by
+estimating $\ls$ uniformly in $\e$, first from traces over fixed
+physical horizons and then from products on grids in fast time.
+
+Let $(F_i,G_i,R_i)$ range over a nonempty compact family with
+bounded reset products. For a bounded family we take its closure
+without changing any supremum. These hypotheses suffice for the
+trace and grid estimates and the strict sign tests. We reinstate
+the Hurwitz hypothesis for the slow--fast applications. Unbounded
+reset products give $\ls=+\infty$ for every $\e>0$ by
+Section~\ref{sec:rates}.
+
+\input{paper/trace}
+
+\subsection{A sequence of algebraic problems}\label{sec:gridtest}
+To retain the cycles from Section~\ref{sec:horizon}, we discretize
+the flows and keep every reset, even for dwells shorter than a
+grid cell. For $0\le z\le1$, recall that
+$\theta(z)$ is the fast-time exponent for the generators
+$H_i(z)=F_i+zG_i$ and resets $R_i$. For $z>0$ the physical exponent
+is $\theta(z)/z$.
+\begin{construction}\label{con:grid}
+For $0\le z\le1$ and an integer $m\ge2$ put
+\begin{equation}\label{eq:gridscale}
+ T=m^2,\qquad N=m^{4d^2+2},\qquad h=T/N,\qquad
+ E_i=I+h H_i(z).
+\end{equation}
+Take all compositions $n_1+\cdots+n_l=N$ into positive integers and
+all labels $i_1,\ldots,i_l$. A grid product has the form
+\begin{equation}\label{eq:gridword}
+ D_l E_{i_l}^{n_l}D_{l-1} E_{i_{l-1}}^{n_{l-1}}
+                 \cdots D_1 E_{i_1}^{n_1} D_0 ,
+\end{equation}
+where $D_0\in\Rs$, $D_j\in\Rs R_{i_j}$ for $1\le j<l$, and
+$D_l\in\{I\}\cup\Rs R_{i_l}$. Write $\mathcal G_m(z)$ for the maximum
+Euclidean operator norm of these products. Let $\mathcal G_{m,k}(z)$
+denote the same maximum with each occurrence of $\Rs$ replaced by
+all reset strings of length at most $k$, including $I$.
+\end{construction}
+Here $\Rs R_i=\{W R_i:W\in\Rs\}$. Thus if the label changes, the
+outgoing reset is compulsory. A cell boundary with no mark simply
+continues the same dwell.
+
+For $n\ge2$ set $I_n=[1/(n+1),1/n]$. At $m=n$ and $z\in I_n$
+the fast duration is $T=n^2$ and the physical duration is
+$zn^2\in[n^2/(n+1),n]$. With $N,h$ from \eqref{eq:gridscale},
+we estimate the physical rate and its extrema on $I_n$ by
+\begin{equation}\label{eq:array}
+ v_n(z)=\frac{\mathcal G_n(z)^{1/N}-1}{h z},\qquad
+ l_n=\min_{z\in I_n}v_n(z),\qquad u_n=\max_{z\in I_n}v_n(z).
+\end{equation}
+All maxima and minima are over compact sets. For fixed $m$ the
+functions $\mathcal G_{m,k}$ increase uniformly to $\mathcal G_m$
+on $[0,1]$. Maximization over a fixed compact set gives continuity,
+and density of finite strings gives pointwise convergence. The
+convergence is uniform by monotonicity and compactness.
+
+For finitely many rational modes and fixed $m,k$, we can express
+the truncated problems by real polynomial equalities and inequalities.
+We use a unit vector for the norm and a nonnegative $N$th root in
+\eqref{eq:array}. For fixed $m$ the same holds without truncation
+given a semialgebraic description of $\Rs$. To run these tests we
+need the coefficients in an effective form, for instance as rationals
+or as real algebraic numbers specified by defining polynomials and
+isolating intervals.
+
+The next estimate controls the loss of accuracy from dividing a
+fast rate by $z$. We will also use the estimate for $\mathcal G_m$
+at fixed $z$ while increasing $m$.
+
+\begin{theorem}\label{thm:grid}
+Under the assumptions of this section we have the uniform estimates
+\begin{align}
+ \tfrac12\E^{\theta(z)m^2}
+ \ \le\ \mathcal G_m(z)&\ \le\ m^{2d^2}\E^{\theta(z)m^2}
+   &&(0\le z\le1,\ m\text{ sufficiently large}),\label{eq:gridbound}\\
+ \sup_{z\in I_n}\abs{v_n(z)-\theta(z)/z}
+       &= O\bigl((\log n)/n\bigr).\label{eq:griderror}
+\end{align}
+The cluster set of $\ls$ as $\e\downarrow0$ is the entire extended
+interval
+\begin{equation}\label{eq:endpoints}
+ [\lambda_-,\lambda_+]=[\liminf_n l_n,\ \limsup_n u_n].
+\end{equation}
+\end{theorem}
+
+\subsection{A polynomial bound after discounting}\label{sec:poly}
+In the proof of Theorem~\ref{thm:grid} we compare exact transfers
+with grid products after discounting at rate $\theta(z)$. Each
+insertion of a local error splits one exact product in two. If $U$
+bounds all discounted exact products up to time $T$, the resulting
+error is of order $U^2 T^2/N$ for the grids in \eqref{eq:gridscale}
+(see \eqref{eq:gridloss}). We therefore need a polynomial bound
+on $U$ uniform in $z$.
+
+Let $M_z(S)$ be the supremum of the norms of fast transitions of
+duration $S$. For $S>0$ we include the zero-duration limits described
+after \eqref{eq:completed}. We can split any signal into two
+admissible pieces by assigning a mark at the cut to the first piece.
+This gives submultiplicativity even though arbitrary pieces need
+not concatenate. Hence $M_z(S)\ge\E^{\theta(z)S}$ by considering
+multiples of $S$ and a bounded remainder.
+
+We use the following discrete estimate of Colbrook and
+Stepaniants~\cite[Theorem 2.1, (2.2)]{CS}. If a bounded nonempty family of
+$d\times d$ matrices has joint spectral radius one and all its
+Euclidean norms are at most $L$, then all products of length $k\ge1$
+have norm at most $\Theta_d(Lk)^{d-1}$, where
+\[
+ \Theta_d=d\left(\frac{2\E d^2}{d-1}\right)^{d-1}\quad(d\ge2).
+\]
+This holds also for infinite and reducible families. We use it
+for a different family of completed words for each horizon and
+parameter.
+
+\begin{lemma}\label{lem:poly}
+There is a constant $C_0$ independent of $z$ such that
+\begin{equation}\label{eq:poly}
+ \E^{\theta(z)S}\le M_z(S)\le
+ C_0(1+S)^{d^2-1}\E^{\theta(z)S}\qquad(S>0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $K,M\ge1$ with $\norm{H_i(z)}\le K$ and $\norm W\le M$
+for all $i,z$ and $W\in\Rs$. By \eqref{eq:resetnorm} with $K_R=M$
+and the constant signals, $-K\le\theta(z)\le MK$. Subtract
+$\theta(z)I$ from the generators. They now have norms at most
+$K'=(1+M)K$ and spectral abscissae at most zero.
+Every discounted word of duration below $1$ has norm at most
+$C_1=M\E^{M K'}$. Every uninterrupted discounted flow of length
+$s\le S$ has norm at most $C_2(1+S)^{d-1}$, with
+$C_2=\E^{2K'}$. Indeed, in a complex Schur basis the diagonal
+evolution is contractive. The strictly upper triangular part has
+norm at most $2K'$. Only terms with $0\le j\le d-1$ insertions of
+this part can be nonzero, so the bound follows from
+$\sum_{j=0}^{d-1}(2K'S)^j/j!\le C_2(1+S)^{d-1}$.
+
+We group successive completed dwells until their duration first
+reaches $1$, then start a new group. Each group has a prefix of
+length less than $1$ and a last dwell with its reset, so its norm
+is at most
+\[
+ L=C_1 M C_2(1+S)^{d-1}.
+\]
+Consider all such groups of duration at most $S$, together with
+$I$. Periodic repetition before discounting shows that every
+product has spectral radius at most one. Since $I$ belongs to the
+family, \eqref{eq:discretebw} gives joint spectral radius one.
+For $1\le k\le S$ complete groups, the product norm is at most
+$\Theta_d(Lk)^{d-1}$ by \cite[Theorem 2.1, (2.2)]{CS}.
+The remaining short word and unfinished flow together have norm
+at most $L$. Thus the discounted norm is at most
+$\Theta_d L^d(1+S)^{d-1}$, even with no complete groups.
+This proves \eqref{eq:poly} with $C_0=\Theta_d(C_1 M C_2)^d$.
+\end{proof}
+
+\subsection{Sampling one time in every cell}\label{sec:sample}
+We compare $M_z(T)$ with $\mathcal G_m(z)$ in two ways. Starting
+from a signal we sample one time in each cell. Starting from a
+grid product we realize its resets at cell boundaries.
+\begin{proof}[Proof of Theorem~\ref{thm:grid}]
+We compare exact and sampled transfers for fixed $z$, first on
+each cell and then over the entire horizon. As in Lemma~\ref{lem:poly},
+let $K,M\ge1$ bound the generator and reset product norms,
+respectively. All constants are independent of $z$.
+
+\step{Step 1. Local error}
+We divide the fast time interval of an arbitrary signal into $N$
+cells of length $h$. Within one cell let $P(v,u)$ denote the pure reset
+transfer from $u$ to $v$ with the original marks. We use local
+coordinates $0\le u\le v\le h$ and include the marks in $(u,v]$. The exact transfer $X$ has expansion
+\begin{equation}\label{eq:cell}
+ X=P(h,0)+\int_0^h P(h,u)H_{i(u)}(z)P(u,0)\du+\Delta .
+\end{equation}
+At order $j$ there are $j+1$ pure reset products, so
+$\norm{\Delta}\le M(MK h)^2\E^{MK h}$ by the ordered integral
+expansion. This bound is independent of the number of marks.
+
+For $u$ uniform in the cell, \eqref{eq:cell} gives
+\[
+ \mathbb E\bigl[P(h,u)E_{i(u)}P(u,0)\bigr]-X=-\Delta .
+\]
+The $O(h^2)$ estimate thus applies to the mean, whereas an
+individual sample may have error of order $h$. We sample the cells
+independently, so the expected product is the product of the
+expectations. Each sampled product has the form
+\eqref{eq:gridword}. Samples from the same marked interval occur in
+consecutive cells. Every completed interval contributes its
+outgoing reset, even if it contains no sample. An unfinished
+interval contributes no reset.
+
+Conversely, fix a grid product with finite reset strings. Replace
+each $E_i$ by $\E^{hH_i(z)}$, retaining the prescribed resets at
+the cell boundaries. The resulting transfer belongs to the closure
+of exact transfers of duration $T$. Within each run the flow
+continues across unmarked boundaries. We assign each reset string
+to the cell on its left, except for an initial string, which goes
+into the first cell. With $P_0,P_1$ the reset products assigned to the two ends of
+the cell, the exponential series gives
+\[
+ \norm{P_1 E_i P_0-P_1\E^{h H_i(z)}P_0}
+ \le M(MK h)^2\E^{MK h}.
+\]
+Closure extends this deterministic comparison to $\Rs$.
+
+\step{Step 2. Global error}
+After multiplication by $\E^{-\theta(z)h}$, both differences
+have norm at most $C_3h^2$, where $C_3=M(MK)^2\E^{2MK}$.
+In the first comparison we expand the product of cell expectations
+about the exact product. In the second we expand the prescribed
+grid product about its exact counterpart.
+Any consecutive string of discounted exact cells has norm at most
+$U=C_0(1+T)^{d^2-1}$ by Lemma~\ref{lem:poly}, including the empty
+string. The term with $j$ error insertions has $j+1$ exact strings.
+Summing over the positions gives
+\begin{equation}\label{eq:gridloss}
+ \abs{\E^{-\theta(z)T}\bigl(\mathcal G_m(z)-M_z(T)\bigr)}
+ \le U\bigl((1+C_3 U h^2)^N-1\bigr).
+\end{equation}
+For the upper bound on $M_z(T)$ we used that the norm of the
+expectation is at most the largest sampled norm. For the upper
+bound on $\mathcal G_m(z)$ each comparison is deterministic.
+
+The right-hand side is $O(U^2 T^2/N)=O(m^{-2})$ by
+\eqref{eq:gridscale}. Inserting \eqref{eq:poly} proves
+\eqref{eq:gridbound}. The constants in \eqref{eq:poly} and
+\eqref{eq:gridloss} also give direct bounds before the asymptotic
+estimate applies.
+
+\step{Step 3. Endpoints}
+The functions $T^{-1}\log\mathcal G_m(z)$ converge uniformly on
+$[0,1]$ to $\theta(z)$ by \eqref{eq:gridbound}. In particular
+$\theta$ is continuous. The logarithms divided by $T$ are uniformly
+bounded for large $m$, so
+\[
+ \frac{\mathcal G_m(z)^{1/N}-1}{h}
+ =\frac{\log\mathcal G_m(z)}{T}+O(h)
+ =\theta(z)+O\bigl((\log m)/m^2\bigr).
+\]
+Dividing by $z\in I_m$ proves \eqref{eq:griderror}. The intervals
+$I_n$ cover a punctured neighborhood of zero, giving the endpoints
+in \eqref{eq:endpoints}. Continuity of $\theta(z)/z$ for $z>0$
+gives every intermediate value as a subsequential limit.
+\end{proof}
+
+\subsection{Rational samples of the parameter}\label{sec:rationalgrid}
+For zero minimum dwell time, continuity of the finite exponent
+on bounded mode sets with a fixed set of resets is given in
+\cite[Remark 7]{CDHMS}. To replace the continuous optimization in
+\eqref{eq:array} by finitely many rational samples, we need a
+modulus of continuity. Here we can compare two evolutions with
+the same signal and resets, varying only the generators.
+
+\begin{corollary}\label{cor:modulus}
+There is a constant $C$ such that
+\begin{equation}\label{eq:holder}
+ \abs{\theta(z')-\theta(z)}\le C\abs{z'-z}^{1/d^2}
+ \qquad(0\le z,z'\le1).
+\end{equation}
+Formula~\eqref{eq:endpoints} still holds if in \eqref{eq:array}
+we use just the endpoints of $I_n$ and the multiples of $n^{-2d^2}$
+in $I_n$.
+\end{corollary}
+\begin{proof}
+Put $p=d^2-1$ and $B=\max_i\norm{G_i}$. Along a fixed signal,
+let $\Phi_z(t,u)$ be the fast transfer from $u$ to $t$, taking the
+initial value after any mark at $u$. Variation of constants gives
+\[
+ \Phi_{z'}(t,0)=\Phi_z(t,0)
+  +(z'-z)\int_0^t\Phi_z(t,u)G_{i(u)}\Phi_{z'}(u,0)\du .
+\]
+The resets are identical in the two evolutions. For $0<\eta\le1$ let
+$A_\eta(t)=C_0(1+t)^p\E^{-\eta t}$. The supremum $X_T$ of
+$\E^{-(\theta(z)+\eta)t}\norm{\Phi_{z'}(t,0)}$ over $0\le t\le T$
+satisfies, by \eqref{eq:poly},
+\[
+ X_T\le\norm{A_\eta}_\infty+
+    \abs{z'-z}B\norm{A_\eta}_1X_T,\qquad
+ \norm{A_\eta}_1\le C_4\eta^{-(p+1)},
+\]
+with $C_4=C_0\int_0^\infty(1+u)^p\E^{-u}\du$. For sufficiently
+close distinct parameters take
+$\eta=(2C_4(1+B)\abs{z'-z})^{1/(p+1)}$. The uniform bound on $X_T$
+implies $\theta(z')\le\theta(z)+\eta$. Interchanging $z,z'$ proves
+\eqref{eq:holder} locally, and boundedness gives the global estimate.
+
+If $z,z'\in I_n$ are at distance at most $n^{-2d^2}$, then
+\[
+ \left|\frac{\theta(z')}{z'}-\frac{\theta(z)}z\right|
+ \le C(n+1)n^{-2}+\norm{\theta}_\infty(n+1)^2 n^{-2d^2}=O(1/n).
+\]
+By \eqref{eq:griderror} the two sampled extrema therefore give the
+same endpoints.
+\end{proof}
+
+We return to \eqref{eq:original} with every $D_i$ Hurwitz.
+To express the scaled limit in \cite[Proposition 1]{HCDMS} in
+terms of the marked exponent $\chi$, observe that completed
+words and constant signals give
+$\theta(0)\ge\max(0,\chi)$. For any
+$r>\max(0,\chi)$, completed products of duration $S$ have norm
+at most $C_r\E^{rS}$ by the definition of $\chi$ and boundedness on
+bounded intervals. The unfinished fast flow is uniformly bounded by
+Lemma~\ref{lem:single}. Hence $\theta(0)\le r$. By continuity
+of $\theta$ in \eqref{eq:holder},
+\begin{equation*}\tag{\theequation a}\label{eq:scaledlimit}
+ \e\ls=\theta(\e)\longrightarrow\theta(0)=\max\{0,\chi\}.
+\end{equation*}
+For $\chi\le0$ we have $\theta(0)=0$, so $\ls$ is the difference
+quotient of $\theta$ at zero. The endpoints in \eqref{eq:endpoints}
+are precisely its lower and upper right Dini derivatives.
+
+\subsection{Strict signs at a zero endpoint}\label{sec:sign}
+When an endpoint is zero, the stability margin may shrink to zero.
+We can still test for a strict sign by refining the grid on each
+fixed parameter interval before moving to the next. For this test
+we return to general triples and drop the Hurwitz assumption.
+\begin{corollary}\label{cor:sign}
+Let $(F_i,G_i,R_i)$ range over a nonempty compact family with
+bounded reset products. The tests on the right are to hold for
+every sufficiently large integer $n$.
+\begin{align}
+ \ls<0\ \text{for all small }\e>0
+ &\ \Longleftrightarrow\
+ \exists m\ge n\quad\max_{z\in I_n}\mathcal G_m(z)\le1/4 ,
+ \label{eq:neg}\\
+ \ls>0\ \text{for all small }\e>0
+ &\ \Longleftrightarrow\
+ \exists m\ge n\quad\min_{z\in I_n}\mathcal G_m(z)>m^{2d^2}.
+ \label{eq:pos}
+\end{align}
+Equivalently, with $\mathcal G_{m,k}$ in place of $\mathcal G_m$,
+the quantifiers after fixing $n$ are
+$\exists m\ge n\ \forall k\ge0$ in \eqref{eq:neg} and
+$\exists m\ge n\ \exists k\ge0$ in \eqref{eq:pos}. In each case
+the chosen integers must work throughout $I_n$.
+\end{corollary}
+\begin{proof}
+A strict sign on a fixed $I_n$ gives a uniform margin for $\theta(z)$
+by continuity. As $m\to\infty$, the exponential in \eqref{eq:gridbound}
+dominates the polynomial factor, proving the respective tests.
+Conversely, wherever $\theta(z)\ge0$ we have $\mathcal G_m(z)\ge1/2$
+for all sufficiently large $m$, uniformly in the point. Wherever
+$\theta(z)\le0$ the upper bound is $m^{2d^2}$. Since $m\ge n$,
+each test excludes both zero and the opposite sign for every
+sufficiently large index. The assertions for finite strings follow
+from the uniform monotone convergence after \eqref{eq:array}.
+\end{proof}
+
+We apply these tests to \eqref{eq:original} with every $D_i$
+Hurwitz and $\Rs$ bounded. If $\lb<0$, the traditional reduction
+is exponentially stable. The full system is eventually exponentially
+stable if and only if \eqref{eq:neg} holds. The prefactor and decay
+rate may depend on $\e$. Theorem~\ref{thm:potential} gives the test
+for a common estimate.
+
+If $\lb\ge0$, the traditional reduction is not exponentially stable.
+For the full system, absence of exponential stability for all
+sufficiently small $\e>0$ means that $\ls\ge0$ for all such $\e$.
+This is equivalent to
+\[
+ \min_{z\in I_n}\mathcal G_m(z)\ge1/2
+ \qquad\text{for all sufficiently large }n\text{ and all }m\ge n .
+\]
+Indeed, \eqref{eq:gridbound} gives this bound when $\theta(z)\ge0$.
+At any fixed $z$ with $\theta(z)<0$ it gives
+$\mathcal G_m(z)\to0$ as $m\to\infty$.
+
+Two one-mode systems illustrate the distinction at zero. We fix
+$c=1$ in one system and $c=-1$ in the other. Let $x,y\in\R^2$,
+let $J$ be rotation through $\pi/2$, and take
+\[
+ \dot x=(1-c)Jx+cJy,\qquad \e\dot y=x-y,\qquad R=I.
+\]
+Both slow exponents are zero. Identifying the plane with $\mathbb C$,
+the equation for the eigenvalue near $\mathrm i$ is
+\[
+ (\xi-\mathrm i(1-c))(1+\e\xi)-\mathrm i c=0 .
+\]
+The derivative in $\xi$ at $(\xi,\e)=(\mathrm i,0)$ equals one.
+Implicit differentiation gives $\xi=\mathrm i+c\e+O(\e^2)$.
+The other root has real part $-1/\e+O(\e)$ by the sum of the two
+roots. Consequently $\ls=c\e+O(\e^2)$.

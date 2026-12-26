@@ -1,0 +1,7 @@
+Single-mode finite witness at epsilon = 2^-70, with the original 124 rows.
+Use 2^140 fast spacings of 36 log(2)/2^140, then one of log(3).
+One period in physical time is epsilon times (36 log(2)+log(3)).
+On the reset image, the short transfer raised to 2^210 and the long
+transfer raised to 2^72 each have infinity norm below 1/10.
+The mixed period has a positive real multiplier above exp(0.07 times
+the physical period). Its periodic rate therefore exceeds 0.07.

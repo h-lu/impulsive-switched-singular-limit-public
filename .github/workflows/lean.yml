@@ -1,0 +1,40 @@
+name: Lean
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check the paper and statement digests
+        run: |
+          sha256sum --check SHA256SUMS
+          make -C paper verify
+          python3 lean/check.py
+      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        with:
+          lake-package-directory: lean
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'false'
+          use-github-cache: 'false'
+      - name: Build and inspect all three proofs
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t modules < <(git grep -h -E '^(public )?import Mathlib\.' -- '*.lean' | awk '{print $NF}' | sort -u)
+          test "${#modules[@]}" -gt 0
+          lake exe cache get "${modules[@]}"
+          lake build Results.Challenge Results.Solution
+          python3 check.py --axioms
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json

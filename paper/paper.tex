@@ -1,0 +1,82 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,graphicx,booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Singular limits of maximal Lyapunov exponents under arbitrary impulsive switching},
+ pdfauthor={Haibo Lu},
+ pdfkeywords={singular perturbation, impulsive switched system, Lyapunov exponent, averaging, product boundedness}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\alg}{alg}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\varepsilon}
+\newcommand{\E}{\mathrm e}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\ds}{\,\mathrm ds}
+\newcommand{\dr}{\,\mathrm dr}
+\newcommand{\du}{\,\mathrm du}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\K}{\mathcal K}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Ss}{\mathcal S}
+\newcommand{\Rs}{\mathcal R}
+\newcommand{\Ts}{\mathcal T}
+\newcommand{\Ds}{\mathcal D}
+\newcommand{\ls}{\lambda_\e}
+\newcommand{\lb}{\bar\lambda}
+\newcommand{\lt}{\widetilde\lambda}
+\newcommand{\fl}{\underline\lambda}
+\newcommand{\fu}{\overline\lambda_{\!*}}
+\newcommand{\step}[1]{\par\noindent\textbf{#1.}\enspace}
+\title[Singular limits under impulsive switching]{Singular limits of maximal Lyapunov exponents under arbitrary impulsive switching}
+\author{Haibo Lu}
+\thanks{Shanghai Institute of Technology.}
+\date{December 24, 2026}
+\begin{document}
+\begin{abstract}
+Does the maximal Lyapunov exponent of a switched linear slow--fast
+system converge as the time-scale ratio vanishes? We assume Hurwitz
+fast blocks and allow arbitrarily short dwells, resets and changes
+of splitting. We construct two rational modes whose fast system
+has zero growth rate per unit fast time at switching marks. Both slow
+reductions, with and without intervening fast transitions, have
+exponent $-1$. Yet in physical time the exponent has a cluster
+interval containing both signs.
+One rational mode with an idempotent reset and four rational modes
+without resets yield the same interval. For bounded products of fast
+flow--reset pairs we prove convergence and characterize the limit
+by a norm and a Lipschitz function. With bounded reset products,
+traces at marks over fixed horizons and individual spectral abscissae
+determine the cluster interval. For rational data of variable
+dimension, convergence is undecidable even with all cluster values
+in $[-1/2,-1/4]$.
+\end{abstract}
+\maketitle
+\input{paper/introduction}
+\input{paper/products}
+\input{paper/oscillations}
+\input{paper/variations}
+\input{paper/reduction}
+\input{paper/grids}
+\input{paper/decision}
+\appendix
+\input{paper/continuous}
+\input{paper/timing}
+\section*{Use of AI}
+OpenAI's ChatGPT and Codex (GPT-6.3 Astra) were used to assist in developing mathematical arguments, preparing and revising the manuscript, checking portions of the proofs, and preparing reproducible computational materials. The mathematical conclusions are based on the arguments presented in the paper. The author takes responsibility for the manuscript.
+\input{paper/references}
+\end{document}

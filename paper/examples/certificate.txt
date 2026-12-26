@@ -1,0 +1,9 @@
+Exact rational comparisons for the oscillator
+1.193485440671724636 < v_* < 1.193485440671724637
+0.001702981126830401 < min P < 0.001702981126830402
+-0.123297018873169599 < liminf lambda < -0.123297018873169598
+limsup lambda = 1/8 by the analytic maximization
+For the two-mode example, the constant estimates hold up to epsilon=1/256.
+lambda(2^-36) < -1/16 and lambda(2^-70) > 1/16
+At epsilon=1/256 the word of length 2^22 has an expanding real multiplier.
+These comparisons use the formulas and analytic inequalities in Section 3.

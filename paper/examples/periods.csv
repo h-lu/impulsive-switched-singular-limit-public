@@ -1,0 +1,4 @@
+word,negative_log2_epsilon,offset_from_ell,modulus_minus_one,rate
+impulsive_finite,8,log(2),0.0010622644537934344,0.078423565459130365
+continuous_mean_first_block,36,5/2,-2.5640643260854523e-11,-0.10068345326226394
+continuous_mean_first_block,70,log(2),1.9106530812804495e-21,0.080153873427920203

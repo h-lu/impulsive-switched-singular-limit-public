@@ -1,0 +1,177 @@
+\subsection{Traces over a fixed physical horizon}\label{sec:horizon}
+A shear may have large norm and spectral radius one. For a
+periodic lower bound we use $\abs{\tr Y}/d\le\rho(Y)$.
+An upper bound must also account for the individual spectral
+abscissae. If all $R_i=0$, every nonempty completed word has
+trace zero, yet the exponent is the largest of these abscissae.
+
+For a completed word $w$ of physical duration $t_w$ let $Y_w$ be
+its matrix at parameter $\e$, as in \eqref{eq:completed} with
+$H_i=F_i/\e+G_i$. For $T>0$ and $b\in\R$ put
+\begin{equation}\label{eq:tracecost}
+ \begin{aligned}
+ a_\e&=\max_i\alpha(H_i),&
+ D_\e(T,b)&=\sup_{0\le t_w\le T}
+               \E^{-b t_w}\frac{\abs{\tr Y_w}}d,\\
+ b_\e(T)&=\max\left\{a_\e,\ \sup_{0<t_w\le T}
+            \frac1{t_w}\log\frac{\abs{\tr Y_w}}d\right\}.
+ \end{aligned}
+\end{equation}
+The empty word gives $D_\e(T,b)\ge1$. Both suprema allow
+arbitrarily many marks. We use $b_\e(T)$ to approximate $\ls$
+and $D_\e(T,b)$ to test an upper bound $b$. Write $x_+=\max(x,0)$.
+
+\begin{theorem}\label{thm:horizon}
+Let $C_d=2d^4(2\log(2^{10}d^6)+d\log(2d))$.
+For every $\e,T>0$ and $b\in\R$ we have
+\begin{align}
+ 0\le\ls-b_\e(T)&\le C_d/T,\label{eq:horizon}\\
+ \frac{\log D_\e(T,b)}T\le(\ls-b)_+
+ &\le (a_\e-b)_++\frac{C_d+4d^4\log D_\e(T,b)}T.
+ \label{eq:tracegrowth}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+The lower bounds follow from $\abs{\tr Y_w}/d\le\rho(Y_w)$,
+periodic repetition and constant signals. In particular $b_\e(T)$
+is finite and $D_\e(T,b_\e(T))=1$. Thus it suffices to prove the
+upper bound in \eqref{eq:tracegrowth}, since taking $b=b_\e(T)$
+then gives \eqref{eq:horizon}. We estimate short products and long
+dwells separately and then group the dwells of an arbitrary word.
+
+\step{Step 1. A norm for short completed products}
+Put $D=D_\e(T,b)$, $u=\max(b,a_\e)$, $\tau=T/(2d^4)$, and let
+$\mathcal P$ consist of all completed matrices of duration at most
+$\tau$ discounted at $u$. This set is bounded at each fixed $\e,T,b$
+by the reset norm \eqref{eq:resetnorm}. For a product $Z$ of
+at most $2d^3$ matrices from $\mathcal P$,
+\[
+ \abs{\tr Z^j}\le dD\qquad(1\le j\le d),
+\]
+since $j(2d^3)\tau\le T$ and $u\ge b$. Write the
+characteristic polynomial of $Z$ as $\sum_{j=0}^d c_j x^{d-j}$ with
+$c_0=1$. Newton's identities give by induction
+\[
+ \abs{c_j}\le\frac1j\sum_{k=1}^j \abs{c_{j-k}}\abs{\tr Z^k}
+       \le(dD)^j .
+\]
+For $\abs{\xi}>2dD$ we have
+$\sum_{j=1}^d\abs{c_j/\xi^j}<1$. Hence $\rho(Z)\le2dD$.
+
+Breuillard's quantitative form of Bochi's inequality
+\cite[Theorem 5, p.~4]{Breuillard} bounds the joint spectral radius of
+any bounded family $\mathcal P$ of complex $d$-by-$d$ matrices by
+\[
+ 2^8 d^5\max_{1\le k\le 2d^3}\sup_{Z\in\mathcal P^k}
+             \rho(Z)^{1/k}.
+\]
+Real matrices have the same Euclidean operator norm on complexification.
+It follows that the joint spectral radius here is at most $K/2$,
+where $K=2^{10}d^6D$. Thus in the norm
+\[
+ N(x)=\sup_{k\ge0,\,Z\in\mathcal P^k}K^{-k}\abs{Zx}
+\]
+each member of $\mathcal P$ has operator norm at most $K$.
+The comparison constant between this norm and the Euclidean norm
+need not be uniform.
+
+\step{Step 2. Long uninterrupted dwells}
+We cannot split a long dwell into several completed ones without
+introducing extra resets. Fix $i$, put $h=\tau/d$ and
+$E=\E^{h(H_i-uI)}$. For $0\le v<h$ let
+\[
+ X_n=R_i\E^{v(H_i-uI)}E^n\qquad(n\ge0).
+\]
+The first $d$ terms have norm at most $K$ in $N$, including
+$v=n=0$ by closure. Since $\rho(E)\le1$, the coefficient of
+degree $d-j$ in its characteristic polynomial has modulus at most
+$\binom dj$. The Cayley--Hamilton recurrence gives
+$\norm{X_n}_N\le K(2d)^n$ by induction, since
+\[
+ \sum_{j=1}^d\binom dj(2d)^{-j}
+ =(1+1/(2d))^d-1<1.
+\]
+Consequently a discounted dwell of any duration $s$ has norm at
+most $K(2d)^{ds/\tau}$ after its reset.
+
+\step{Step 3. Arbitrary durations}
+We group consecutive completed dwells until their duration first
+reaches $\tau$, then start a new group. The prefix before the last
+dwell has discounted norm at most $K$, and Step 2 bounds the last
+dwell. A completed word of duration $t$ contains at most $t/\tau$ such groups
+and a possible short remainder, so its discounted norm is at most
+\[
+ K^{1+2t/\tau}(2d)^{dt/\tau}.
+\]
+Applying this estimate to the powers of each completed word and
+using \eqref{eq:bw} gives
+$\ls\le u+(2\log K+d\log(2d))/\tau$.
+This is \eqref{eq:tracegrowth}.
+\end{proof}
+
+To compare $\ls$ with $\lb$ for the slow--fast system
+\eqref{eq:original}, we take lower and upper limits in
+\eqref{eq:tracegrowth} as $\e\downarrow0$ at each fixed $T$.
+We can then let $T\to\infty$, even when $\Ss$ is unbounded.
+The subsequence for a lower limit may depend on $T$.
+
+\begin{corollary}\label{cor:horizon}
+Assume the Hurwitz hypothesis. For every $b\ge a$ we have
+\begin{align}
+ \lambda_-\le b
+ &\ \Longleftrightarrow\
+ \liminf_{\e\downarrow0}D_\e(T,b)=1
+          \quad\text{for every positive integer }T,\label{eq:traceinf}\\
+ \lambda_+\le b
+ &\ \Longleftrightarrow\
+ \limsup_{\e\downarrow0}D_\e(T,b)=1
+          \quad\text{for every positive integer }T.\label{eq:tracesup}
+\end{align}
+The two sets of such $b$ coincide if and only if the extended limit
+exists. It then equals their common infimum, with $\inf\varnothing
+=+\infty$. If $\lb$ is finite, the limit equals $\lb$ exactly when
+\begin{equation}\label{eq:tracebar}
+ \lim_{\e\downarrow0}D_\e(T,\lb)=1
+                  \qquad\text{for each fixed }T>0 .
+\end{equation}
+The limit is $+\infty$ exactly when $D_\e(1,0)\to+\infty$.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:alpha}, $a_\e\to a$. Taking lower or upper limits in
+\eqref{eq:tracegrowth} gives the forward implications for every
+fixed $T>0$. For the reverse implications, the same estimate bounds
+the corresponding endpoint by $b+C_d/T$. Letting $T\to\infty$
+through integers proves both claims. Since $\lambda_-\ge a$, the
+two sets determine the endpoints. For finite $\lb$,
+Proposition~\ref{prop:comparison} gives $\lambda_-\ge\lb$, proving
+\eqref{eq:tracebar}. The last assertion follows from
+\eqref{eq:tracegrowth} at $T=1$ and $b=0$.
+\end{proof}
+
+A fixed cap on the number of marks can change the trace test even
+when dwell lengths depend on $\e$. In Example~\ref{ex:drift}, fix an
+integer $k\ge0$ and restrict the supremum defining $D_\e(1,-1/2)$
+in \eqref{eq:tracecost} to words with at most $k$ marks.
+We show that this restricted supremum tends to one.
+
+We choose a sequence $\e\downarrow0$ and words with at most $k$
+marks such that $\E^{t_w/2}\abs{\tr Y_w}/2$ tends to the upper
+limit of the restricted supremum. On a subsequence the
+number of marks and the labels are fixed and all durations
+converge. For a positive limiting duration $t$, the limiting
+matrix is lower triangular with diagonal
+$\E^{-t/2},0$ by \eqref{eq:slowlimit}. For a vanishing duration,
+\eqref{eq:expansion} and a further subsequence of fast lengths give
+diagonal $1,r$ with $0\le r\le1$. These triangular limits bound the
+discounted absolute trace by two. After division by $d=2$, the
+upper limit is at most one. The empty word gives the matching
+lower bound.
+
+With unrestricted marks we can alternate at equal intervals over
+$[0,1]$. For fixed $\e$, taking the period to zero as in
+Example~\ref{ex:drift} gives
+\[
+ D_\e(1,-1/2)\ge\frac{\E^{1/2}}2(\E^{1/2}+\E^{-1/\e})
+                  \ge \E/2>1.
+\]

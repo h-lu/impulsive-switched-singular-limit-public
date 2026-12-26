@@ -1,0 +1,6 @@
+Verified using complex ball arithmetic on the original rational inputs.
+Two modes, epsilon = 2^-8. The rate of the specified word of 2^22 marks is in (0.0784, 0.0785).
+Four continuous modes, epsilon = 2^-70. For j=0,1 in order, split fast times 25 and 3 respectively into 2^52 pairs of equal alternating sign dwells, starting with + in each pair.
+The corresponding physical period is 28*2^-70. Its rate exceeds 0.059.
+On the test circle the linear term has modulus >1.80e-33 and the sum of the other moduli is <3.1e-34.
+The certificates are lower bounds on maximal growth. They do not certify stability or take a singular limit.

@@ -1,0 +1,509 @@
+\section{Decision problems for rational data}\label{sec:decision}
+
+For finitely many rational modes the tests in Section~\ref{sec:grids}
+are algebraic at fixed grid and truncation levels. Can we eliminate
+the unbounded integer quantifiers and decide convergence by a
+terminating algorithm? We first show why this fails by separating
+divergence to $+\infty$ from oscillation. We then prove undecidability
+even when the rates remain bounded as $\e\downarrow0$.
+
+\subsection{Spectral growth under repetition of a fast word}\label{sec:expanding}
+We encode a discrete matrix product by choosing the unique fast
+duration that maximizes a scalar response.
+
+\begin{theorem}\label{thm:decision}
+For two rational modes of variable dimension in \eqref{eq:original}
+each of the following properties is undecidable.
+\begin{enumerate}
+\item $\lim_{\e\downarrow0}\ls$ exists in the extended real line.
+\item $\lim_{\e\downarrow0}\ls=\lb$.
+\item $\ls<0$ for every sufficiently small $\e>0$.
+\end{enumerate}
+This holds with a common flow, $P_i=I$, a Hurwitz fast block, a finite
+reset semigroup and $R_i\Pi_i=0$ for both labels. For the last two
+properties it holds even with the promise that the extended limit
+exists and $\lb=\lt=-1/2$.
+\end{theorem}
+
+We reduce the problem \emph{Unit spectral radius} of Blondel and
+Tsitsiklis~\cite[pp.~136, 138, Theorem 2]{BT} to these questions.
+Given two rational square matrices $B_0,B_1$ of variable dimension,
+it is undecidable whether their joint spectral radius
+$\widehat\rho(B_0,B_1)$ in \eqref{eq:discretebw} is at most one.
+We may assume $B_0\ne B_1$, since the characteristic polynomial
+suffices for a single rational matrix. We use this weak inequality to distinguish a fixed negative
+exponent from divergence.
+
+\begin{lemma}\label{lem:gate}
+From any such pair one can construct a system with the restrictions
+in Theorem~\ref{thm:decision}, with $\lb=\lt=-1/2$ and
+\[
+ \begin{cases}
+ \ls=-1/2\text{ for all sufficiently small }\e>0,
+       &\widehat\rho(B_0,B_1)\le1,\\
+ \ls\longrightarrow+\infty,&\widehat\rho(B_0,B_1)>1.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+For $j=1,2$ let $y_j,w_j$ be slow and fast vectors of the size of
+the matrices. With $z_j=y_j+w_j$ we use the common physical flow
+\[
+ \dot y_j=-2y_j-z_j,\qquad \e\dot w_j=-j z_j .
+\]
+We add a scalar slow coordinate $\dot x=-x/2$. In mode $i$ the
+reset sets $x,y_1,y_2$ to zero and both $z_1,z_2$ to $4B_i(z_1-z_2)$.
+The product of any two pure resets is zero. The slow graph has
+$z_1=z_2=0$ and the slow exponent in either reduction is $-1/2$.
+
+Starting with both $z_j=v$ and the slow coordinates zero, the next
+reset gives the repeated coordinate $f_\e(s)B_i v$. Here $s$ is
+the fast length. Lemma~\ref{lem:leak} with $m=2$, $C=-I$,
+$D=-jI$ and $\nu=3/2$ gives
+\begin{equation}\label{eq:weight}
+ f_\e(s)=\E^{-\e s} f(s)
+   +O\bigl(\e^2\E^{-3\e s/2}\min(s^2,1)\bigr),\qquad
+ f(s)=4(\E^{-s}-\E^{-2s}).
+\end{equation}
+Since $0\le f\le1$, for all small $\e$ we have
+$\abs{f_\e(s)}\le\E^{-\e s/2}$ for all $s>0$.
+Indeed $1-\E^{-\e s/2}$ is bounded below by a positive constant
+times $\min(\e s,1)$, while
+$\e^2\min(s^2,1)\le\e\min(\e s,1)$ for $\e\le1$.
+
+If $\widehat\rho\le1$, repetition gives $\rho(B)\le1$ for every
+product $B$ of the $B_i$. At equality their norms may be unbounded.
+Each nonempty completed product has image in the repeated-coordinate
+space, so \eqref{eq:weight} bounds its
+spectral radius by $\E^{-t/2}$ for physical duration $t$.
+The individual generators on the $y_j,w_j$ coordinates have
+spectral abscissae tending to $-2$ by Lemma~\ref{lem:single}.
+The scalar coordinate and \eqref{eq:bw} now give $\ls=-1/2$.
+
+If $\widehat\rho>1$, \eqref{eq:discretebw} gives a
+product of length $l$ with spectral radius greater than one. We
+choose all $l$ fast durations equal to $\log2$, where $f=1$.
+For small $\e$ the spectral radius still exceeds one by a fixed
+margin. Since the physical period $\e l\log2$ tends to zero,
+repetition gives divergence to $+\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:decision}]
+\step{(1)}
+We take the direct sum of the system in Lemma~\ref{lem:gate} and
+the fixed system in Theorem~\ref{thm:osc}, matching the labels and
+placing all slow coordinates first. This preserves all the stated
+restrictions. The exponent is the larger of the two exponents,
+since either block can use any signal and the transition norm is
+the maximum of the two block norms. When $\widehat\rho\le1$ the
+oscillating exponent dominates for small $\e$ by \eqref{eq:exactq}
+and Proposition~\ref{prop:exactq}. When $\widehat\rho>1$ the limit
+is $+\infty$. Thus the extended limit exists exactly when
+$\widehat\rho>1$.
+
+\step{(2)}
+For the system in Lemma~\ref{lem:gate},
+$\lim_{\e\downarrow0}\ls=\lb=-1/2$ exactly when $\widehat\rho\le1$.
+
+\step{(3)}
+In Lemma~\ref{lem:gate}, $\ls<0$ for all sufficiently small $\e$
+exactly when $\widehat\rho\le1$. Both branches of that lemma have
+an extended limit.
+\end{proof}
+
+Even with continuous trajectories the integer quantifiers in
+\eqref{eq:endpoints} and Corollary~\ref{cor:sign} cannot in general
+be replaced by a finite decision procedure. The proof in
+Appendix~\ref{sec:continuousdecision} uses the averaging argument
+of Section~\ref{sec:lower4}. On each fixed dwell we alternate
+between two generators for equal times to approximate the flow
+of their mean.
+
+\begin{theorem}\label{thm:decision4}
+Each property in Theorem~\ref{thm:decision} is undecidable for six
+rational modes of variable dimension with $P_i=R_i=I$, a common
+splitting, a common equilibrium graph, Hurwitz fast blocks and
+$\lb=\lt=-1/2$. For properties (2) and (3) one may again promise
+existence of the extended limit.
+\end{theorem}
+
+\subsection{Two projections and finite rates}\label{sec:finite}
+In the proofs of Theorems~\ref{thm:decision} and~\ref{thm:decision4}
+one alternative is $\ls\to+\infty$. For the convergence problem we
+can keep all cluster values in a fixed negative interval. For the
+stability problem we can prescribe a limit of zero.
+
+\begin{theorem}\label{thm:boundeddecision}
+Consider two rational modes of variable dimension with a common
+flow, $P_i=I$, a Hurwitz fast block, and two idempotent resets
+generating a finite semigroup. Require $R_i\Pi_i=0$ for both labels.
+\begin{enumerate}
+\item Existence of the limit is undecidable with
+$\lb=\lt=-1/2$ and $-1/2\le\lambda_-\le\lambda_+\le-1/4$.
+\item Equality of the limit with $\lb$ is undecidable with bounded
+$\Ss$, $\lb=\lt=-1$ and $-1\le\lambda_*\le-3/4$.
+\item Eventual exponential stability is undecidable with bounded
+$\Ss$, $\lb=\lt=-1$ and $\lambda_*=0$. This holds even if the
+alternative is $\ls>0$ for every sufficiently small $\e>0$.
+\end{enumerate}
+\end{theorem}
+
+To obtain finite rates we encode the input matrices in the time
+between projections. We first give the version of the construction
+in Section~\ref{sec:lift} that we need for all three parts.
+Let $B'_\e=F'+\e A'$ be an auxiliary generator of size $k$ in fast
+time with $\alpha(F')<1$. For fixed rectangular matrices $J',H'$
+with $H'J'=I$, write
+\[
+ Q'=J'H',\qquad C'_\e(s)=H'\E^{s B'_\e}J'.
+\]
+Use \eqref{eq:DC}--\eqref{eq:tworesets} with $m=1$ and
+$F',A',Q'$ in place of $F,A,Q$. We refer to this system as the
+realization of $B'_\e,Q'$. Its two reductions have rate $-1$.
+
+\begin{lemma}\label{lem:realize}
+The exponent of the realization is at least the auxiliary exponent
+per unit of physical time with generator $B'_\e$ on the fast clock
+and optional projections $Q'$. In particular, it is at least
+$\alpha(B'_\e)/\e$ and every periodic rate formed with $C'_\e(s)$
+and durations $\e s$.
+
+Suppose all products of $\E^{sB'_\e}$ and $Q'$ of total fast
+duration $S$ have norm at most
+\begin{equation}\label{eq:auxbound}
+ L_\e\E^{b_\e\e S},\qquad L_\e=o(\e^{-2}),\qquad
+ b_\e\ge-\nu\quad\text{for some fixed }0<\nu<1.
+\end{equation}
+Then $\ls\le b_\e$ for all sufficiently small $\e$.
+If at $\e=0$ the auxiliary products are bounded, then the
+realization has bounded $\Ss$.
+\end{lemma}
+\begin{proof}
+As in \eqref{eq:subdivision}, we subdivide each dwell into
+equal parts. On the last part we use label $1$ if the auxiliary
+flow ends in $Q'$ and label $0$ otherwise. All earlier parts have
+label $0$. The reset for label $0$ in \eqref{eq:tworesets} sets
+$y=0$ and copies $z_2$ to $z_1$, leaving the repeated coordinate
+unchanged. In the limit we recover every
+auxiliary product, including a pure flow if the final label is
+also $0$. For each $\e>0$ the lower bound follows by periodic
+repetition, continuity of the spectral radius and \eqref{eq:bw}.
+
+For the upper bound we take the supremum of the norms of auxiliary
+images discounted at $b_\e$ in physical time, including the empty
+product. This defines a norm between the Euclidean norm and $L_\e$
+times that norm, in which projections are nonexpansive. In this norm
+Lemma~\ref{lem:leak} bounds the realized transfer of fast length $s$
+on the repeated coordinate by
+\[
+ (1+s)\E^{-s}\E^{b_\e\e s}
+ + C L_\e\e^2 \E^{-\nu\e s}\min(s^2,1)
+ \le\E^{b_\e\e s}.
+\]
+Here $1-(1+s)\E^{-s}\ge\min(s^2,1)/(2\E)$.
+The individual physical generators have spectral abscissae tending
+to $-1$ by Lemma~\ref{lem:single}, so \eqref{eq:bw} proves the
+upper bound. At $\e=0$ the transfer on the repeated coordinate
+is exactly the corresponding auxiliary transfer times
+$(1+s)\E^{-s}$. The first fast dwell is uniformly bounded by the
+Hurwitz property, and the image of the first reset lies in the subspace of
+repeated coordinates. This proves the final assertion.
+\end{proof}
+
+To verify \eqref{eq:auxbound} we can bound uninterrupted flows
+and products of $C'_\e(s)$ separately. Whenever a projection occurs,
+the compressed product lies between $J'$ and $H'$, with one flow
+at either end. In our applications the exterior flows are uniformly
+bounded after discounting.
+
+We shall specify the compression directly as a finite sum
+\begin{equation}\label{eq:directsum}
+ C'_\e(s)=\sum_j H_j \E^{s(F_j+\e A_j)} J_j,\qquad C'_\e(0)=I .
+\end{equation}
+Each term has a constant input map $J_j$ on the right and a constant
+output map $H_j$ on the left. We include scalar coefficients in
+$H_j$. We form $B'_\e$ by direct sum, stack the $J_j$ to form $J'$
+and place the $H_j$ side by side to form $H'$. Thus $H'J'=I$.
+Multiplying a term by $\E^{-js}$ amounts to subtracting $jI$ from
+its fast generator.
+
+We use two polynomials on $[0,1]$ to select either input matrix
+by varying the dwell time. Let $\kappa=16/3$, $v=2x-1/2$ and set
+\begin{equation}\label{eq:selector}
+ \begin{gathered}
+ w(x)=1-(1-\kappa x(1-x))^2,\qquad d(x)=3v^2-2v^3,\\
+ p_0(x)=w(x)(1-d(x)),\qquad p_1(x)=w(x)d(x).
+ \end{gathered}
+\end{equation}
+We have $0\le\kappa x(1-x)\le4/3$ and $0\le d(x)\le1$, the
+latter by checking the endpoints and stationary points for
+$-1/2\le v\le3/2$. Thus $p_i\ge0$, $p_0+p_1=w\le1$,
+$p_i(0)=p_i(1)=0$, and
+\begin{equation}\label{eq:pick}
+ p_i(x_j)=\begin{cases}1&i=j,\\0&i\ne j,\end{cases}
+ \qquad x_0=1/4,\quad x_1=3/4 .
+\end{equation}
+
+For a distinct rational input pair $B_0,B_1$ of size $n$ put
+\[
+ r=\widehat\rho(B_0,B_1),\qquad
+ L=1+\sum_{i=0}^1\sum_{j,k=1}^n\abs{(B_i)_{jk}},\qquad
+ c=1/(64L).
+\]
+Thus $r\le L$, and both matrices have Euclidean norm at most $L$.
+If $r\le1$, all products of the $B_i$ have spectral radius at most
+one by repetition. On each block of a maximal invariant flag for
+the unital algebra of $B_0,B_1$, these products are bounded by
+\eqref{eq:trace}, with products as basis matrices. Each block
+therefore admits a norm in which both maps are nonexpansive.
+
+In parts (2) and (3) the compressed maps $C'_\e(s)$ act on
+$\R^n$. When $r\le1$, we lift the input flag to the auxiliary
+and physical spaces by repeating each subspace $V$ of the flag
+in every copy of $\R^n$.
+Each block of $F',A',J',H'$ between these copies is a linear
+combination of $I_n,B_0,B_1$ and hence preserves $V$. Thus the
+flows and resets preserve the resulting flag. By \eqref{eq:bw} it
+suffices to bound the exponent on each diagonal block.
+
+\begin{proof}[Proof of Theorem~\ref{thm:boundeddecision}]
+\step{(1)}
+We first encode the input pair in a slow system, then combine
+its dynamics with the oscillation in Theorem~\ref{thm:osc}.
+Let $M$ and $P_i^0$ denote the generator and outgoing resets in
+\begin{equation}\label{eq:gatematrix}
+ \dot x=-c x,\qquad \dot y=4c x-2c y,\qquad
+ P_i^0(x,y)=(B_i y,0),\qquad x,y\in\R^n .
+\end{equation}
+The exponent of this system is
+\begin{equation}\label{eq:gammagate}
+ \gamma=\max\left\{-c,\ \sup_{t>0}\frac{\log(r f(ct))}{t}\right\},
+ \qquad f(u)=4(\E^{-u}-\E^{-2u}).
+\end{equation}
+Indeed, starting from $y=0$, a dwell of length $t$ followed by a
+reset gives $x^+=f(ct)B_i x$. Any two pure resets multiply to zero.
+Each product of $k$ input matrices has spectral radius at most $r^k$.
+Conversely, taking equal lengths and applying \eqref{eq:discretebw}
+recovers the supremum in \eqref{eq:gammagate}.
+The formula follows from \eqref{eq:bw}. We have $\gamma\le 4cr\le1/16$
+since $f(ct)\le4ct$ and $\log u\le u$ for $u>0$. Also $\gamma\le0$
+exactly when $r\le1$, since the scalar response attains its maximum
+at $ct=\log 2$.
+
+Write $C_\e(s)=H\E^{sB_\e}J$ for \eqref{eq:compressed} and
+$M'=M-\tfrac58 I$ for the shifted generator of \eqref{eq:gatematrix}.
+We use the first tensor factor for the oscillation in
+\eqref{eq:compressed} and the second for the dynamics in
+\eqref{eq:gatematrix}. With the weights in \eqref{eq:selector}
+the compression is
+\begin{equation}\label{eq:combination}
+ \begin{aligned}
+ C'_\e(s)={}&(1-w(z)) C_\e(s)\otimes\E^{t M'}\\
+       &+\E^{-gt}I_2\otimes
+            \bigl(p_0(z)P_0^0+p_1(z)P_1^0\bigr)\E^{t M'},
+       \qquad z=\E^{-2s},\quad t=\e s .
+ \end{aligned}
+\end{equation}
+Here $g=1/8$. Write $1-w(z)=\sum_{j=0}^4 a_jz^j$ and
+$p_i(z)=\sum_{j=1}^7 d_{ij}z^j$. For the two lines of
+\eqref{eq:combination} the generators in \eqref{eq:directsum} are
+$B_\e\otimes I_{2n}+\e I_{14}\otimes M'$ and
+$\e I_2\otimes(M'-gI_{2n})$, respectively, each shifted by $-2jI$
+for the power $z^j$. The corresponding input and output maps are
+\[
+ \begin{aligned}
+ J_{1j}&=J\otimes I_{2n}, & H_{1j}&=a_j H\otimes I_{2n},\\
+ J_{2j}&=I_{4n},          & H_{2j}&=I_2\otimes\sum_{i=0}^1 d_{ij}P_i^0 .
+ \end{aligned}
+\]
+Thus $\alpha(F')=0$, and $C'_\e(0)=I$ by \eqref{eq:selector}.
+We add a scalar slow coordinate with generator $-1/2$ and reset
+it to zero. Then $\lb=\lt=-1/2$.
+
+Fix $\eta>0$. Products of the flow of $M$ and the $P_i^0$ have
+a common bound $K_\eta$ after discounting at $\gamma+\eta$ by
+the definition of the exponent and boundedness on short times.
+The same bound holds with instantaneous resets by closure. Each
+product from \eqref{eq:combination} is a convex combination of
+tensor products. The first factors are products of $C_\e(s)$
+and $\E^{-gt}I_2$, bounded by $\e^{-1/2}$ after discounting at
+$q(\e)$ by \eqref{eq:compressed}--\eqref{eq:exactq}. The second
+factors have bound $K_\eta$ after discounting at
+$\gamma-5/8+\eta$. At the sum of these rates the exterior flows
+are uniformly bounded by \eqref{eq:driven} and the same bound
+on the uninterrupted flow of $M$. Hence Lemma~\ref{lem:realize}
+applies with $b_\e=q(\e)+\gamma-5/8+\eta\ge-3/4-c$ and
+$L_\e=O_\eta(\e^{-1/2})$. Including the scalar gives
+\begin{equation}\label{eq:combinationupper}
+ \ls\le\max(-1/2,q(\e)+\gamma-5/8+\eta)
+\end{equation}
+for all sufficiently small $\e$.
+
+For the reverse bound consider any sequence along which the phase
+$\ell/8$ tends to $\phi$ modulo $\pi$, where $\ell=\log(1/\sqrt\e)$.
+Choose $u$ attaining $P(\phi)$ and set $s=\ell+u$. Then
+$t=\e s\to0$ and $w(\E^{-2s})=O(\e)=o(t)$. On an eigenline of
+$C_\e(s)$ for its largest eigenvalue, the multiplier is
+$1+t(P(\phi)-g)+o(t)$ by \eqref{eq:compressed}. We restrict
+\eqref{eq:combination} to the tensor product of this line with
+$\R^{2n}$. Identifying the resulting subspace with $\R^{2n}$, we obtain
+\[
+ I+t\bigl((P(\phi)-g)I+M'\bigr)+o(t).
+\]
+Its $\lfloor T/t\rfloor$th power tends to the corresponding flow
+of duration $T$ for each $T>0$. To realize the resets, we use the
+fixed fast lengths $s_i=-\tfrac12\log x_i$. By \eqref{eq:pick} the
+compression is then exactly $\E^{-g\e s_i} I_2\otimes P_i^0\E^{\e s_i M'}$.
+It preserves the same tensor subspace and tends there to $P_i^0$
+in vanishing physical time. We thus recover every fixed periodic
+word of \eqref{eq:gatematrix}, including uninterrupted flow, with
+a limiting shift in rate of $P(\phi)-g-5/8$. By Lemma~\ref{lem:realize},
+continuity of the spectral radius and \eqref{eq:bw}, the lower
+limit along the sequence is at least $P(\phi)-g-5/8+\gamma$.
+
+The scalar gives $-1/2$. Letting $\eta\downarrow0$ in
+\eqref{eq:combinationupper} and using compactness of the phase
+circle, we get
+\begin{equation*}\tag{\theequation a}\label{eq:truncatedphase}
+ \ls=-\tfrac12+\max\left(0,\
+      \gamma+P\left(\tfrac1{16}\log(1/\e)\right)-\tfrac14\right)+o(1).
+\end{equation*}
+Since $\gamma\le1/16$, $P(\pi/2)\le1/(8\E)$ and $\max P=1/4$,
+\[
+ \lambda_-=-1/2,\qquad
+ \lambda_+=-1/2+\max(0,\gamma)\le-1/4 .
+\]
+By \eqref{eq:gammagate} the limit exists exactly when $r\le1$.
+
+\step{(2)}
+To test equality with the traditional exponent we use the compression
+\begin{equation}\label{eq:equalityprojection}
+ C'_\e(s)=\E^{-t}\left(\E^{-s} I+
+        (1-\E^{-s})\sum_{i=0}^1 p_i(\E^{-ct}) B_i\right),
+ \qquad t=\e s .
+\end{equation}
+This is \eqref{eq:directsum} with scalar generators
+$-a-\e(1+cj)$, $a=0,1$ and $0\le j\le7$, tensored with $I_n$.
+Their exterior flows are bounded by $\E^{-t}$. We have
+$\alpha(F')=0$, $C'_\e(0)=I$ and $C'_0(s)=\E^{-s}I$.
+Consequently the unperturbed auxiliary products are bounded,
+and Lemma~\ref{lem:realize} gives bounded $\Ss$.
+
+In Euclidean norm the sum in \eqref{eq:equalityprojection} is
+bounded by
+\[
+ Lw(\E^{-ct})\le 2\kappa L ct\le t/4\le\E^{t/4}.
+\]
+Thus $\norm{C'_\e(s)}\le\E^{-3t/4}$, and
+Lemma~\ref{lem:realize} gives $\ls\le-3/4$ for small $\e$.
+Theorem~\ref{thm:summary} yields $-1\le\lambda_*\le-3/4$.
+When $r\le1$, the norm of the sum on each input block is at most
+$w(\E^{-ct})\le1$. Thus the compression has norm at most $\E^{-t}$
+there. Applying Lemma~\ref{lem:realize} on each block at every
+fixed rate above $-1$ gives $\lambda_*=-1$.
+
+If $r>1$, choose a word of the $B_i$ with spectral radius
+greater than one. For each occurrence of $i$ take physical
+duration $t_i=-c^{-1}\log x_i$. By \eqref{eq:pick},
+$\E^{t_i} C'_\e(t_i/\e)\to B_i$. The lower bound in
+Lemma~\ref{lem:realize} applied to this fixed word gives
+$\lambda_*>-1$. Hence equality is equivalent to $r\le1$.
+
+\step{(3)}
+To obtain a zero limit we let the input matrices act on a longer
+time scale. With $d_{ij}$ the coefficient of $x^j$ in $p_i(x)$,
+let $a_{j,\e}(s)$ be the first component of
+\begin{equation}\label{eq:filter}
+ x'=\e v,\qquad v'=-v-j\e x,\qquad (x(0),v(0))=(1,-1)
+\end{equation}
+in fast time. Define
+\begin{equation}\label{eq:zeroprojection}
+ \begin{gathered}
+ h_{i,\e}(s)=\sum_{j=1}^7 d_{ij}a_{j,\e}(s),\qquad
+ G_\e(s)=\abs{h_{0,\e}(s)}+\abs{h_{1,\e}(s)},\\
+ C'_\e(s)=\E^{-s}I+(1-\E^{-s})\sum_{i=0}^1 h_{i,\e}(s) B_i .
+ \end{gathered}
+\end{equation}
+Equation~\eqref{eq:directsum} uses a block $-I_n$ and copies of
+\eqref{eq:filter} tensored with $I_n$, with and without the
+shift $-I$. Again $\alpha(F')=0$, $C'_\e(0)=I$ and
+$C'_0(s)=\E^{-s}I$ because $p_i(1)=0$. The unperturbed flows are
+bounded, so $\Ss$ is bounded.
+
+Write $\tau=\e^2s=\e t$ with $t$ in physical time. For small
+$\e$ the two roots in \eqref{eq:filter} are $-\alpha_j,-\beta_j$,
+where
+\begin{equation*}\tag{\theequation a}\label{eq:filterroots}
+ \alpha_j=(1-\sqrt{1-4j\e^2})/2=j\e^2+O(\e^4),
+ \qquad \beta_j=1-\alpha_j .
+\end{equation*}
+The generators are uniformly diagonalizable since the roots stay
+separated, and their flows are bounded by $C\E^{-\tau}$.
+The initial derivative is $-\e$, so
+\begin{align}
+ a_{j,\e}(s)
+ &=\frac{\beta_j-\e}{\beta_j-\alpha_j}\E^{-\alpha_j s}
+   +\frac{\e-\alpha_j}{\beta_j-\alpha_j}\E^{-\beta_j s}
+       \notag\\
+ &=(1-\e)\E^{-j\tau}+\e\E^{-s}+O(\e^2) .\label{eq:filterexpand}
+\end{align}
+The error is uniform in $s\ge0$. Indeed
+$\alpha_j\ge j\e^2$ and the two exponential errors are bounded by
+$C\e^2\tau\E^{-j\tau}$ and $C\e^2 s\E^{-s/2}$, respectively.
+The fast term $\e\E^{-s}$ cancels in each $h_{i,\e}$ since
+$p_i(1)=0$. Consequently
+\begin{align}
+ h_{i,\e}(s)&=(1-\e)p_i(\E^{-\tau})+O(\e^2),\label{eq:filterselect}\\
+ G_\e(s)&\le\min\{1-\e/2,\,C\E^{-\tau},\,C(\tau+\e^2)\}
+                  \label{eq:filterbounds}
+\end{align}
+for all small $\e$. The second bound in the minimum follows
+directly from the flows, the third from $w(\E^{-\tau})\le2\kappa\tau$.
+
+For any input pair, \eqref{eq:filterbounds}
+gives $L G_\e(s)\le1$ in a fixed neighborhood of $\tau=0$ for
+all small $\e$. Elsewhere $L G_\e(s)\le L$, so
+$L G_\e(s)\le\E^{K\tau}$ for some fixed $K>0$. In \eqref{eq:zeroprojection}
+the convex combination is between $I$ and $\sum_i h_{i,\e}(s)B_i$.
+Taking absolute values of the coefficients inside the sum, we
+obtain in the Euclidean norm
+\[
+ \norm{C'_\e(s)}\le\E^{-s}+(1-\E^{-s})L G_\e(s)\le\E^{K\tau}.
+\]
+The exterior flows are uniformly bounded. From Lemma~\ref{lem:realize},
+\[
+ -\alpha_1/\e\le\ls\le K\e ,
+\]
+so the limit is always zero. We must still determine the sign.
+
+Suppose $r\le1$. On each input block we use the norm in which
+both input matrices are nonexpansive. We claim that for some
+$\delta>0$ and all sufficiently small $\e$,
+\begin{equation}\label{eq:zeromargin}
+ \norm{C'_\e(s)}
+ \le \E^{-s}+(1-\E^{-s})G_\e(s)
+ \le \E^{-\delta\e\tau}\qquad (s\ge0).
+\end{equation}
+For $\tau\ge T$ with $T\ge1$ large, the middle expression is at
+most $(1+C)\E^{-\tau}\le\E^{-\tau/2}$ by \eqref{eq:filterbounds}.
+For $0\le\tau\le T$ it is at most
+\[
+ 1-\tfrac12\e(1-\E^{-s})
+ \le 1-\frac{1-\E^{-1}}{2T}\e\tau ,
+\]
+since $\min(s,1)\ge\tau/T$. This proves \eqref{eq:zeromargin}.
+Since $\tau=\e t$, the exponent $-\delta\e\tau$ in
+\eqref{eq:zeromargin} corresponds to the physical rate
+$-\delta\e^2$. With the exterior flow bound $C\E^{-\tau}$,
+Lemma~\ref{lem:realize} gives this upper rate on every block,
+so $\ls\le-\delta\e^2<0$ for small $\e$.
+
+For $r>1$ we choose a product of the $B_i$ with spectral radius
+greater than one as in part (2), now with fast durations
+$s_i=-\e^{-2}\log x_i$. By \eqref{eq:filterselect} the compressed
+factors tend to $B_i$. The spectral radius of their product
+exceeds one by a fixed margin, and the physical period is a fixed
+positive constant divided by $\e$. Hence $\ls\ge\delta'\e>0$
+for some $\delta'>0$ and all small $\e$. Thus eventual exponential
+stability holds exactly when $r\le1$.
+\end{proof}

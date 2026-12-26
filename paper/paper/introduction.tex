@@ -1,0 +1,328 @@
+\section{Which growth rates survive the fast motion?}\label{sec:intro}
+
+Suppose that the fast dynamics in each mode are exponentially stable.
+As the time-scale ratio tends to zero, the fast variables have time
+to relax during any dwell of fixed positive length. A reset before
+relaxation can transfer a fast transient to the slow variables.
+With no minimum dwell time, can the slow dynamics still predict
+long-time growth?
+
+Haidar, Chitour, Daafouz, Mason and Sigalotti~\cite[Sections 2--3]{HCDMS}
+ask when the full system is exponentially stable or exponentially
+unstable for every sufficiently small value of the parameter.
+Their lower and upper bounds on the maximal Lyapunov exponent
+involve two slow systems and have different hypotheses.
+One system uses the fast equilibria at switches. The other allows
+any finite sequence of fast motions and resets between slow motions.
+
+We ask whether the exponent itself converges. We show that even when
+the two slow systems have the same strictly negative exponent, the
+full system can alternate infinitely often between exponential
+stability and exponential instability as the parameter tends to zero.
+In the counterexamples, fast transfers can have arbitrarily large
+norms at switching times despite a zero exponential growth rate.
+
+\subsection{Modes and signals}\label{sec:setup}
+We use the model of \cite[Sections 1.1 and 2.1]{HCDMS}. Fix $d\ge2$ and let
+$\K$ be a nonempty compact set of modes
+$i=(\ell_i,P_i,\Lambda_i,R_i)$ with $1\le\ell_i<d$,
+$P_i\in{\rm GL}_d(\R)$ and $\Lambda_i,R_i\in\R^{d\times d}$.
+On a marked interval in mode $i$ we have
+\begin{equation}\label{eq:original}
+ \begin{aligned}
+ \diag(I_{\ell_i},\e I_{d-\ell_i})P_i\dot X(t)&=\Lambda_i X(t)
+       &&(t_{k-1}\le t<t_k),\\
+ X(t_k)&=R_i X(t_k^-) .
+ \end{aligned}
+\end{equation}
+The signal $\sigma$ specifies the marks $t_k$ and the mode on each
+interval. The outgoing mode determines the reset. Intervals have
+positive length, and marks are locally finite. A final interval may
+last forever, with no reset. As in \cite[Section 1.1]{CDHMS}, a mark
+triggers a reset even if the adjacent intervals have the same label.
+We hold $\e>0$ fixed throughout each evolution.
+
+Let $\Phi_\sigma^\e(t)$ map the initial state at time zero to the state
+at time $t$, after the reset if $t$ is a mark. We study the maximal
+Lyapunov exponent and its lower and upper limits
+\begin{equation}\label{eq:question}
+ \ls=\limsup_{t\to\infty}\frac1t\log\sup_\sigma\norm{\Phi_\sigma^\e(t)},
+ \qquad
+ \lambda_-=\liminf_{\e\downarrow0}\ls,\qquad
+ \lambda_+=\limsup_{\e\downarrow0}\ls .
+\end{equation}
+We take the supremum separately for each $t$ and $\e$. At a fixed
+$\e$, exponential stability means that some $C,\gamma>0$ satisfy
+$\norm{\Phi_\sigma^\e(t)}\le C\E^{-\gamma t}$ for every $\sigma$
+and $t\ge0$. We say that stability is \emph{eventual} if this
+holds for each sufficiently small $\e$, with $C,\gamma$ allowed to
+depend on $\e$, and \emph{uniform in $\e$} if one pair works for
+all such $\e$. Exponential instability means that there exist a
+signal $\sigma$, an initial state $x_0\ne0$ and $c,\delta>0$ such
+that
+\[
+ \abs{\Phi_\sigma^\e(t)x_0}\ge c\E^{\delta t}\abs{x_0}
+ \qquad\text{for all }t\ge0
+\]
+as in \cite[Definition 1]{HCDMS}.
+
+To separate the time scales, write
+\begin{equation}\label{eq:split}
+ \begin{gathered}
+ \Lambda_i P_i^{-1}=\begin{pmatrix}A_i&B_i\\ C_i&D_i\end{pmatrix},
+ \\
+ F_i=P_i^{-1}\begin{pmatrix}0&0\\ C_i&D_i\end{pmatrix}P_i,\qquad
+ G_i=P_i^{-1}\begin{pmatrix}A_i&B_i\\0&0\end{pmatrix}P_i .
+ \end{gathered}
+\end{equation}
+The first block has size $\ell_i$. The physical generator is
+$F_i/\e+G_i$, and on the fast clock $s=t/\e$ it is $F_i+\e G_i$.
+We assume, as in \cite[Assumption 1]{HCDMS}, that every $D_i$ is
+Hurwitz. In Section~\ref{sec:grids} we also give trace and grid
+estimates for general compact families of triples $(F_i,G_i,R_i)$
+with bounded reset products.
+
+\subsection{The two slow systems}\label{sec:slow}
+With the slow part of $P_iX$ fixed at $x$, the fast equation has
+equilibrium $X=J_i x$. Both reductions use the same equilibrium
+graph and the same slow dynamics on it, given by
+\begin{equation}\label{eq:slowdata}
+ \begin{gathered}
+ q_i=(I_{\ell_i}\ \ 0)P_i,\qquad
+ J_i=P_i^{-1}\binom{I_{\ell_i}}{-D_i^{-1}C_i},\\
+ \Pi_i=J_iq_i,\qquad M_i=A_i-B_iD_i^{-1}C_i .
+ \end{gathered}
+\end{equation}
+In particular, $q_iJ_i=I_{\ell_i}$ and
+$\E^{sF_i}\to\Pi_i$ as $s\to\infty$. A fast motion followed by its
+reset and a slow motion followed by its reset give the respective maps
+\begin{equation}\label{eq:letters}
+ U_i(s)=R_i\E^{sF_i},\qquad L_i(t)=R_iJ_i\E^{tM_i}q_i
+ \quad(s,t\ge0).
+\end{equation}
+Write $\Rs$ for the closure of the products of resets $R_i$ and
+$\Ss$ for the closure of the products of $U_i(s)$, including $I$ in
+both sets. We call the latter products \emph{fast products}.
+
+The traditional reduction $\bar\Sigma$ of
+\cite[Section 3.2]{HCDMS} has flow $\dot x=M_i x$ and jump
+$x^+=q_jR_iJ_i x^-$ from mode $i$ to $j$. In the augmented reduction
+$\widetilde\Sigma$ of \cite[Section 3.3]{HCDMS} the jump is
+$x^+=q_j W R_iJ_i x^-$, with an independent $W\in\Ss$ at each mark.
+Taking the closure leaves suprema over finite products unchanged.
+We define the reduced exponents as in \eqref{eq:question}, using the
+appropriate initial and terminal dimensions, and denote them by
+$\lb$ and $\lt$, respectively. Let
+$a=\max_{i\in\K}\alpha(M_i)$, where $\alpha$ is the spectral
+abscissa. For any fixed $\tau>0$, imposing the same minimum dwell
+time $\tau$ on \eqref{eq:original} and on $\bar\Sigma$ gives
+$\lim_{\e\downarrow0}\lambda_{\e,\tau}=\bar\lambda_\tau$
+\cite[Corollary 1]{HCDMS}. We impose no such restriction below.
+
+A fast word $w$ consists of modes $i_1,\ldots,i_k$ with respective
+durations $s_j>0$. Write $|w|=\sum_j s_j$ for its fast duration
+and $U_w=U_{i_k}(s_k)\cdots U_{i_1}(s_1)$ for its transfer.
+Following \cite[Section 3.3]{HCDMS}, we measure growth just after
+resets, per unit fast time, by
+\[
+ \chi=\limsup_{S\to\infty}\frac1S\log\sup_{|w|=S}\norm{U_w}.
+\]
+With no minimum dwell time, the bounds of
+\cite[Section 3.4, Theorems 1(ii) and 2(ii)]{HCDMS} are
+\begin{equation*}\tag{\theequation a}\label{eq:priorbounds}
+ \begin{aligned}
+ \lb&\le\lambda_- &&\text{if products of $R_i$ and products of
+ $R_i\Pi_i$ are bounded},\\
+ \lambda_+&\le\lt &&\text{if $\chi<0$}.
+ \end{aligned}
+\end{equation*}
+If $\chi<0$, then $R_i\Pi_i=0$ for every $i$
+\cite[Remark 2]{HCDMS}. Both slow jumps vanish, so $\lb=\lt=a$.
+We show in Section~\ref{sec:strict} that $\chi<0$ also implies
+boundedness of $\Rs$. Thus both bounds in \eqref{eq:priorbounds}
+apply and coincide.
+
+Allowing observations between marks can change the fast exponent.
+For $z\ge0$ let $\theta(z)$ be the exponent for $F_i+zG_i$ and
+$R_i$, measured at arbitrary fast times as in \eqref{eq:question}.
+If $\Rs$ is bounded, time rescaling and
+\cite[Proposition 1]{HCDMS} give
+\[
+ \e\ls=\theta(\e)\longrightarrow\theta(0).
+\]
+For a fixed splitting without resets, Chitour et al.~\cite[Proposition 6]{CHMS} obtained the maximum of zero and the
+exponent of the homogeneous switched fast block. Here an unfinished
+flow at $z=0$ is uniformly bounded and preserves its slow coordinates.
+Hence $\theta(0)=\max\{0,\chi\}$ (see \eqref{eq:scaledlimit}).
+
+Thus $\chi>0$ implies $\ls\to+\infty$. Unbounded reset products
+already imply $\ls=+\infty$ at each $\e>0$ (Section~\ref{sec:rates}).
+For both $\chi<0$ and $\chi=0$ we have $\e\ls\to0$. The bounds in
+\eqref{eq:priorbounds} settle the first case. What happens in
+physical time when $\chi=0$?
+
+\subsection{Oscillation, convergence and the cluster interval}\label{sec:results}
+Convergence can fail even for two modes. We compute $\ls$ exactly
+for small parameters and find an oscillation in $\log(1/\e)$
+(Proposition~\ref{prop:exactq}).
+\begin{theorem}\label{thm:osc}
+There are two modes of \eqref{eq:original} with rational entries,
+$d=56$, $\ell_i=28$, $P_i=I$ and a common $\Lambda_i$.
+The fast block is Hurwitz, the idempotent resets generate a finite semigroup,
+and $R_i\Pi_i=0$ for both modes. We have $\lb=\lt=-1$ and
+\begin{equation}\label{eq:profile}
+ \begin{aligned}
+ \ls&=-\tfrac18 + P\left(\tfrac1{16}\log(1/\e)\right)
+            +O\bigl(\e\log(1/\e)\bigr),\\
+ P(\phi)&=\max_{u\ge0}
+ \left(\E^{-u}\abs{\cos(\phi+u/8)}-\E^{-2u}\right).
+ \end{aligned}
+\end{equation}
+The cluster set of $\ls$ is
+$[\min P-1/8,\,1/8]$, with $\min P<1/8$.
+\end{theorem}
+
+The phase in \eqref{eq:profile} comes from fast durations
+$s=\ell+u$, where $\ell=\log(1/\sqrt{\e})$. In the formula
+for $\ls$, the envelope $\sqrt{\e}\,s\E^{-s}$ of a rotating term
+equals the loss $s\E^{-2s}$ at $s=\ell$. The lower bound
+uses periodic words obtained by subdividing such intervals.
+
+We can obtain the same cluster interval with a single mode and a
+fixed idempotent reset by varying only the impulse times
+(Theorem~\ref{thm:timing}(1)). The supremum of periodic rates with
+at most two distinct spacings differs from the full exponent by
+$O(1/\ell)$. The spacings may depend on $\e$ and the desired
+accuracy. For all sufficiently small $\e$, the supremum over
+all positive constant spacings is $-1/8$.
+
+The oscillation also occurs with continuous trajectories.
+\begin{theorem}\label{thm:nojumps}
+There are four rational modes with $d=112$, $\ell_i=56$ and
+$P_i=R_i=I$. They have a common equilibrium graph, Hurwitz fast
+blocks and $\lb=\lt=-1$. For $\ell=\log(1/\sqrt{\e})$ they satisfy
+\begin{equation}\label{eq:continuousprofile}
+ \ls=-\tfrac18+P(\ell/8)+O(\ell^{-1/2}).
+\end{equation}
+In fast time $s$, the homogeneous switched system
+$v'=D_{i(s)}v$ on $\R^{56}$ has maximal Lyapunov exponent zero.
+\end{theorem}
+
+For the lower bound, rapid alternation approximates the motion on
+a neutral subspace of the mean of two Hurwitz matrices. For the
+upper bound, we expand the perturbed flow in products with
+projections. The absolute values of the complex weights factor
+into a Poisson density and an exponential term
+(Section~\ref{sec:sumgaps}).
+
+In all three examples $\chi=0$ and the reset products are bounded.
+The maps $R_i\Pi_i$ vanish in the impulsive examples and equal a
+common projection in Theorem~\ref{thm:nojumps}. Thus all three
+satisfy the hypotheses of \cite[Theorem 1(ii)]{HCDMS} but fall
+outside the strict hypothesis of \cite[Theorem 2(ii)]{HCDMS}.
+If we require boundedness of the fast products themselves,
+the physical exponent always converges.
+
+\begin{theorem}\label{thm:summary}
+If $\Ss$ is bounded then $\ls$ has a finite limit $\lambda_*$ and
+\begin{equation}\label{eq:order}
+ a\le\lb\le\lt\le\lambda_* .
+\end{equation}
+Each of the last two inequalities can be strict.
+For every $r>\lambda_*$ there are $C,\e_0>0$ such that
+$\norm{\Phi_\sigma^\e(t)}\le C\E^{rt}$ for every $t\ge0$, every signal
+and $0<\e<\e_0$. Conversely, a bound of this form for any finite $r$
+requires $\Ss$ to be bounded.
+\end{theorem}
+
+Why can the limit exceed even $\lt$? In the augmented system
+a fast word of duration $S$ costs no physical time. In the full
+system it takes time $\e S$. Even as $\e S\to0$ with $S\to\infty$,
+a change of order $\e S$ in the transfer can affect the growth
+rate per unit physical time.
+
+In Theorem~\ref{thm:contact} we characterize $\lambda_*$ as the
+infimum of the rates $b\ge a$ for which a norm $N$ satisfies three
+conditions. The first two are $\norm{U_i(s)}_N\le1$ and
+$\norm{L_i(t)}_N\le\E^{bt}$ for every $i$ and $s,t\ge0$, in the
+operator norm induced by $N$. For the third, let $Y_w(z)$ be the transfer along a fast word
+with generators $F_i+zG_i$. Take any limit $(U,D)$ of the pairs
+$(Y_w(0),Y_w'(0)/|w|)$ as $|w|\to\infty$. Whenever
+$N(Ux)=N(x)=1$, the right derivative of $N(Ux+hDx)$ at $h=0$
+must be at most $b$.
+
+To prove necessity, we average over the positions of a short window
+in a long fast word (Lemma~\ref{lem:slide}). A Lipschitz function
+allows us to test one dwell at a time without changing the infimum
+(Theorem~\ref{thm:potential}).
+
+Suppose that $\Rs$ is bounded. Consider a chain of subspaces from
+$0$ to $\R^d$, each invariant under all products $R_iZ_1\cdots Z_k$
+with $k\ge0$ and $Z_j\in\{F_i,G_i\}$ for the same mode $i$
+as in \eqref{eq:algebra}. By Theorem~\ref{thm:flags}(2), $\ls$
+converges if fast products are bounded on every successive quotient
+of this chain.
+
+In two classes we can identify the limit more directly. For a fixed
+splitting without resets, Chitour, Haidar, Mason and
+Sigalotti~\cite[Assumption 7 and Theorem 9]{CHMS} assumed uniform
+exponential stability of the homogeneous switched fast system.
+They obtained a lower bound from periodic responses with the slow
+state held fixed. We prove that this bound is exact
+(Theorem~\ref{thm:periodic}).
+
+The second class comes from structurally aligned perturbations of
+switched differential-algebraic equations \cite[Definition 7]{THMS}.
+For finite families without external resets,
+\cite[Theorem 1.2 and Corollary 2.3]{Aligned} gives the limit for
+mode-dependent relaxation rates tending to infinity.
+In Theorem~\ref{thm:aligned} we take rates $c_i/\e$ with
+$\inf_i c_i>0$ and assume $F_i=c_i(\Pi_i-I)$ and
+$G_i=\Pi_iG_i\Pi_i$. We allow compact families with external
+resets whose products are bounded.
+
+What remains true when only the reset products are bounded? For
+a fixed physical horizon $T$, we estimate $\ls$ to within $C_d/T$
+uniformly in $\e$ (Theorem~\ref{thm:horizon}). We use the spectral
+abscissae of the individual generators and the traces of products
+ending at marks by time $T$, with no bound on the number of marks.
+For a word ending with a reset at physical time $t_w$, write
+$Y_w=Y_w(\e)$. The empty word has $Y_w=I$ and $t_w=0$.
+For finite $\lb$, Corollary~\ref{cor:horizon} gives
+\[
+ \lim_{\e\downarrow0}\ls=\lb
+ \quad\Longleftrightarrow\quad
+ \lim_{\e\downarrow0}\left(\sup_{0\le t_w\le T}
+       \E^{-\lb t_w}\abs{\tr Y_w}\right)=d
+       \quad\text{for every fixed }T>0 .
+\]
+
+Grids over increasingly long intervals of fast time determine the
+entire cluster interval and give exact tests for eventual exponential
+stability even when $\lambda_+=0$ (Theorem~\ref{thm:grid} and
+Corollary~\ref{cor:sign}). The tests involve unbounded integer
+quantifiers. For rational data of variable dimension, convergence
+is undecidable even if all cluster values are known to lie in
+$[-1/2,-1/4]$ (Theorems~\ref{thm:boundeddecision} and~\ref{thm:timing}).
+
+\step{Organization}
+In Section~\ref{sec:products} we compare the two reductions by
+closing products into cycles. Section~\ref{sec:osc} computes the
+exponent in Theorem~\ref{thm:osc}. Appendices~\ref{sec:nojumps}
+and~\ref{sec:timing} adapt that construction to continuous
+trajectories and to a single mode. In Section~\ref{sec:contact}
+we use first variations to prove convergence under product
+bounds. Section~\ref{sec:reduction} examines equality in
+\eqref{eq:order}. Section~\ref{sec:grids} recovers both endpoints
+without assuming bounded fast products. Section~\ref{sec:decision}
+shows why the resulting tests need not yield decision algorithms.
+
+\step{Conventions and notation}
+All spaces are real. Vectors are columns and covectors are rows.
+We use Euclidean norms and their induced matrix norms unless a
+different norm is specified. We write $\rho$ for spectral radius,
+$E_{ij}$ for a matrix unit and $\tr$ for trace. Products act from
+right to left, the empty product is $I$, and $\log 0=-\infty$.
+A family is product bounded if the norms of all its finite products
+have a common bound. Limits and suprema may take extended real values,
+and the supremum of the empty set is $-\infty$.

@@ -1,0 +1,6 @@
+Rational comparisons for the four-mode all-signal upper bound
+j = 1000000000000000, m = 72517762269235137, epsilon = 2^(-m)
+ell = m log(2)/2 > 10^16
+-0.009225 < ell/8 - (j+1/2) pi < -0.009224
+The constants in Corollary A.5 give lambda(epsilon) <= -1/32.
+The parameter is stored as an integer exponent. No time simulation is used.

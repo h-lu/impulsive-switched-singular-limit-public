@@ -1,0 +1,23 @@
+{
+  "input_sha256": "ef806ad66139441a039054c2b3f45ce73a47031af5a565f012184d4848f6dfd4",
+  "systems": [
+    {
+      "file": "theorem-B-1-decision-1.json",
+      "sha256": "8d002e056f1ae2a7797f12a53ce5dc1548da99050648b22efa9dc108c8252b5a",
+      "d": 2737,
+      "ell": 1369
+    },
+    {
+      "file": "theorem-B-1-decision-2.json",
+      "sha256": "720e006b29e1dc4fd9aa50bdf0dcd9711349cb5d9980d8e89803f80812ae36c4",
+      "d": 252,
+      "ell": 126
+    },
+    {
+      "file": "theorem-B-1-decision-3.json",
+      "sha256": "2d5709162fc61a6ccd75233bc8653a1629f443bcc9c8e392914d859a41fb445a",
+      "d": 476,
+      "ell": 238
+    }
+  ]
+}

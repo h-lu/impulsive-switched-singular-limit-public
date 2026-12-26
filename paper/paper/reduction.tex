@@ -1,0 +1,323 @@
+\section{When the traditional reduction is exact}\label{sec:reduction}
+
+For bounded fast products, the two inequalities
+$\lb\le\lt\le\lambda_*$ in \eqref{eq:order} reflect different
+effects. A fast transfer between slow dwells can change the next
+slow initial state. The slow dynamics can also contribute to growth
+during the fast motion itself. We give a norm test for each effect
+and examples in which each inequality is strict.
+
+\subsection{Three tests on the same space}\label{sec:three}
+Suppose $\Ss$ is bounded. By Proposition~\ref{prop:comparison} and
+Theorems~\ref{thm:contact} and~\ref{thm:potential}, each exponent
+below is the infimum of the rates $b\ge a$ satisfying the conditions
+in its row. The norm may depend on $b$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Exponent & Conditions on a norm on $\R^d$ \\
+\midrule
+$\lb$ & $\norm{L_i(t)}_N\le\E^{bt}$ for $i\in\K$, $t\ge0$ \\
+$\lt$ & \eqref{eq:base} \\
+$\lambda_*$ & \eqref{eq:base} and \eqref{eq:potential} for some $c,h$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $\lambda_*=\lb$ if and only if for every $b>\lb$ there exist
+$N,c,h$ satisfying \eqref{eq:base} and \eqref{eq:potential}.
+If $\lb<0$, Theorem~\ref{thm:potential} tests whether the full
+system is exponentially stable uniformly in $\e$.
+If $\lb>0$, the full exponent is positive for every sufficiently
+small $\e$ by \eqref{eq:order}. Section~\ref{sec:sign} addresses
+strict signs without a uniform margin.
+
+\subsection{Periodic averaging for a common splitting}\label{sec:common}
+We first isolate the effect of motion during a fast word. In the
+setting of \cite[Assumption 7]{CHMS}, $P_i=R_i=I$ and the
+dimensions are fixed. The slow coordinates are unchanged by every
+fast transfer, so $\lt=\lb$. Assume that the fundamental matrices
+of the homogeneous switched fast system satisfy
+\begin{equation}\label{eq:stablefast}
+ \norm{E(s,u)}\le K\E^{-\delta(s-u)}
+ \quad (s\ge u),\qquad \partial_s E(s,u)=D_{i(s)}E(s,u)
+\end{equation}
+with $K,\delta>0$ independent of the signal. The full fast subsystem
+with frozen slow coordinate has transition
+\[
+ \begin{pmatrix}I&0\\ H(s,u)&E(s,u)\end{pmatrix},
+ \qquad H(s,u)=\int_u^s E(s,r)C_{i(r)}\dr.
+\]
+In particular, $\Ss$ is bounded. In the remainder of this subsection
+we suppress the label on the blocks along a signal.
+
+For a word $w$ of fast length $S>0$, extend it periodically in both
+directions. Let $Y$ be the unique periodic matrix solution of
+$Y'=D Y+C$ and put
+\begin{equation}\label{eq:averages}
+ D_w^{\rm av}=\frac1S\int_0^S(A(s)+B(s)Y(s))\ds,\qquad
+ \mathcal M_{\rm av}=\{D_w^{\rm av}:|w|>0\}.
+\end{equation}
+The convolution $\int_{-\infty}^s E(s,u)C(u)\du$ defines $Y$
+and bounds it uniformly. Uniqueness follows from \eqref{eq:stablefast}.
+By periodic repetition, $\rho(E(S,0))\le\E^{-\delta S}<1$, so
+$Y(0)=(I-E(S,0))^{-1}H(S,0)$. Substitution in \eqref{eq:averages}
+recovers the modes of \cite[(7)]{CHMS} for piecewise constant
+signals with finitely many intervals per period.
+
+Chitour et al.\ allow measurable switching within a period.
+For fixed $S>0$ we approximate the mode signal on $[0,S]$ in
+$L^1$ by simple functions with values in the same compact mode
+set. We approximate their level sets in measure by finite unions
+of intervals, resolving overlaps in a fixed order. For the resulting
+piecewise constant signals, variation of constants gives uniform
+convergence of $E,H$. By continuity of the inverse in $Y(0)$,
+the periodic responses $Y$ and the averages of $A+BY$ converge
+as well. Thus replacing finite words in \eqref{eq:averages} by
+measurable periodic signals leaves $\overline{\mathcal M_{\rm av}}$
+unchanged.
+
+Let $\lambda_{\rm av}$ be the maximal exponent of $\dot x=D(t)x$
+under arbitrary switching among $D(t)\in\mathcal M_{\rm av}$.
+For both the full and the averaged system, the same $L^1$ approximation
+on each fixed time interval preserves the supremum of transition norms.
+The lower bound in \cite[Theorem 9]{CHMS} is
+$\lambda_{\rm av}\le\lambda_-$. The upper bound there uses a
+differential inclusion. We show that the periodic averages alone
+determine the limit.
+\begin{theorem}\label{thm:periodic}
+Under \eqref{eq:stablefast} with the common splitting and no resets,
+\[
+ \lim_{\e\downarrow0}\ls=\lambda_{\rm av}.
+\]
+In particular, the traditional exponent is exact if and only if for
+every $b>\lb$ there is a slow norm $v$ with
+$\norm{\E^{tD}}_v\le\E^{bt}$ for every $D\in\mathcal M_{\rm av}$
+and $t\ge0$.
+\end{theorem}
+\begin{proof}
+Let $q=(I\ \ 0)$ and $J(Y)=\binom{I}{Y}$. We identify the limits
+in \eqref{eq:pairs}, pass to a norm on the slow space and then
+extend a slow norm back to the full space.
+
+\step{Step 1. The limiting pairs}
+Uniformly over all words of length $S\ge1$,
+\begin{align}
+ U_w &= J(H(S,0))q+O(\E^{-\delta S}),\label{eq:commonU}\\
+ W_w/S &= J(H(S,0))D_w^{\rm av} q+O(1/S).\label{eq:commonW}
+\end{align}
+For \eqref{eq:commonW} the integrand in \eqref{eq:integrand} is
+\[
+ J(H(S,s))\bigl(A(s)+B(s)H(s,0)\ \ \ B(s)E(s,0)\bigr).
+\]
+Since $H(S,0)-H(S,s)=E(S,s)H(s,0)$ and
+$Y(s)-H(s,0)=E(s,0)Y(0)$, the difference from
+$J(H(S,0))(A(s)+B(s)Y(s))q$ is bounded by
+$C(\E^{-\delta(S-s)}+\E^{-\delta s})$. The integral of this error
+is uniformly bounded, so dividing by the duration gives the claimed
+estimate. Thus every pair in $\Ds_{\R^d}$ has the form
+\begin{equation}\label{eq:commonpair}
+ (J(Y_0)q,\, J(Y_0)D q),\qquad D\in\overline{\mathcal M_{\rm av}},
+\end{equation}
+where $Y_0$ and $D$ are the limits of $H(S,0)$ and $D_w^{\rm av}$
+along a common subsequence. The matrices $Y_0$ are uniformly
+bounded. Every $D_w^{\rm av}$ occurs in some such pair. Indeed,
+repetition of $w$ preserves the average, and along a subsequence
+$H(S,0)$ converges.
+
+\step{Step 2. From the ambient space to the slow space}
+Suppose $N$ satisfies \eqref{eq:base}--\eqref{eq:support} on the
+full space. Consider the quotient norm $v(x)=\min_y N(x,y)$.
+Fix a pair in $\Ds_{\R^d}$ and write it as in \eqref{eq:commonpair}.
+Since $J(Y_0)q$ is nonexpansive, for every $y$ we have
+\[
+ v(x)\le N(J(Y_0)x)=N(J(Y_0)q(x,y))\le N(x,y).
+\]
+Taking the minimum over $y$ gives $N(J(Y_0)x)=v(x)$. If $p$
+supports the unit ball of $v$ at $x$, then $p q$ supports that
+of $N$ at $J(Y_0)x$. Applying \eqref{eq:support} to
+\eqref{eq:commonpair} with this vector and covector gives $pD x\le b$.
+Taking the maximum over supporting functionals gives the right
+directional derivative of $v$ at $x$ in direction $Dx$. This follows
+by writing $v$ as the maximum over the dual unit ball and taking
+limits of maximizers. By Step 1 this derivative bound holds
+for every $D\in\mathcal M_{\rm av}$. Integration along each flow
+gives $\norm{\E^{tD}}_v\le\E^{bt}$. Thus $\lambda_{\rm av}\le b$.
+
+\step{Step 3. Extending a slow norm}
+For $b>\lambda_{\rm av}$ the supremum of the norms of all averaged
+trajectories from $x$, discounted by $\E^{-bt}$, defines a finite
+norm $v$. It bounds each averaged flow, including those in the
+closure, at rate $b$. Constant words give $M_i\in\mathcal M_{\rm av}$,
+so $b>a$. Define
+\[
+ N(X)=\max\left\{v(qX),\ \eta\sup_{W\in\Ss}\abs{WX}\right\}.
+\]
+By uniform boundedness we can choose $\eta>0$ so small that
+$N(J(Y_0)x)=v(x)$ for every $Y_0$ arising from a pair in
+$\Ds_{\R^d}$ and for $Y_0=-D_i^{-1}C_i$. The fast maps are
+nonexpansive since $qW=q$ for $W\in\Ss$ and $\Ss$ is a semigroup.
+For the slow maps, $J_i=J(-D_i^{-1}C_i)$ and $M_i\in\mathcal M_{\rm av}$,
+so
+\[
+ N(L_i(t)X)=v(\E^{tM_i}qX)\le\E^{bt}v(qX)\le\E^{bt}N(X).
+\]
+
+For a pair in $\Ds_{\R^d}$ written as in \eqref{eq:commonpair},
+suppose $N(X)=N^*(p)=pJ(Y_0)qX=1$. Then $v(qX)=1$ and $pJ(Y_0)$
+supports the unit ball of $v$ at $qX$. Differentiating the slow
+norm bound gives $pJ(Y_0)DqX\le b$, as required in
+\eqref{eq:support}. Thus Theorem~\ref{thm:contact} proves the
+limit formula. The same discounted norm construction and multiplication
+of the individual bounds give the test for equality with $\lb$.
+\end{proof}
+
+In \cite[Example 15]{CHMS} the traditional generators are $-1,-3$,
+whereas a signal of period two gives a positive averaged generator.
+Thus $\lb<0<\lambda_{\rm av}$ there. In the following planar
+example we compute the full exponent for every $\e>0$.
+\begin{example}\label{ex:drift}
+For $h=\pm1$ let
+\[
+ \dot x=\tfrac12 x-hy,\qquad \e\dot y=h x-y,\qquad R=I .
+\]
+The two reductions have identity jumps and rate $-1/2$.
+The derivative of $x^2+\e y^2$ is $x^2-2y^2$, so $\ls\le1/2$.
+For fixed $\e$, the arithmetic mean of the two full generators in
+physical time is $\diag(1/2,-1/\e)$. Alternating the signs for
+time $\tau/2$ each gives the period map
+$I+\tau\diag(1/2,-1/\e)+O_\e(\tau^2)$ as $\tau\downarrow0$.
+Its periodic rate tends to $1/2$. Hence
+$\lt=-1/2<\ls=1/2$ for every $\e>0$.
+\end{example}
+
+\subsection{Alignment in the presence of impulses}\label{sec:aligned}
+We next isolate the effect of fast transfers between slow dwells.
+For a regular index-one DAE, write $\Pi_i$ for the consistency
+projector and $A_i^{\rm diff}$ for the flow matrix of mode $i$.
+A structurally aligned perturbation has generator
+$A_i^{\rm diff}+\kappa_i(\e)(\Pi_i-I)$, where $\kappa_i(\e)>0$
+tends to infinity \cite[Definition 7]{THMS}. The DAE transitions
+are $\E^{tA_i^{\rm diff}}\Pi_i$. For a finite family with
+$\kappa_i(\e)=1/\e$, Trenn, Haidar, Mason and
+Sigalotti~\cite[Definition 9 and Theorem 12]{THMS} prove convergence
+to the DAE exponent when these transitions commute pairwise.
+
+For finite families without external resets,
+Lu~\cite[Theorem 1.2 and Corollary 2.3]{Aligned} identifies the
+limit with the supremum of periodic DAE rates. The transitions may
+fail to commute and the relaxation rates may tend to infinity
+independently. To compare with our system, take a finite family
+satisfying \eqref{eq:aligned} below, with $R_i=I$ and
+$\kappa_i(\e)=c_i/\e$. Then $A_i^{\rm diff}=J_i M_i q_i=G_i$,
+$L_i(t)=\E^{tG_i}\Pi_i$, and the periodic value is
+\[
+ \sup_{k\ge1,\ i_1,\ldots,i_k,\ t_1,\ldots,t_k>0}
+ \frac{\log\rho\bigl(L_{i_k}(t_k)\cdots L_{i_1}(t_1)\bigr)}
+      {t_1+\cdots+t_k}
+ =\beta_0 .
+\]
+Indeed, single factors include the individual rates. Continuity
+covers zero durations, including divergence if a zero-duration
+product has spectral radius greater than one.
+
+The full-space DAE exponent equals this periodic value when
+projection products are bounded on the full space and is infinite
+otherwise \cite[Theorem 1.2, (1.6)--(1.7) and p.~4]{Aligned}.
+The periodic value itself is infinite if and only if projection
+products are unbounded on some irreducible diagonal block for the
+projectors and flow matrices \cite[Theorem 1.2, (1.8)]{Aligned}.
+
+We retain the rates $c_i/\e$ and allow compact families with
+outgoing resets. Each reset enters both the slow factors and
+the free fast transfers in $\Ts_1$. In the coordinates of
+\eqref{eq:split}, with $H_i=-D_i^{-1}C_i$, the matrix identities
+in \eqref{eq:aligned} mean $D_i=-c_i I$, $C_i=c_i H_i$, $B_i=0$
+and $H_i A_i=0$.
+
+\begin{theorem}\label{thm:aligned}
+Suppose $\Rs$ is bounded and in every mode
+\begin{equation}\label{eq:aligned}
+ F_i=c_i(\Pi_i-I),\qquad \Pi_iG_i=G_i\Pi_i=G_i,\qquad
+ \inf_i c_i>0 .
+\end{equation}
+Then $\ls\to\beta_1$, including the value $+\infty$. In particular,
+if $\Ss$ is bounded the limit is $\lt$.
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{prop:comparison}, $\beta_1\le\lambda_-$,
+so it suffices to bound $\lambda_+$ when $\beta_1<\infty$.
+We first choose the blocks on which to work, then approximate
+each short dwell by a convex combination.
+
+\step{Step 1. A norm on each block}
+Fix a maximal invariant flag for $\A$ in \eqref{eq:smallalgebra}.
+Under \eqref{eq:aligned} we have $\B=\A$. Indeed, $R_i=U_i(0)$
+and $R_i\Pi_i=L_i(0)$. We obtain $R_i G_i^k$ for $k\ge1$ by
+differentiating $L_i(t)$ at zero, since
+$J_i M_i q_i=\Pi_iG_i\Pi_i=G_i$. Every generator in \eqref{eq:algebra}
+is a linear combination of these matrices.
+
+Since $\beta_1<\infty$, $\Ss_V$ is bounded on each block $V$ of
+this maximal $\A$-invariant flag by Theorem~\ref{thm:flags}(1).
+For $b>\beta_1$, Lemma~\ref{lem:norm} gives a norm on $V$
+satisfying \eqref{eq:base}. The required bound for short products
+follows as in Proposition~\ref{prop:comparison}, and the spectral
+bound holds on every diagonal block.
+
+\step{Step 2. A bound for arbitrary subdivisions}
+Write $p=1-\E^{-c_i t/\e}$ for $t>0$. For $0<t\le1$ we have
+\begin{equation}\label{eq:mixture}
+ R_i Z_i^\e(t)=(1-p)R_i+p L_i(t/p)+O(\e t).
+\end{equation}
+In fact the exact left side is $(1-p)(R_i-L_i(0))+L_i(t)$.
+The difference from the first two terms on the right is
+\[
+ t\int_0^1\bigl(L_i'(v t)-L_i'(v t/p)\bigr)\,dv .
+\]
+Since $0\le t/p-t\le\e/c_i$ and the second derivatives are
+uniformly bounded on compact intervals, this gives \eqref{eq:mixture}.
+The identical scalar estimate for $\E^{bt}$ gives
+\[
+ \norm{(R_i Z_i^\e(t))^V}_N\le(1-p)+p\E^{b t/p}+C\e t
+                 \le\E^{bt}+C'\e t .
+\]
+For any $r>b$ we can therefore bound all dwells of length at most
+$1$ by $\E^{rt}$ for small $\e$. For longer dwells we apply
+Lemma~\ref{lem:single} as in Section~\ref{sec:upper}. Multiplication
+on each block, \eqref{eq:alpha} and \eqref{eq:bw} give
+$\lambda_+\le r$. Letting $r\downarrow b$ and then
+$b\downarrow\beta_1$ proves the claim.
+\end{proof}
+
+For $R_i=I$, $U_i(s)$ is a convex combination of $I$ and $\Pi_i$.
+If $\lb$ is finite, any norm that bounds all slow transfers at rate
+$b>\lb$ also bounds the fast ones at rate zero. Thus $\Ss$ is
+bounded and $\lambda_*=\lb$. With external impulses a very short
+dwell allows $R_i$ to act before relaxation. Even with bounded
+$\Ss$ we can then have $\lb<\lambda_*$.
+
+\begin{example}\label{ex:jump}
+Take $\ell=2$, $d=3$, $P=I$, $F=\diag(0,0,-1)$ and
+$G=\diag(M,0)$ with $M=-I_2+4E_{12}$. Use the reset
+$R e_1=e_3$, $R e_3=e_2$, $R e_2=e_1$. All fast products are
+Euclidean contractions. The traditional slow jump is $E_{12}$.
+It commutes with the slow flow and has square zero, so $\lb=-1$.
+An extra free $R$ before the next slow motion gives the slow jump
+$E_{21}$, from $R^2$. With this jump the period-$t$ rate is
+$-1+t^{-1}\log(4t)$, whose maximum is $4/\E-1>0$.
+
+This is also an upper bound on $\lt$. Every augmented slow jump is
+entrywise dominated by $I_2$, $E_{12}$ or $E_{21}$, since the
+fast factors are the cyclic permutation times diagonal contractions
+with nonnegative entries. The slow flows have nonnegative entries,
+so it suffices to consider the three dominating jumps. We merge
+intervals separated by $I_2$. A cycle with only identity jumps has
+rate $-1$. On a cycle with at least one rank-one jump, the nonzero
+eigenvalue, if any, is a product of entries of
+the slow flows. Each entry of $\E^{tM}$ is at most
+$\E^{(4/\E-1)t}$, using $4t\le\E^{4t/\E}$. Hence
+$\lb=-1<\lt=\lambda_*=4/\E-1$ by
+Proposition~\ref{prop:comparison} and Theorem~\ref{thm:aligned}.
+\end{example}
+Together with Example~\ref{ex:drift} this proves the strictness
+assertions of Theorem~\ref{thm:summary}.

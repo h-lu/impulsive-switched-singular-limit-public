@@ -1,0 +1,466 @@
+\section{A single mode with arbitrary impulse times}\label{sec:timing}
+
+In Appendix~\ref{sec:nojumps} we varied the flow while keeping
+the state continuous. We now fix both the flow and the reset and
+vary only the impulse times. As in Section~\ref{sec:setup}, a mark
+triggers an impulse even when the label stays the same.
+
+\begin{theorem}\label{thm:timing}
+Consider \eqref{eq:original} with a single rational mode, $P_i=I$,
+a Hurwitz fast block and an idempotent reset $R$ with $R\Pi_i=0$.
+\begin{enumerate}
+\item There is such a mode with $d=124$, $\ell_i=62$ and
+$\lb=\lt=-1$ for which, with $\ell=\log(1/\sqrt\e)$,
+\begin{equation}\label{eq:timing}
+ \ls=-\tfrac18+P(\ell/8)+O(1/\ell).
+\end{equation}
+The supremum of periodic rates using at most two distinct spacings
+between impulses also satisfies \eqref{eq:timing}. The spacings
+can depend on $\e$ and the accuracy of approximation. With one
+spacing the supremum is exactly $-1/8$ for $0<\e\le2^{-48}$.
+\item With dimension allowed to vary, each of the following problems
+is undecidable in this single-mode class under the indicated promise.
+\begin{itemize}
+\item Existence of the limit, given $\lb=\lt=-1/2$ and
+$-1/2\le\lambda_-\le\lambda_+\le-1/4$.
+\item Equality of the limit with $\lb$, given bounded $\Ss$,
+$\lb=\lt=-1$ and $-1\le\lambda_*\le-3/4$.
+\item Eventual exponential stability, given bounded $\Ss$,
+$\lb=\lt=-1$ and $\lambda_*=0$, even when the alternative is
+$\ls>0$ for all sufficiently small $\e>0$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+We use two kinds of intervals. Subdivision into arbitrarily short
+intervals recovers the auxiliary flow of Lemma~\ref{lem:realize}.
+A dwell of fixed fast length $\tau=\log 3$ approximates the
+projection. The upper bound must cover all intermediate lengths,
+and the lower bound must account for the time spent on projections.
+
+\subsection{Realizing a projection by a dwell}\label{sec:timerealization}
+
+We use $B'_\e=F'+\e A'$ of size $k$ and $Q'=J'H'$ as in
+Lemma~\ref{lem:realize}. Thus $\alpha(F')<1$ and $H'J'=I_l$,
+where $l$ is the number of rows of $H'$. The following construction
+uses two polynomials to weight the auxiliary flow and the projection.
+
+\begin{construction}\label{con:timing}
+Write
+\begin{equation}\label{eq:weights}
+ h(r)=\tfrac14 r(5-4r)(1-3r)^2=\sum_{j=1}^4 h_j r^j,\quad
+ p(r)=\tfrac{27}4 r(1-r)^2=\sum_{j=1}^3 p_j r^j .
+\end{equation}
+Set $m=4k+3l$ and take block diagonal matrices $D,C$ of size $m$.
+Their first four pairs of diagonal blocks are
+$(F'-jI_k,A')$ for $1\le j\le4$, and the last three are
+$(-jI_l,-I_l)$ for $1\le j\le3$. Let
+\[
+ \begin{aligned}
+ J_0 v&=(v,v,v,v,H'v,H'v,H'v),\\
+ H_0(x_1,\ldots,x_4,z_1,z_2,z_3)
+       &=\sum_{j=1}^4 h_j x_j+\sum_{j=1}^3 p_j J' z_j .
+ \end{aligned}
+\]
+On $y,w\in\R^m$ use the flow and reset
+\begin{equation}\label{eq:timedmode}
+ \begin{gathered}
+ \dot y=-y+C(y+w),\qquad \e\dot w=D(y+w),\\
+ R(y,w)=(0,J_0 H_0(y+w)).
+ \end{gathered}
+\end{equation}
+\end{construction}
+
+Since $h(1)=1$, $p(1)=0$, we have $H_0J_0=I_k$ and $R^2=R$.
+The fast block $D$ is Hurwitz. On $w=-y$ the slow generator is $-I_m$
+and the reset vanishes, so $\lb=\lt=-1$. Rational auxiliary data
+give rational matrices.
+
+Let $T_\e(s)$ denote the transfer from one mark to the next in
+the coordinates $(0,J_0v)$ of $\im R$. In fast time the equations
+for $y$ and $y+w$ are \eqref{eq:feed} with decay coefficient one.
+Fix $0<\nu<1$ and write $r=\E^{-s}$. By Lemma~\ref{lem:leak},
+for all sufficiently small $\e>0$ and every $s\ge0$ we have
+\begin{equation}\label{eq:timetransfer}
+ \begin{aligned}
+ T_\e(s)&=h(r)\E^{s B'_\e}+p(r)\E^{-\e s}Q'+\Delta_\e(s),\\
+ \norm{\Delta_\e(s)}&\le K\e^2\E^{-\nu\e s}\min(s^2,1).
+ \end{aligned}
+\end{equation}
+Here $K$ is independent of $s,\e$. The two leading terms equal
+$H_0\E^{s(D+\e C)}J_0$.
+For $0\le r\le1$ both weights are nonnegative and
+\[
+ 1-h(r)-p(r)=(1-r)^2(1-3r)^2 .
+\]
+At $\e=0$ the error vanishes. If the auxiliary products of
+$\E^{sF'}$ and $Q'$ are bounded, so are products of $T_0(s)$,
+by expansion with nonnegative coefficients of sum at most one.
+The first fast flow is uniformly bounded and its reset maps into
+$\im R$. Thus $\Ss$ is bounded in this case.
+
+\subsection{The cost of the additional intervals}\label{sec:timecost}
+
+The unused weight in \eqref{eq:timetransfer} vanishes at $s=\tau$,
+so we use the factor $\E^{-\e s}$ to control the error. We also
+need to know how many such dwells we can insert in a period without
+losing the lower bound.
+\begin{lemma}\label{lem:timing}
+For Construction~\ref{con:timing} assume the auxiliary product
+bound \eqref{eq:auxbound} with $L_\e=o(\e^{-1})$ and fix $\nu$
+as in that bound.
+Then for all sufficiently small $\e$,
+\begin{equation}\label{eq:timeupper}
+ \alpha(B'_\e)/\e\le\ls\le b_\e .
+\end{equation}
+Let $X_\e$ be any product of auxiliary flows and $n_\e$ copies of
+$Q'$, with total physical flow time $t_\e$. Suppose
+$n_\e\e\to0$ and $\max(b_\e,0)t_\e=O(1)$.
+If $Y_\e$ is obtained by replacing each $Q'$ by $T_\e(\tau)$, then
+\begin{equation}\label{eq:timelower}
+ \begin{gathered}
+ \rho(Y_\e)=\rho(X_\e)+o(1),\\
+ \ls\ge\frac{\log\rho(Y_\e)}{t_\e+n_\e\e\tau}
+           \qquad\text{when }t_\e+n_\e\e\tau>0.
+ \end{gathered}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We bound arbitrary products and approximate the auxiliary flows
+by subdivision. To control the cost of replacing the projections
+we then compare characteristic polynomials.
+
+\step{Step 1. Upper bound}
+We use the norm $N_\e$ defined by the supremum over discounted
+auxiliary products in Lemma~\ref{lem:realize}. Thus
+$\abs v\le N_\e(v)\le L_\e\abs v$. For the leading terms in
+\eqref{eq:timetransfer}, the operator norm after discounting at
+$b_\e\ge-\nu$ is at most $h(r)+p(r)\E^{-(1-\nu)\e s}$.
+The difference from one is at least
+\begin{equation*}\tag{\theequation a}\label{eq:timingslack}
+ (1-r)^2(1-3r)^2+p(r)(1-\E^{-(1-\nu)\e s})
+ \ \ge\ c\e\min(s^2,1)
+\end{equation*}
+for $0<\e\le1$ with $c>0$ independent of $s,\e$. Indeed,
+$1-\E^{-v}\ge(1-\E^{-1})\min(v,1)$ for $v\ge0$ and
+$(1-3r)^2+p(r)\ge1$ by \eqref{eq:weights}.
+The discounted error is at most $K L_\e\e^2\min(s^2,1)$.
+Hence $\norm{T_\e(s)}_{N_\e}\le\E^{b_\e\e s}$.
+All nonzero eigenvalues of completed words occur on $\im R$.
+The individual spectral abscissa tends to $-1$, which proves
+the upper bound by \eqref{eq:bw}.
+
+\step{Step 2. Rates of the approximating products}
+Since $h'(1)=p'(1)=0$, \eqref{eq:timetransfer} gives
+$T_\e(0)=I$ and $T_\e'(0)=B'_\e$. Therefore
+$T_\e(s/j)^j\to\E^{sB'_\e}$ for fixed $\e,s$ as $j\to\infty$.
+Thus we can realize or approximate each factor in $Y_\e$ on
+$\im R$ at the indicated duration. Repeating the finite
+approximations before passing to the limit gives the rate bound
+in \eqref{eq:timelower}. A single auxiliary flow gives the lower
+bound in \eqref{eq:timeupper}.
+
+\step{Step 3. Comparison of spectral radii}
+At $r=1/3$ the weights are $0,1$. Thus
+$\norm{T_\e(\tau)-Q'}_{N_\e}\le 1-\E^{-\e\tau}+O(L_\e\e^2)
+=O(\e)$. Each inserted factor has norm at most $1+O(\e)$ in
+$N_\e$. Every intervening flow product is bounded at rate
+$b_\e$. Telescoping therefore gives
+\[
+ \norm{Y_\e-X_\e}_{N_\e}\le
+ K' n_\e\e\,\E^{\max(b_\e,0)t_\e+K'n_\e\e}=O(n_\e\e).
+\]
+Both products have bounded $N_\e$-norm. To avoid comparing $N_\e$ with
+a fixed norm, we use traces. For $1\le j\le k$,
+$\abs{\tr(Y_\e^j-X_\e^j)}\le k\norm{Y_\e^j-X_\e^j}_{N_\e}
+=O(n_\e\e)$. By Newton's identities the characteristic coefficients
+are bounded and differ by $O(n_\e\e)$. On compact sets of
+coefficients the largest root modulus is uniformly continuous.
+This proves the spectral assertion in \eqref{eq:timelower}.
+\end{proof}
+
+\subsection{Oscillation and decision problems}\label{sec:timeapplications}
+
+To use \eqref{eq:timelower} for oscillation, we first repeat the
+auxiliary period until its total physical duration is close to one.
+
+\begin{proof}[Proof of Theorem~\ref{thm:timing}]
+\step{(1)}
+We apply Construction~\ref{con:timing} to $B_\e,J,H$ from
+Section~\ref{sec:virtual}. Here $k=14$, $l=2$ and $m=62$.
+Lemma~\ref{lem:virtualnorm} gives \eqref{eq:auxbound} with
+$b_\e=q(\e)$ and $L_\e=3\e^{-1/2}$. Hence $\ls\le q(\e)$.
+The logarithm estimate \eqref{eq:logcomparison} in the proof of
+Theorem~\ref{thm:osc} gives $q(\e)\le-g+P(\ell/8)$.
+
+By \eqref{eq:timeupper}, $-g=\alpha(B_\e)/\e\le\ls\le q(\e)\le1/4-g$
+for small $\e$. Hence $\theta(0)=0$ by \eqref{eq:scaledlimit}.
+At $\e=0$, since $h'(1)=p'(1)=0$ in \eqref{eq:weights},
+\eqref{eq:timetransfer} gives $T_0(S/j)^j\to\E^{SF}$ for every
+$S>0$. The limiting spectral radius is one, so $0\le\chi\le\theta(0)=0$.
+
+\step{Uniform constants}
+For the equal-spacing bound and Proposition~\ref{prop:timefinite}
+we need explicit estimates for $0<\e\le2^{-48}$. Here
+$\norm C\le9/8$ and $\norm{\E^{s(D+\e C)}}\le\E^{-s}$, so
+we can use the flow estimates for \eqref{eq:feed} in the proof
+of Proposition~\ref{prop:exactq}. The physical spectral abscissa is
+at most $-1/2$. With $\nu=1/2$ the error coefficient for $z=y+w$
+is $81$ before composition with $J_0$ and $H_0$. Since
+$\norm{J_0}^2\le4+3\cdot3=13$ and
+$\norm{H_0}^2\le\sum h_j^2+3\sum p_j^2<36^2$, we may take
+\begin{equation*}\tag{\theequation b}\label{eq:timingconstant}
+ K=2^{14}>81\norm{J_0}\norm{H_0}
+ \quad\text{in \eqref{eq:timetransfer} for }0<\e\le2^{-48}.
+\end{equation*}
+In the norm of
+Lemma~\ref{lem:virtualnorm} the discounted error at any rate
+$b\ge-1/2$ is at most
+\[
+ 3\cdot2^{14}\e^{3/2}\min(s^2,1)
+ \le(\e/64)\min(s^2,1).
+\]
+Since $(1-\E^{-1})^2$ and $(1-\E^{-1})/2$ both exceed $1/4$,
+we may take $c=1/4$ in \eqref{eq:timingslack} for $\nu=1/2$.
+Hence $\ls\le q(\e)$ throughout this range.
+
+\step{At most two spacings}
+For $\phi=\ell/8$ choose a maximizer $u$ for $P(\phi)$. It is
+bounded since $\E^{-u}\ge P(\phi)\ge r_*^2>0$ by
+Corollary~\ref{cor:minimum}. Set $s=\ell+u$, $t=\e s$ and
+$n=\lfloor 1/t\rfloor$. In Lemma~\ref{lem:timing} take
+$X_\e=(Q\E^{sB_\e})^n$, so $n_\e=n$, $nt=1+O(t)$ and
+$n\e=O(1/\ell)$. By \eqref{eq:compressed} the nonzero eigenvalues are
+\[
+ \mu_\pm=\left[\E^{-gt}
+ \left(1+t(-\E^{-2u}\pm\E^{-u}\abs{\cos(\phi+u/8)})\right)\right]^n .
+\]
+In particular $\mu_+=\exp(-g+P(\phi)+O(t))$,
+$0<\mu_-\le\exp(-g+O(t))$, and $\mu_+$ stays a fixed positive
+distance from both $\mu_-$ and zero.
+
+By the proof of Lemma~\ref{lem:timing}, the characteristic
+coefficients of $Y_\e$ differ from those of $X_\e$ by $O(1/\ell)$.
+For fixed $A>0$, $x=\mu_+-A/\ell$ and sufficiently large $\ell$,
+\[
+ x^{k-2}(x-\mu_-)(x-\mu_+)\le-c A/\ell
+\]
+with $c>0$ independent of $A$. The coefficient error contributes
+at most $C/\ell$, also with $C$ independent of $A$, since $x$
+stays in a fixed bounded interval. For $A>C/c$ the monic
+characteristic polynomial of $Y_\e$ is negative at $x$, so it
+has a real root greater than $x$. The denominator in \eqref{eq:timelower}
+is $n(t+\e\tau)=1+O(1/\ell)$. Hence $\ls\ge-g+P(\phi)-O(1/\ell)$,
+which proves \eqref{eq:timing}. We may use the same subdivision
+into equal parts for every interval of length $s$. The only other
+fast duration is $\tau$.
+
+\step{Equal spacings}
+We show that $\rho(T_\e(s))\le\E^{-g\e s}$ for every $s>0$
+and $0<\e\le2^{-48}$. Put $V_\e(s)=\E^{s(B_\e+g\e I)}$
+and $r=\E^{-s}$. By \eqref{eq:timetransfer} with $\nu=1/2$,
+\begin{equation}\label{eq:equalspacing}
+ \E^{g\e s}T_\e(s)
+ =h(r)V_\e(s)+p(r)\E^{-(1-g)\e s}Q
+    +\E^{g\e s}\Delta_\e(s)
+\end{equation}
+with $\E^{g\e s}\norm{\Delta_\e(s)}\le2^{14}\e^2\min(s^2,1)$.
+
+For small $s$ write the auxiliary state as $(x,z)$, with $z$ the
+six pairs other than $x$ in \eqref{eq:virtual}. The $x$ component
+of $Q(x,z)$ is $x+Lz$ with $\norm L\le2$.
+The matrix $V_\e(s)$ is block diagonal with identity on $x$ and
+norm at most $\E^{-s/2}$ on $z$. Indeed the symmetric part on
+each driven pair is at most $-I/2$ for $\e\le1$.
+On the unit ball of $\max(\abs x,32\abs z)$, the two components
+$(x',z')$ of the image under \eqref{eq:equalspacing} satisfy
+\[
+ \begin{aligned}
+ \abs{x'}&\le h(r)+p(r)+p(r)/16+2^{15}\e^2 s^2,\\
+ 32\abs{z'}&\le h(r)\E^{-s/2}+32\cdot6p(r)+2^{20}\e^2 s^2,
+ \end{aligned}
+\]
+since $\norm Q\le3$ and $\abs{(x,z)}\le2$. For
+$0<s\le\eta=2^{-13}$ we have $p(r)\le7s^2$,
+$1-h(r)-p(r)\ge3s^2/4$ and $\E^{-s/2}\le1-s/4$.
+Thus both right sides are at most one.
+
+For $s\ge\eta$ use $N_\e$ from Lemma~\ref{lem:virtualnorm}.
+Since $q(\e)+g\le1/4$, the operator norm in \eqref{eq:equalspacing}
+is at most
+\[
+ h(r)\E^{\e s/4}+p(r)\E^{-7\e s/8}+\e/64 .
+\]
+If $\abs{1-3r}\ge1/8$ then $1-h(r)-p(r)\ge\eta^2/256$
+and $h(r)(\E^{\e s/4}-1)\le5\e s\E^{-3s/4}/4\le2\e$.
+If $\abs{1-3r}<1/8$ then $1/2<s<2$, $h(r)\le1/16$ and
+$p(r)\ge3/4$. Hence
+\[
+ h(r)(\E^{\e s/4}-1)-p(r)(1-\E^{-7\e s/8})
+ \le \e s\bigl(h(r)/2-7p(r)/16\bigr)\le-\e s/4.
+\]
+In both cases the norm is at most one. Since
+$T_\e(s)=I+s(B_\e+o(1))$ as $s\downarrow0$ for fixed $\e$,
+$\log\rho(T_\e(s))/(\e s)\to\alpha(B_\e)/\e=-g$. This gives
+the exact supremum.
+
+\step{(2)}
+We apply Construction~\ref{con:timing} to the three compressions
+in Theorem~\ref{thm:boundeddecision}. Let $r=\widehat\rho(B_0,B_1)$.
+For \eqref{eq:equalityprojection} and \eqref{eq:zeroprojection}
+the unperturbed auxiliary products are bounded, so $\Ss$ is bounded
+as well. When $r\le1$ in these two cases, we repeat the input flag
+in every copy of $\R^n$. This gives a flag in each of the four
+auxiliary and three compressed summands of both $y$ and $w$.
+The maps $J',H'$ take corresponding subspaces into one another.
+Hence $D,C,J_0,H_0$ preserve the resulting flags.
+
+We use the following physical rates and prefactors in
+\eqref{eq:auxbound} from the proof of Theorem~\ref{thm:boundeddecision}.
+Each block estimate refers to the repeated flag.
+\[
+ \begin{array}{ccll}
+ \text{Compression}&\text{Space}&b_\e&L_\e\\
+ \hline
+ \eqref{eq:combination}&\text{whole}&q(\e)+\gamma-5/8+\eta
+                                &O_\eta(\e^{-1/2})\\
+ \eqref{eq:equalityprojection}&\text{whole}&-3/4&O(1)\\
+ &\text{block }(r\le1)&b>-1&O_b(1)\\
+ \eqref{eq:zeroprojection}&\text{whole}&K\e&O(1)\\
+ &\text{block }(r\le1)&-\delta\e^2&O(1)
+ \end{array}
+\]
+Here $\eta>0$ and $b>-1$ are arbitrary fixed choices. In the last
+two rows $K$ and $\delta$ are the constants of part (3) of that
+proof. We use the rate from \eqref{eq:zeromargin} without a fixed
+increase. In every row $L_\e=o(\e^{-1})$, as \eqref{eq:timeupper}
+requires.
+
+For the lower bounds we use $x_i$ from \eqref{eq:pick}.
+Since $Q'=J'H'$, a product of compressions has the same nonzero
+eigenvalues as the product $X_\e$ with a projection after each
+flow, by cyclic permutation. In Lemma~\ref{lem:timing} the
+replacement $Y_\e$ takes time $t_\e+n_\e\e\tau$, where $\tau=\log3$.
+
+\step{Existence}
+For \eqref{eq:combination} we keep the slow scalar of rate $-1/2$
+and reset it to zero. The reset remains idempotent and
+\eqref{eq:combinationupper} still holds. Along a sequence with
+$\ell/8\to\phi$ modulo $\pi$, choose $u$ attaining $P(\phi)$.
+For each fixed word of positive duration in \eqref{eq:gatematrix},
+we use powers of $C'_\e(\ell+u)$ for the flow intervals and fixed
+fast lengths $s_i=-\tfrac12\log x_i$ for the resets, as in the proof
+of Theorem~\ref{thm:boundeddecision}(1).
+Then $n_\e=O(1/(\e\ell))$, so $n_\e\e\tau=O(1/\ell)$.
+The physical flow time $t_\e$ tends to the duration of the word
+and $b_\e$ stays bounded. By \eqref{eq:timelower} we retain every
+positive limiting spectral radius used for the lower bound.
+Thus \eqref{eq:truncatedphase}
+holds with $\gamma$ from \eqref{eq:gammagate}, giving
+$\lambda_-=-1/2$ and $\lambda_+=-1/2+\max(0,\gamma)$.
+The limit exists exactly when $r\le1$.
+
+\step{Equality}
+For \eqref{eq:equalityprojection}, \eqref{eq:timeupper} and
+Theorem~\ref{thm:summary} give $-1=\lb\le\lambda_*\le-3/4$.
+When $r\le1$ we let $b\downarrow-1$ in the block bounds to obtain
+$\lambda_*=-1$.
+
+For $r>1$, fix a product $B$ of the $B_i$ with $\rho(B)>1$.
+For each factor $B_i$ take the fixed physical duration
+$t_i=-c^{-1}\log x_i$. Both $t_\e$ and $n_\e$ are fixed.
+By \eqref{eq:equalityprojection} and \eqref{eq:timelower},
+$\E^{t_\e+n_\e\e\tau}\rho(Y_\e)\to\rho(B)>1$.
+Hence $\lambda_*>-1$ for $r>1$, and equality with $\lb$
+holds exactly when $r\le1$.
+
+\step{Strict signs}
+For \eqref{eq:zeroprojection}, \eqref{eq:timeupper} gives
+$-\alpha_1/\e\le\ls\le K\e$ with $\alpha_1$ from
+\eqref{eq:filterroots}. Thus $\lambda_*=0$. When $r\le1$
+the block bounds give $\ls\le-\delta\e^2$ for small $\e$.
+
+For $r>1$ we use the same input product $B$ with fast durations
+$s_i=-\e^{-2}\log x_i$. The count $n_\e$ stays fixed and
+$t_\e=T/\e$, where $T>0$ is the sum of $-\log x_i$ over the
+factors. Since $b_\e=K\e$, we have $b_\e t_\e=KT$.
+By \eqref{eq:filterselect} and \eqref{eq:timelower},
+$\rho(Y_\e)\to\rho(B)>1$. Hence $\ls\ge c'\e$
+for some $c'>0$. Thus eventual exponential stability holds exactly
+when $r\le1$.
+\end{proof}
+
+If we allow $P_i\ne I$, we can diagonalize the reset. Choose a
+rational basis matrix $S$ adapted to $\im R\oplus\ker R$. In
+$X=S\widehat X$ the new data are $P_i=S$, $\Lambda_i S$ and
+$S^{-1}RS=\diag(I,0)$, with $\ls$, $\lb$ and $\lt$ unchanged.
+
+\subsection{A finite period with two spacings}\label{sec:timewitness}
+
+For the mode of Theorem~\ref{thm:timing}(1), constant spacings
+give negative rates throughout $0<\e\le2^{-48}$. Two distinct
+spacings suffice for a positive rate at one parameter in this range.
+\begin{proposition}\label{prop:timefinite}
+At $\e=2^{-70}$ let $s=36\log2$ and $n=2^{140}$.
+The period consisting of $n$ fast lengths $s/n$ followed by
+one fast length $\tau=\log3$ has physical rate greater than $0.07$.
+At $\e=2^{-109}$ we have $\ls<-1/16$.
+\end{proposition}
+\begin{proof}
+\step{Two spacings at $\e=2^{-70}$}
+Put
+\[
+ Y=T_\e(\tau)T_\e(s/n)^n,\qquad
+ Y_0=\E^{-\e\tau} Q\E^{sB_\e},\qquad z=\E^{0.07\e(s+\tau)} .
+\]
+We compare the two characteristic polynomials at $z$. For
+$v=s/n$ we have $1-h(\E^{-v})\le11v^2$ and $p(\E^{-v})\le7v^2$
+by \eqref{eq:weights}. In \eqref{eq:timetransfer} we use
+$K=2^{14}$ from \eqref{eq:timingconstant}. Since $\norm Q\le3$,
+\[
+ \norm{T_\e(v)-\E^{vB_\e}}\le
+ (11+7\cdot3+2^{14}\e^2)v^2\le33v^2 .
+\]
+By \eqref{eq:driven} the flow is contractive, so
+\[
+ \norm{T_\e(v)^n-\E^{sB_\e}}
+ \le(1+33v^2)^n-1\le66s^2/n .
+\]
+At $\tau$ the error relative to $\E^{-\e\tau} Q$ is at most
+$2^{14}\e^2$. Thus $\norm{Y-Y_0}\le2^{20}\e^2$ since
+$1/n=\e^2$ and $s<25$.
+
+Write $Y_0=JL$ where $L=\E^{-\e\tau} H\E^{sB_\e}$. The
+eigenvalues of $LJ$ are, by \eqref{eq:compressed},
+\[
+ \mu_\pm=\E^{-\e(\tau+gs)}
+       \left(1+\e s\left(-\tfrac14\pm\tfrac12\abs{\cos(s/8)}\right)\right).
+\]
+Then $\mu_-<1-\e$ and $\mu_+>z+\e/8$. Indeed
+$24.9<s<25$, $\tau<1.1$ and $\abs{s/8-\pi}<1/32$, so
+\[
+ \mu_+-z\ge \e\left(
+  24.9(1/4-1/4096)-1.1-25/8-0.07\cdot26.1\right)-32\e^2>\e/8
+\]
+by $1-a\le\E^{-a}$ and $\E^a\le1+a+a^2$ for $0\le a\le1$.
+The matrix $LJ$ is symmetric after conjugation by
+$\diag(\sqrt\e,1)$. Hence
+\[
+ \norm{(zI-Y_0)^{-1}}
+ =z^{-1}\norm{I+J(zI-LJ)^{-1}L}
+ \le 1+24\e^{-3/2}.
+\]
+Multiplying this bound by $2^{20}\e^2$ gives a number less than
+one. Along the segment from $Y_0$ to $Y$ the determinant at $z$
+therefore retains the negative sign of $z^{12}(z-\mu_-)(z-\mu_+)$.
+Thus $Y$ has a real eigenvalue greater than $z$.
+
+\step{All signals at $\e=2^{-109}$}
+The bounds $0.6931<\log2<0.6932$ and $3.1415<\pi<3.1416$
+give $\abs{109\log(2)/16-3\pi/2}<1/64$.
+The uniform bound $\ls\le q(\e)$ proved using
+\eqref{eq:timingconstant} and \eqref{eq:timingslack} applies here.
+As in Corollary~\ref{cor:minimum} we obtain
+$\ls+1/8\le1/64+1/(8\E)<1/16$.
+\end{proof}

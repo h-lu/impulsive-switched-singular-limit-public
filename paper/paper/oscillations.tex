@@ -1,0 +1,390 @@
+\section{A sign change recurring on a logarithmic scale}\label{sec:osc}
+
+The fast transfers in Example~\ref{ex:visible} are triangular
+on the reset image. A large off-diagonal entry there can coexist
+with spectral radius one. To obtain Theorem~\ref{thm:osc} we use
+a shear of this kind and introduce a second off-diagonal entry,
+$\e$ times the first. After a change of scale the entries are
+equal, so both contribute to the spectral radius.
+
+We first compute this effect in a two-dimensional compression of
+an auxiliary flow between successive projections. We then realize
+the flow with stable fast dynamics by subdividing each dwell.
+The lower bound uses the limit of fine subdivisions. The upper
+bound must hold for every subdivision and every choice of resets.
+
+\subsection{An auxiliary flow and projection}\label{sec:virtual}
+To compute the rate we project the auxiliary flow onto a plane.
+Throughout this section $g=\omega=1/8$. Let $e_1,e_2$ be the coordinate vectors
+of $\R^2$ and set
+\[
+ D_0=-I_2+\omega\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+On seven copies of $\R^2$ with coordinates $(x,a,b,c,v,e,f)$, we
+define $B_\e=F+\e A$ in fast time. To separate the common scalar
+decay, we give the equations for $B_\e+g\e I$.
+\begin{equation}\label{eq:virtual}
+ \begin{aligned}
+ x'&=0, & a'&=-2a, & b'&=-2b+a,\\
+ &&c'&=D_0 c, &v'&=D_0 v+c,\\
+ &&e'&=D_0 e, & f'&=D_0 f+\e e .
+ \end{aligned}
+\end{equation}
+Define $J:\R^2\to\R^{14}$ and $H:\R^{14}\to\R^2$
+by
+\begin{align*}
+ J\xi&=(\xi,\xi,0,\xi_2e_1,0,\xi_1e_1,0),\\
+ H(x,a,b,c,v,e,f)&=x-b+(e_1^\top v)e_1+(e_1^\top f)e_2 .
+\end{align*}
+Then $HJ=I_2$ and $Q=JH$ is a projection. Starting at $J\xi$, the
+three driven coordinates $b,v,f$ in \eqref{eq:virtual} are
+$s\E^{-2s}\xi$, $s\E^{sD_0}\xi_2 e_1$ and $\e s\E^{sD_0}\xi_1 e_1$.
+Restoring the scalar decay gives
+\begin{equation}\label{eq:compressed}
+ H\E^{sB_\e}J=\E^{-g\e s}
+ \left[(1-s\E^{-2s})I_2+
+       s\E^{-s}\cos(\omega s)(E_{12}+\e E_{21})\right].
+\end{equation}
+
+The matrices in \eqref{eq:compressed} are symmetric after conjugation
+by $\diag(\sqrt{\e},1)$, with positive diagonal. Thus for the norm
+$\abs{v}_\e=\abs{\diag(\sqrt{\e},1)v}$ their operator norm equals
+their spectral radius. Repeating one interval of fast duration $s$
+costs $\e s$ in physical time per period. The supremum of the
+resulting rates is
+\begin{equation}\label{eq:exactq}
+ q(\e)=-g+\sup_{s>0}\frac{1}{\e s}
+ \log\left(1-s\E^{-2s}+
+                \sqrt{\e}\,s\E^{-s}\abs{\cos(\omega s)}\right).
+\end{equation}
+This number is at least $-g$, by letting $s\to\infty$, and at most
+$1/4-g$, since $\sqrt{\e}\,r-r^2\le\e/4$ for $r\ge0$.
+
+We need a norm on the whole auxiliary space in which to control
+errors between impulses.
+\begin{lemma}\label{lem:virtualnorm}
+For $0<\e\le1$ there is a norm $N_\e$ on $\R^{14}$ such that
+\[
+\abs{v}\le N_\e(v)\le 3\e^{-1/2}\abs{v},\qquad
+ \norm{Q}_{N_\e}\le1,\qquad
+ \norm{\E^{sB_\e}}_{N_\e}\le\E^{q(\e)\e s}\quad(s\ge0).
+\]
+\end{lemma}
+\begin{proof}
+On each pair $(a,b)$, $(c,v)$ and $(e,f)$ in \eqref{eq:virtual},
+the flow $Z(s)$ is the product of a block diagonal matrix of norm at
+most $\E^{-s}$ and a shear with off-diagonal block of norm at most
+$s$. Since $x$ is constant,
+\begin{equation*}\tag{\theequation a}\label{eq:driven}
+ \norm{Z(s)}\le(1+s)\E^{-s}\le1,\qquad
+ \norm{\E^{s(B_\e+g\e I)}}\le1\quad(s\ge0).
+\end{equation*}
+We discount the flow at rate $q(\e)\e$ in fast time. Any product of discounted flows
+and $Q$ containing at least one $Q$ has the form $S_2 J M H S_1$.
+Here $S_1,S_2$ are Euclidean contractions and $M$ is a possibly
+empty product of the discounted maps in \eqref{eq:compressed}.
+Thus $M$ is nonexpansive in $\abs{\cdot}_\e$ and has Euclidean norm
+at most $\e^{-1/2}$. Products without $Q$ are contractions. Since
+$\norm{J}=\norm{H}=\sqrt{3}$, we obtain the required norm by taking
+the supremum of the Euclidean norms of the images of $v$ under all
+these products, including the empty product.
+\end{proof}
+
+\subsection{A realization with stable fast dynamics}\label{sec:lift}
+To realize the auxiliary rate with two modes, we introduce an extra
+pair of fast coordinates. The resulting factor $(1+s)\E^{-s}$
+between marks has derivative zero at the origin. We can therefore
+recover the auxiliary flow by subdivision. For the upper bound we
+use the quadratic loss near zero to control the error.
+
+Put $k=14$, $m=1$ and define the $2k$-dimensional matrices
+\begin{equation}\label{eq:DC}
+ D=\begin{pmatrix}F-I&0\\I&F-I\end{pmatrix},\qquad
+ C=\diag(A,A).
+\end{equation}
+The slow and fast coordinates in \eqref{eq:original} are
+$y,w\in\R^{2k}$, respectively. Both modes have $P_i=I$ and equations
+\begin{equation}\label{eq:physical}
+ \dot y=-my+C(y+w),\qquad \e\dot w=D(y+w).
+\end{equation}
+Write $z=y+w=(z_1,z_2)$. In coordinates $(y,z_1,z_2)$ the resets are
+\begin{equation}\label{eq:tworesets}
+ (y,z_1,z_2)\longmapsto(0,Q_i z_2,Q_i z_2),\qquad Q_0=I_k,\quad Q_1=Q .
+\end{equation}
+Thus $R_i^2=R_i$ for $i=0,1$ and $R_0R_1=R_1R_0=R_1$.
+The diagonal blocks of $F$ in \eqref{eq:virtual} have spectral
+abscissa at most zero, so $D$ is Hurwitz. The slow graph is $z=0$,
+the slow generator is $-mI$ and both resets vanish on the graph.
+In particular $\lb=\lt=-1$.
+
+After a reset the slow variable starts at zero. We need to control
+its subsequent effect on $z$, both here and in \eqref{eq:weight}
+and Lemma~\ref{lem:realize}. In fast time the equations are
+\begin{equation}\label{eq:feed}
+ y'=\e(-my+Cz),\qquad z'=Dz+y'.
+\end{equation}
+\begin{lemma}\label{lem:leak}
+Let $D$ be any fixed Hurwitz matrix, $C$ any fixed matrix of the
+same size and $m>0$. Fix $0<\nu<m$. For $y(0)=0$ the transfer from
+$z(0)$ to $z(s)$ in \eqref{eq:feed} is
+\[
+ \E^{s(D+\e C)}+\mathcal E_\e(s),\qquad
+ \norm{\mathcal E_\e(s)}
+ \le C_1\e^2 \E^{-\nu\e s}\min(s^2,1)
+\]
+for all $s\ge0$ and sufficiently small $\e>0$, with $C_1$
+independent of $\e,s$.
+\end{lemma}
+\begin{proof}
+The semigroups of $D+\e C$ are bounded by $K\E^{-\gamma s}$ for
+some $K,\gamma>0$. Substituting
+$y(u)=\e\int_0^u\E^{-m\e(u-v)}Cz(v)\,dv$ into the equation for $z$,
+we obtain the following error relative to the free motion.
+\begin{equation}\label{eq:double}
+ -m\e^2\int_0^s \E^{(s-u)(D+\e C)}
+              \int_0^u \E^{-m\e(u-v)}Cz(v)\,dv\du .
+\end{equation}
+In the weighted integral norm
+$Z_T=\int_0^T\E^{\nu\e v}\abs{z(v)}\,dv$ the two convolution
+kernels have integral bounds $2K/\gamma$ and
+$\norm{C}/((m-\nu)\e)$. Thus
+$Z_T\le C_2\abs{z(0)}+C_3\e Z_T$, and
+$Z_T\le 2C_2\abs{z(0)}$ for small $\e$, uniformly in $T$.
+Using this bound for the inner integral after weighting
+\eqref{eq:double} gives the error estimate for $s\ge1$. For $s\le1$
+the coefficient matrices of \eqref{eq:feed} are uniformly bounded,
+so the area $s^2/2$ gives the additional factor.
+\end{proof}
+
+Starting at $(0,v,v)$, let $T_\e(s)v$ be $z_2(s)$ before the next
+reset. By \eqref{eq:DC},
+\[
+ \E^{s(D+\e C)}\binom vv
+ =\E^{-s}\binom{\E^{sB_\e}v}{(1+s)\E^{sB_\e}v}.
+\]
+Hence by Lemma~\ref{lem:leak} with $\nu=1/2$,
+\begin{equation}\label{eq:liftflow}
+ T_\e(s)=(1+s)\E^{-s}\E^{sB_\e}+E_\e(s),\qquad
+ \norm{E_\e(s)}\le C_T\e^2\E^{-\e s/2}\min(s^2,1).
+\end{equation}
+Thus a physical dwell of length $\e s$ followed by reset $i$
+acts on the repeated coordinate $v\in\R^{14}$ by $Q_i T_\e(s)$.
+
+\begin{proposition}\label{prop:exactq}
+For the modes \eqref{eq:physical}--\eqref{eq:tworesets},
+$\ls=q(\e)$ for $0<\e\le 1/256$.
+\end{proposition}
+\begin{proof}
+We first estimate $C_T$ in \eqref{eq:liftflow} so that the loss
+$1-(1+s)\E^{-s}$ covers the error over the stated parameter range.
+We obtain the reverse inequality by subdividing a single period.
+
+\step{Step 1. Estimates for the flow}
+We weight both coordinates in \eqref{eq:feed} by $\E^{\e s/2}$. The
+weighted kernel of $D+\e C$ has norm bounded by
+\[
+ (1+s)\E^{-(1+g\e-\e/2)s}\le (1+s)\E^{-s/2}
+\]
+by \eqref{eq:DC} and \eqref{eq:driven}. The right side has supremum at most
+$2$ and integral $6$. With $Y_\infty,Z_\infty$ the suprema of the
+weighted norms on an arbitrary finite interval starting at zero,
+variation of constants and $\norm C\le9/8$ give
+\[
+ Y_\infty\le\abs{y(0)}+\tfrac94 Z_\infty,\qquad
+ Z_\infty\le2\abs{z(0)}+6\e Y_\infty .
+\]
+Since $27\e/2<1/2$, the suprema are bounded independently of the
+interval. In particular the individual spectral abscissae in
+physical time are at most $-1/2$.
+
+For $y(0)=0$ we have $Z_\infty\le4\abs{z(0)}$. The weighted
+integral $Z_T$ of Lemma~\ref{lem:leak} satisfies
+$Z_T\le6\abs{z(0)}+(27\e/2)Z_T$, so $Z_T\le12\abs{z(0)}$.
+In \eqref{eq:double} we may now use $6\cdot(9/8)\cdot12=81$ for
+the coefficient of $\e^2\abs{z(0)}$ after weighting. For $s\le1$
+we can use $2\cdot(9/8)\cdot4\cdot s^2/2$ instead. Since
+$\abs{z(0)}=\sqrt2\abs{v}$ for $z(0)=(v,v)$, we can take
+$C_T=81\sqrt2$ in \eqref{eq:liftflow}.
+
+\step{Step 2. Upper bound for every signal}
+By Lemma~\ref{lem:virtualnorm}, the error in \eqref{eq:liftflow} has
+operator norm in $N_\e$ at most
+$243\sqrt2\,\e^{3/2}\E^{-\e s/2}\min(s^2,1)$. Since $q(\e)\ge-1/8$ and
+\[
+ 1-(1+s)\E^{-s}=\int_0^s u\E^{-u}\du
+ \ge\frac{\min(s^2,1)}{2\E},\qquad
+ 243\sqrt2\,\e^{3/2}<\frac1{2\E},
+\]
+we have
+$\norm{Q_i T_\e(s)}_{N_\e}\le\E^{q(\e)\e s}$ for both labels and
+all $s>0$. The image of each nonempty completed word lies in the subspace
+$\{(0,v,v)\}$. Its nonzero eigenvalues therefore occur on that
+subspace, where the estimate applies to every factor. The bound
+on the individual spectral abscissae and \eqref{eq:bw} prove
+$\ls\le q(\e)$.
+
+\step{Step 3. Periodic lower bound}
+For fixed $\e$ we have $T_\e(0)=I$ and $T_\e'(0)=B_\e$ by
+\eqref{eq:liftflow}. We take $n$ intervals of fast length $s/n$,
+the first $n-1$ with label $0$ and the last with label $1$.
+On the repeated coordinate we obtain
+\begin{equation*}\tag{\theequation a}\label{eq:subdivision}
+ Q T_\e(s/n)^n\ \longrightarrow\ Q\E^{sB_\e}
+ \qquad(n\to\infty).
+\end{equation*}
+The nonzero eigenvalues of the limit are those of $H\E^{sB_\e}J$.
+For each finite $n$ we can repeat the word with physical period
+$\e s$, so all signals used here are locally finite. By continuity
+of the spectral radius, taking the supremum over $s>0$ gives
+$\ls\ge q(\e)$.
+\end{proof}
+
+If adjacent labels must differ, four labels suffice. We duplicate
+each mode, multiplying both $P_i$ and $\Lambda_i$ by $2$ in the
+copy. Alternating the copies within each run preserves all flows
+and resets, as does erasing the copy indices in the reverse
+direction. Both slow jumps still vanish.
+
+\subsection{The phase and the fast products}\label{sec:phase}
+In \eqref{eq:exactq} the loss $s\E^{-2s}$ equals the envelope
+$\sqrt{\e}\,s\E^{-s}$ of the oscillatory term at
+$s=\ell=\log(1/\sqrt{\e})$. Put $\phi=\omega\ell$, $u=s-\ell$ and
+\[
+ f_\phi(u)=\E^{-u}\abs{\cos(\phi+\omega u)}-\E^{-2u}.
+\]
+\begin{proof}[Proof of Theorem~\ref{thm:osc}]
+The logarithm in \eqref{eq:exactq} has argument
+$1+\e s f_\phi(u)$. For $u<0$ we have $f_\phi(u)<0$, while for
+some $u>0$ the absolute cosine equals $1$. Thus the rate plus $g$ is
+positive, and it suffices to consider $u\ge0$ with $f_\phi(u)>0$.
+For such $u$,
+\begin{equation*}\tag{\theequation b}\label{eq:logcomparison}
+ 0\le f_\phi(u)-
+ \frac{\log(1+\e s f_\phi(u))}{\e s}
+ \le \tfrac12\e(\ell+u)\E^{-2u}
+ \le C\e(1+\ell).
+\end{equation*}
+This proves \eqref{eq:profile} by Proposition~\ref{prop:exactq}.
+The function $P$ is continuous and $\pi$-periodic. Indeed the
+positive tail is bounded by $\E^{-u}$ and the dependence on $\phi$
+is uniformly Lipschitz. Completing the square gives $P\le1/4$,
+with equality at $\phi=\pi-\omega\log2$, $u=\log2$. On the other
+hand,
+\begin{equation}\label{eq:twophases}
+ P(\pi/2)\le\sup_{u\ge0}\omega u\E^{-u}=\frac{1}{8\E}<\frac18.
+\end{equation}
+For each phase the sequence $\e_j=\exp(-16(j\pi+\phi))$ tends
+to zero and realizes the corresponding limiting rate. Continuity
+and periodicity now give the stated cluster interval.
+\end{proof}
+
+For Figure~\ref{fig:phase} we sampled $8193$ equally spaced phases
+in $[0,\pi]$. At each phase we maximized $f_\phi(u)$ over
+$0\le u\le16$ in steps of $0.002$.
+\begin{figure}
+\centering
+\includegraphics[width=.9\linewidth]{figures/phase.pdf}
+\caption{Sampled rates $P(\phi)-1/8$ with the test phase $\pi/2$
+(square) and the exact maximum (circle).}
+\label{fig:phase}
+\end{figure}
+
+The test at $\pi/2$ in \eqref{eq:twophases} gives a negative
+limiting rate. The minimum occurs at a different phase, where
+two distinct dwell lengths attain the same maximum.
+\begin{corollary}\label{cor:minimum}
+Let $v_*$ be the unique root in $(0,\pi/(4\omega))$ of
+$\tanh v\,\tan(\omega v)=\omega$, and put
+\begin{equation}\label{eq:minphase}
+ r_*=\frac{\sin(\omega v_*)}{2\cosh v_*},\qquad u_*=-\log r_* .
+\end{equation}
+Then $\min P=r_*^2$, attained at $\phi_*=\pi/2-\omega u_*$
+modulo $\pi$. Moreover,
+\begin{equation}\label{eq:rational}
+ \lambda_{2^{-36}}<-1/16,\qquad \lambda_{2^{-70}}>1/16 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+On $[0,\pi/(2\omega))$ the product $\tanh v\,\tan(\omega v)$
+increases strictly from zero to infinity. It already exceeds
+$\omega$ at $\pi/(4\omega)$. Hence $\sin(\omega v)/(2\cosh v)$
+attains its maximum on $[0,\pi/(2\omega)]$ at $v_*$. Beyond that
+interval $1/(2\cosh v)$ decreases from the value of this ratio
+at $\pi/(2\omega)$.
+Thus $\abs{\sin(\omega v)}\le2r_*\cosh v$ for all real $v$.
+For $u=u_*+v$ the right side is $\E^{-u}+r_*^2\E^u$. At $\phi_*$
+this proves $f_{\phi_*}(u)\le r_*^2$, with equality at both
+$u_*\pm v_*$, which are positive since $r_*<\E^{-v_*}$.
+
+To prove the reverse bound for an arbitrary phase, put
+$\theta=\phi+\omega u_*$ and $\alpha=\omega v_*$. Since $\alpha<\pi/4$,
+\[
+ \tfrac12\bigl(\cos^2(\theta+\alpha)+\cos^2(\theta-\alpha)\bigr)
+ =\sin^2\alpha+\cos^2\theta\cos(2\alpha)\ge\sin^2\alpha .
+\]
+Hence at one of $u_*\pm v_*$ we have $f_\phi(u)\ge r_*^2$, with
+strict inequality unless $\phi=\phi_*$ modulo $\pi$.
+
+\step{Bounds at the two parameters}
+For \eqref{eq:rational} we use $0.693<\log2<0.694$ and
+$3.14<\pi<22/7$. At $\e=2^{-36}$ we have
+$\abs{\phi-\pi/2}<1/64$. Since $P$ is $1$-Lipschitz, we obtain
+$\ls+g\le P(\phi)<1/64+1/(8\E)<1/16$ by \eqref{eq:twophases}.
+At $\e=2^{-70}$ take $u=\log2$, so $s=36\log2<25$ and
+$\abs{\omega s-\pi}<1/32$. Then $f_\phi(u)\ge1/4-1/4096$ by
+the quadratic lower bound on cosine. The logarithm in
+\eqref{eq:exactq} gives
+$\ls+g\ge f_\phi(u)-\e s f_\phi(u)^2/2>3/16$.
+\end{proof}
+
+\step{Growth at the marks}
+At $\e=0$ the fast transfer on the repeated coordinate is
+$Q_i(1+s)\E^{-s}\E^{sF}$. Every completed product has spectral
+radius at most one. For products without $Q$ this follows from
+$\alpha(F)=0$. For those containing $Q$ we group the flows between
+successive projections around the cycle. In \eqref{eq:compressed}
+at $\e=0$ the matrices are upper triangular with diagonal $1-s\E^{-2s}$.
+The scalar factors $(1+s)\E^{-s}$ are at most one. The full fast
+exponent $\theta(0)$ is therefore zero by \eqref{eq:bw}.
+To obtain the marked rate, fix $s>0$ and use only label $0$ on $n$
+intervals of length $s/n$. The product on the repeated coordinate
+tends to $\E^{sF}$, whose spectral radius is one. Thus at every
+fast duration $s$ the supremum of the norms at marks is at least
+one, and $0\le\chi\le\theta(0)=0$.
+
+Nevertheless $\Ss$ is unbounded. As in \eqref{eq:subdivision},
+arbitrarily short intervals give
+$Q\E^{sF}$ on the repeated coordinate in the closure. Its restriction
+to $\im J$, in the coordinates of $J$, is $a_s I+b_s E_{12}$ with
+$a_s=1-s\E^{-2s}$ and $b_s=s\E^{-s}\cos(\omega s)$.
+For $s=2j\pi/\omega$ and $n=\lfloor\E^{2s}/s\rfloor$, the
+off-diagonal entry of its $n$th power is
+$n a_s^{n-1} b_s\sim \E^{s-1}$.
+
+\step{A finite periodic witness}
+The lower bound in Proposition~\ref{prop:exactq} allows arbitrarily
+fine subdivisions. At $\e=2^{-8}$ we now give a specific period
+with positive growth. We take $s=5\log2$ and $n=2^{22}$ in
+\eqref{eq:subdivision}, with $n-1$ labels $0$ followed by one
+label $1$. Put $\tau=\e s$. The larger eigenvalue of \eqref{eq:compressed} is at least
+$(1-\tau/8)(1+3\tau/16)>1+\tau/17$, since $3<s<4$ and
+$\cos(s/8)\ge7/8$. The smaller is at most $1-\tau/4$.
+By the flow estimates in the proof of Proposition~\ref{prop:exactq}
+we may take $C_T=81\sqrt2$ in \eqref{eq:liftflow}. Also
+$\norm{\E^{vB_\e}}\le1$ by \eqref{eq:driven}. Since
+\[
+ 81\sqrt2\,\e^2\min(v^2,1)\le\frac{\min(v^2,1)}{2\E}
+ \le 1-(1+v)\E^{-v}\le v^2/2 ,
+\]
+we have $\norm{T_\e(v)}\le1$ and
+$\norm{T_\e(v)-\E^{vB_\e}}\le v^2$ in Euclidean norm.
+Telescoping gives
+\[
+ \norm{H\bigl(T_\e(s/n)^n-\E^{s B_\e}\bigr)J}_{\abs{\cdot}_\e}
+ \le 3\e^{-1/2}s^2/n < \tau/17 .
+\]
+In the coordinates of $\abs{\cdot}_\e$ the unperturbed compression is
+symmetric. Its distance from a matrix having eigenvalue $1$ is at
+least $\tau/17$. The determinant of $I$ minus the compression thus
+remains negative along this perturbation. Hence $H T_\e(s/n)^n J$
+has a real eigenvalue greater than $1$.
