@@ -1,0 +1,119 @@
+version: v0.4
+project:
+  name: Singular limits of maximal Lyapunov exponents under arbitrary impulsive switching
+  description: >-
+    For compact families of linear slow–fast systems with Hurwitz fast
+    blocks, an outgoing reset may occur after an arbitrarily short dwell.
+    We formalize three results. Two rational modes in dimension 56 have
+    both reduced exponents equal to −1, yet the physical exponent has a
+    nontrivial cluster interval containing both signs and a logarithmic
+    phase profile. Bounded fast products imply convergence, sharp
+    comparisons with two reductions and uniform bounds above the limit.
+    Such a uniform bound at any finite rate forces bounded fast products.
+    With bounded reset products, first variations and supporting
+    functionals give rate estimates on invariant quotients with bounded
+    fast products and characterize the limit in the bounded full-space case.
+  authors: ["Haibo Lu"]
+  responsible_maintainers: ["Haibo Lu"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.OC, math.DS]
+  msc2020: [34D08, 34E15, 34A37, 93C30]
+sources:
+  - title: Singular limits of maximal Lyapunov exponents under arbitrary impulsive switching
+    authors: ["Haibo Lu"]
+    type: paper
+    id: "sha256:bf049aceee013864fb50cc9bb3e7fa304600af9ea29ccf214c5c622249c391f6"
+    location: "48-page manuscript, 24 December 2026, pp. 1–3 and 14–15, Theorems 1.1, 1.3 and 4.3"
+    relationship: formalizes
+    note: >-
+      The digest identifies the reference PDF. The three theorem statements
+      were first translated from a 46-page version and checked again against
+      the revision. The old page reference for Theorem 4.3 is 14.
+  - title: Stability criteria for singularly perturbed impulsive linear switched systems
+    authors: ["I. Haidar", "Y. Chitour", "J. Daafouz", "P. Mason", "M. Sigalotti"]
+    type: paper
+    id: "https://arxiv.org/abs/2507.02446v3"
+    relationship: background
+    note: "Sections 1–3 give the model, reductions and stability question."
+  - title: A Berger–Wang formula for impulsive switched systems
+    type: paper
+    authors: ["Y. Chitour", "J. Daafouz", "I. Haidar", "P. Mason", "M. Sigalotti"]
+    id: "https://arxiv.org/abs/2507.02434v3"
+    relationship: background
+    note: "Section 1.1 gives the convention for marks with repeated labels."
+  - title: Maximal Lyapunov exponents of switched differential-algebraic equations under structurally aligned singular perturbations
+    authors: ["Haibo Lu"]
+    type: paper
+    id: "https://doi.org/10.5281/zenodo.25581863"
+    relationship: background
+    note: "A different model. The associated Lean development supplied tools for this proof."
+related_formalizations:
+  - id: "https://github.com/h-lu/structurally-aligned-switched-dae-lean/tree/61b6e661764bf97cf977b8785dfcfecac1ee7b5f"
+    relationship: adapts
+    note: >-
+      PALOMAR-2026-12-24-000283 v1. Five DAE modules and their Apache-2.0
+      license are retained. We adapt rates, quotient constructions and
+      invariant-flag arguments to completed words with outgoing resets.
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6"]
+      tool_setup: "Lean 4.36.0, pinned Mathlib and Lake for the original statement transcription."
+    - method: agent
+      tool_setup: "Lean proof development and testing with Lake, Mathlib, Comparator and kernel replay."
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6"]
+      tool_setup: "Comparison with the revised paper, integration of the three proof entries, and local checks."
+  notes: >-
+    AI agents contributed substantive Lean code. The exact model for every
+    proof-development session is not established by the available records.
+    The paper has a separate disclosure of ChatGPT and Codex use.
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex (GPT-6)"]
+  notes: >-
+    A separate statement audit compared the assumptions, quantifiers,
+    definitions and conclusions with the 48-page edition. The proof
+    source was rebuilt and its axiom dependencies inspected. No claim
+    of independent human checking of the Lean development is made.
+status:
+  scope: "The three complete statements below. Other results in the paper are outside this scope."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  known_gaps: []
+  main_results:
+    - declaration: Impulsive.theorem_1_1
+      file: Results/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+    - declaration: Impulsive.theorem_1_3
+      file: Results/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+    - declaration: Impulsive.theorem_4_3
+      file: Results/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+fidelity:
+  divergences: >-
+    The finite-prefix model gives all finite observations, including
+    unreset tails. Supremal spectral abscissa is attained. Strictness
+    is stated existentially, without formalizing every optimized example
+    value. The two natural-number witnesses in the combined challenge
+    use explicit proof terms. No change to the three theorem types is required.
+alignment:
+  module: Results.Challenge
+  statements:
+    - source: "Theorem 1.1, p. 3, (1.6)"
+      lean: Impulsive.theorem_1_1
+      note: "A single rational pair realizes the profile and the entire cluster set."
+    - source: "Theorem 1.3, p. 3, (1.8)"
+      lean: Impulsive.theorem_1_3
+      note: "Includes both strictness witnesses and the unconditional converse under the model."
+    - source: "Theorem 4.3, p. 15, Definitions 4.1 and 4.2, (4.1)–(4.6)"
+      lean: Impulsive.theorem_4_3
+      note: "All invariant nonzero quotients as specified and the whole-space consequence."
