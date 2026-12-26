@@ -1,6 +1,6 @@
 # Singular limits of maximal Lyapunov exponents under arbitrary impulsive switching
 
-[![Lean toolchain](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fh-lu%2Fimpulsive-switched-singular-limit%2Fmain%2Flean%2Fversion.json&query=%24.lean&label=Lean)](lean/lean-toolchain)
+[![Lean toolchain](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fh-lu%2Fimpulsive-switched-singular-limit-public%2Fmain%2Flean%2Fversion.json&query=%24.lean&label=Lean)](lean/lean-toolchain)
 [![Lean CI](https://github.com/h-lu/impulsive-switched-singular-limit-public/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/impulsive-switched-singular-limit-public/actions/workflows/lean.yml)
 
 **Haibo Lu** · Shanghai Institute of Technology · 24 December 2026
