@@ -2,6 +2,7 @@
 
 [![Lean toolchain](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fh-lu%2Fimpulsive-switched-singular-limit-public%2Fmain%2Flean%2Fversion.json&query=%24.lean&label=Lean)](lean/lean-toolchain)
 [![Lean CI](https://github.com/h-lu/impulsive-switched-singular-limit-public/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/impulsive-switched-singular-limit-public/actions/workflows/lean.yml)
+[![Palomar registration](https://data.palomar-registry.org/badges/PALOMAR-2027-01-01-000138.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000138&version=1)
 
 **Haibo Lu** · Shanghai Institute of Technology · 24 December 2026
 
@@ -215,7 +216,7 @@ For Lean, install elan and follow the [build instructions](lean/README.md).
 The version badge reads a file checked against `lean-toolchain`. The
 [CI workflow](.github/workflows/lean.yml) runs only on manual dispatch.
 Its status covers file integrity, the Lean build and axiom checks.
-Neither badge reports a Palomar verdict.
+The separate [Palomar registry record](https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000138&version=1) (PALOMAR-2027-01-01-000138, version 1) registers the three selected statements at source commit `5f8b976b6d15ff5cfb9e11027baadc8a57717c06`. The Lean CI badge reports GitHub CI independently.
 
 ## Attribution
 
